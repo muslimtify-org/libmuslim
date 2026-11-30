@@ -931,6 +931,11 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Kuwait,        Supreme Court, which now and then starts a month a
  *   Bahrain        day after the table.
  *   Oman, Jordan   no entry. Measured, and neither Saudi calendar fits.
+ *   Nigeria, Iraq  HIJRI_AUTHORITY_UMM_AL_QURA. Both follow the Saudi
+ *                  Supreme Court. For Iraq, the Sunni Endowment.
+ *   Pakistan,      no entry. Measured against every calendar in this
+ *   Bangladesh,    file, and none fits well enough to recommend.
+ *   Afghanistan
  *
  * For any country, its own announced month starts passed to
  * hijri_authority_from_gregorian_announced take precedence over the
