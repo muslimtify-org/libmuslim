@@ -189,17 +189,24 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 
 **Countries without their own entry.** Egypt, which has one, is listed for comparison. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
 
-| Country | Umm al-Qura table | Saudi court | Use |
-|---|---|---|---|
-| UAE | 26 of 27 | 27 of 27 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
-| Qatar | 24 of 25 | 25 of 25 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
-| Kuwait | 18 of 19 | 19 of 19 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
-| Bahrain | 12 of 13 | 13 of 13 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
-| Oman | 16 of 32 | 18 of 32 | no entry, sights for itself and is often a day later |
-| Jordan | 19 of 26 | 20 of 26 | no entry |
-| Egypt | 30 of 36 | 33 of 36 | its own entry, `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA`, listed for comparison. The table, at 30, predicts these three months better than the entry, at 22 |
+| Country | Umm al-Qura table | Saudi court | Best option | Use |
+|---|---|---|---|---|
+| UAE | 26 of 27 | 27 of 27 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Qatar | 24 of 25 | 25 of 25 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Kuwait | 18 of 19 | 19 of 19 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Bahrain | 12 of 13 | 13 of 13 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Oman | 16 of 32 | 18 of 32 | Umm al-Qura table | no entry, sights for itself and is often a day later |
+| Jordan | 19 of 26 | 20 of 26 | Umm al-Qura table | no entry |
+| Egypt | 30 of 36 | 33 of 36 | Umm al-Qura table | its own entry, `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA`, listed for comparison. The table, at 30, predicts these three months better than the entry, at 22 |
+| Nigeria | 32 of 35 | 35 of 35 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Iraq (Sunni Endowment) | 21 of 22 | 21 of 22 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Afghanistan | 12 of 16 | 12 of 16 | Umm al-Qura table, 12 of 16 | no good fit |
+| Pakistan | 6 of 36 | 7 of 36 | `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA` at Islamabad, 28 of 36 | no good fit |
+| Bangladesh | 0 of 36 | 0 of 36 | `HIJRI_PREDICATE_ALTITUDE_5_ELONGATION_8` at Dhaka, 23 of 36 | no good fit |
 
 The four Gulf states started every sourced month on the Saudi court's day. The table misses only the months where the court itself started a day after the table, 3 of its 36 here. For those months, and for any country above, pass the country's announced starts to `hijri_authority_from_gregorian_announced`. Most of these dates come from press reports of the announcement, since several official sites could not be fetched. See [`docs/research/2026-11-18-gulf-levant-saudi-alignment.md`](docs/research/2026-11-18-gulf-levant-saudi-alignment.md) for every date, its source and the scoring program.
+
+Nigeria, Iraq, Afghanistan, Pakistan and Bangladesh decide by sighting, so they were also scored against every other calendar here: the Diyanet and KHGT rules, the Egypt entry, and each local predicate through `hijri_from_gregorian_with_local_predicate` at the capital and at the westernmost major city. "Best option" is the one that gives day 1 on the most of the country's starts, and it becomes the "Use" when it reaches the same 90% line. Nigeria and Iraq's Sunni Endowment follow the Saudi court closely enough for the table. Pakistan and Bangladesh start most months a day after Saudi Arabia, and Bangladesh every one sourced here, and a visibility threshold at the capital predicts them best, though under the 90% line. See [`docs/research/2026-11-30-sighting-countries-alignment.md`](docs/research/2026-11-30-sighting-countries-alignment.md).
 
 An entry is a calculation profile, not the authority. The result is the rule computed at one point and chained month to month, and each authority can and does depart from it by ruling. The counts above are read from the entry itself, and the test suite recomputes them from the fixtures, so the table in the header cannot drift from the tests. Only authorities with a fixture have an entry. The sourced period for each rule is in [`docs/research/2026-10-10-authority-rule-periods.md`](docs/research/2026-10-10-authority-rule-periods.md), and why one reference point stands in for a territory is in [`docs/research/2026-10-10-region-aggregation-measured.md`](docs/research/2026-10-10-region-aggregation-measured.md).
 
