@@ -2053,23 +2053,20 @@ static void count_start_support(const int (*starts)[3], size_t total,
  * and its quoted wording are in docs/research/2026-11-18-egypt-dar-al-ifta.md.
  * Months no source gives are left out, never inferred.
  *
- * The entry computes only the astronomical condition of fatwa 12825 at
- * Cairo, and Dar al-Ifta announces after sighting, so the count is the
- * condition against the announcements. It never starts a month early here.
+ * The entry computes the conjunction before sunset and the Moon setting after
+ * the Sun at Cairo, and Dar al-Ifta announces after sighting. Against the
+ * announcements the entry starts some months a day early, 13 of 94 here.
  *
- * Mutation record, run on 2026-11-18:
- * 1. HIJRI_EGYPT_LAG_MINUTES raised from 0.0 to 1.0. Observed:
- *      FAIL exact/egypt_lag_half_minute_passes actual=0 expected=1
- *      FAIL synthetic/egypt_margin_terms_pass expected=true
- *      FAIL exact/margins_boundary_egypt_dar_al_ifta_term1_zero actual=0.016666666667 expected=0.000000000000 diff=0.016666666667 tol=0.000000000000
- *      Hijri tests: 3496 checks, 3 failures
- * 2. HIJRI_EGYPT_AGE_AT_MOONSET_HOURS raised from 15 h 40 min to 16 h 40 min.
- *    Observed:
- *      FAIL exact/egypt_supported_matches_entry actual=56 expected=60
- *      FAIL exact/egypt_age_above_2015_07_16 actual=0 expected=1
- *      FAIL exact/authority_egypt_supported_matches_fixture actual=56 expected=60
- *      Hijri tests: 3496 checks, 3 failures
- * Reverting either restores 3496 checks with 0 failures. */
+ * Mutation record, run on 2026-11-30:
+ * The registry row's predicate set back to HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA.
+ * Observed:
+ *      FAIL exact/egypt_supported_matches_entry actual=60 expected=93
+ *      FAIL exact/egypt_early_count actual=0 expected=13
+ *      FAIL synthetic/egypt_computed_2025_03_31 expected=true
+ *      FAIL exact/authority_egypt_predicate actual=7 expected=5
+ *      FAIL exact/authority_egypt_supported_matches_fixture actual=60 expected=93
+ *      Hijri tests: 3499 checks, 5 failures
+ * Reverting restores 3499 checks with 0 failures. */
 static const int EGYPT_STARTS[][3] = {
     {2015, 6, 18}, {2015, 7, 17}, {2015, 9, 15}, {2016, 4, 8},
     {2016, 5, 8}, {2016, 6, 6}, {2016, 7, 6}, {2016, 9, 3},
@@ -2099,7 +2096,7 @@ static void test_egypt_official_calendar(void) {
   const HijriAuthorityEntry *e =
       hijri_authority_get(HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA);
   const size_t total = sizeof(EGYPT_STARTS) / sizeof(EGYPT_STARTS[0]);
-  HijriAnnouncedStart announced[1] = {{{2025, 12, 21}, 1447, 7}};
+  HijriAnnouncedStart announced[1] = {{{2025, 3, 31}, 1446, 10}};
   HijriEveningParameters p;
   HijriDecisionMargins m;
   HijriDate got;
@@ -2113,23 +2110,40 @@ static void test_egypt_official_calendar(void) {
                       &support, &early);
   check_int("egypt_supported_matches_entry", support, e->validated_supported);
   check_int("egypt_total_matches_entry", (int)total, e->validated_total);
-  check_int("egypt_never_early", early, 0);
+  check_int("egypt_early_count", early, 13);
+
+  /* Real Cairo evenings for the entry's rule. 2015-06-16: conjunction before
+   * sunset, Moon sets first. 2015-07-15: conjunction after sunset. */
+  check_int("egypt_entry_passes_2015_06_17",
+            hijri_evaluate_evening(2015, 6, 17, &e->reference, e->predicate)
+                .month_starts_next_day,
+            1);
+  check_int("egypt_entry_moonset_first_2015_06_16",
+            hijri_evaluate_evening(2015, 6, 16, &e->reference, e->predicate)
+                .month_starts_next_day,
+            0);
+  check_int("egypt_entry_conjunction_after_2015_07_15",
+            hijri_evaluate_evening(2015, 7, 15, &e->reference, e->predicate)
+                .month_starts_next_day,
+            0);
 
   /* Real Cairo evenings on each side of the age threshold. */
   check_int("egypt_age_above_2015_07_16",
-            hijri_evaluate_evening(2015, 7, 16, &e->reference, e->predicate)
+            hijri_evaluate_evening(2015, 7, 16, &e->reference,
+                                   HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA)
                 .month_starts_next_day,
             1);
   check_int("egypt_age_below_2017_06_24",
-            hijri_evaluate_evening(2017, 6, 24, &e->reference, e->predicate)
+            hijri_evaluate_evening(2017, 6, 24, &e->reference,
+                                   HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA)
                 .month_starts_next_day,
             0);
   /* No real evening falls within a minute of the lag threshold once the
    * Moon is old enough, so the lag edge is fabricated. */
   p = parameters(0.0, 0.0, 0.0, 0.0, 20.0, 0.5, 1, 1);
   check_int("egypt_lag_half_minute_passes",
-            hijri_local_predicate_evaluate(e->predicate, &p), 1);
-  m = hijri_predicate_margins(e->predicate, &p);
+            hijri_local_predicate_evaluate(HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA, &p), 1);
+  m = hijri_predicate_margins(HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA, &p);
   check_int("egypt_margin_terms", m.count, 2);
   check_true("egypt_margin_terms_pass",
              m.terms[0].passes && m.terms[1].passes);
@@ -2137,23 +2151,23 @@ static void test_egypt_official_calendar(void) {
               20.0 + 0.5 / 60.0, 1e-12);
   p.lag_time_minutes = 0.0;
   check_int("egypt_lag_zero_fails",
-            hijri_local_predicate_evaluate(e->predicate, &p), 0);
+            hijri_local_predicate_evaluate(HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA, &p), 0);
 
-  /* An announcement the condition misses moves the date. Dar al-Ifta began
-   * Rajab 1447 on 2025-12-21, a day before the condition allows. */
-  check_int("egypt_computed_status_2025_12_21",
+  /* An announcement the rule misses moves the date. Dar al-Ifta began
+   * Shawwal 1446 on 2025-03-31, a day after the rule. */
+  check_int("egypt_computed_status_2025_03_31",
             (int)hijri_authority_from_gregorian(
-                HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2025, 12, 21, &got),
+                HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2025, 3, 31, &got),
             (int)HIJRI_AUTHORITY_IN_RULE_PERIOD);
-  check_true("egypt_computed_2025_12_21",
-             got.year == 1447 && got.month == 6 && got.day == 30);
-  check_int("egypt_announced_status_2025_12_21",
+  check_true("egypt_computed_2025_03_31",
+             got.year == 1446 && got.month == 10 && got.day == 2);
+  check_int("egypt_announced_status_2025_03_31",
             (int)hijri_authority_from_gregorian_announced(
-                HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, announced, 1, 2025, 12,
-                21, &got),
+                HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, announced, 1, 2025, 3, 31,
+                &got),
             (int)HIJRI_ANNOUNCED_FROM_ANNOUNCEMENT);
-  check_true("egypt_announced_2025_12_21",
-             got.year == 1447 && got.month == 7 && got.day == 1);
+  check_true("egypt_announced_2025_03_31",
+             got.year == 1446 && got.month == 10 && got.day == 1);
 }
 
 /* Singapore: the MUIS calendar, every month start of 2024 and 2025, plus the
@@ -2905,9 +2919,9 @@ static void test_authority_registry(void) {
        {2025, 6, 26}, {0, 0, 0},
        HIJRI_VALIDATION_PUBLISHED_TABLE, 552, 552},
       {HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, "egypt", HIJRI_BASIS_LOCAL_PREDICATE,
-       HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA, 30.0444, 31.2357, 23.0,
-       {2016, 6, 16}, {0, 0, 0},
-       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 60, 94}};
+       HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET, 30.0444, 31.2357, 23.0,
+       {2015, 6, 18}, {0, 0, 0},
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 93, 94}};
   /* The fixture table behind each local-predicate entry. */
   static const struct {
     HijriAuthority authority;
@@ -2977,9 +2991,9 @@ static void test_authority_registry(void) {
        HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD},
       {"khgt_open_end", HIJRI_AUTHORITY_MUHAMMADIYAH_KHGT, 2071, 1, 1,
        HIJRI_AUTHORITY_IN_RULE_PERIOD},
-      {"egypt_first_day", HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2016, 6, 16,
+      {"egypt_first_day", HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2015, 6, 18,
        HIJRI_AUTHORITY_IN_RULE_PERIOD},
-      {"egypt_day_before", HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2016, 6, 15,
+      {"egypt_day_before", HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2015, 6, 17,
        HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD}};
   char name[96];
   size_t index;
