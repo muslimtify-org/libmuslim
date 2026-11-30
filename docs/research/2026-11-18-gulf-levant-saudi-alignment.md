@@ -45,7 +45,7 @@ The rule was fixed before scoring. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` 
 - The UAE, Qatar, Kuwait and Bahrain started every sourced month on the Saudi court's day. The Umm al-Qura table matches them except where the court itself departed from the table, which it did on 3 of its 36 starts here, each time a day after the table.
 - Oman sights for itself and started 14 of its 32 sourced months a day after the Saudi court and 16 a day after the table. Neither Saudi calendar predicts it well.
 - Jordan follows the court on 20 of 26 and is a day later on 5 and a day earlier on 1.
-- Egypt follows the court on 33 of 36 of these months, and the table on 30. For these three months the table is a better predictor of Egypt than `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA`, which gives day 1 on 22 of these 36 starts and on 60 of all 94 Egyptian starts.
+- Egypt follows the court on 33 of 36 of these months, and the table on 30. For these three months the table and `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` predict Egypt equally well, each giving day 1 on 30 of these 36 starts. Over all 94 Egyptian starts the entry's rule gives the announced day on 80.
 
 Whatever the map says, the dates a country announces are the authority. Pass them to `hijri_authority_from_gregorian_announced` for the months they cover.
 

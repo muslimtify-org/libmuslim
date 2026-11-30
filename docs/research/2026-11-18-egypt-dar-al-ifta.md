@@ -1,6 +1,6 @@
 # Egypt, Dar al-Ifta al-Misriyya: the rule and the record
 
-Research date: 2026-11-18. This note admits `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` and records why its predicate is the one it is.
+Research date: 2026-11-18. This note admits `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` and records why it computes `HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET` at Cairo. The condition of Dar al-Ifta's fatwa 12825 is `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`.
 
 ## What Egypt does
 
@@ -13,12 +13,14 @@ The most recent dated fatwa, 20051 (21 November 2023), states no number.
 
 ## The rule the entry computes
 
-The selection rule in the approved spec takes the threshold set of the most recent dated fatwa that states one, which is 12825. `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA` passes when moonset is after sunset and the time from the relevant conjunction to moonset is at least 15 h 40 min. The sighting the fatwa also requires cannot be computed, so the predicate is the astronomical half of the rule only.
+`HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` computes `HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET` at Cairo: the conjunction falls before sunset and the Moon sets after the Sun. That is fatwa 12825 without its 15 h 40 min age condition, which Dar al-Ifta's announcements show it does not apply. "The entry's rule" below gives the scores behind the choice.
+
+The fatwa's condition is `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`. The selection rule in the approved spec takes the threshold set of the most recent dated fatwa that states one, which is 12825. `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA` passes when moonset is after sunset and the time from the relevant conjunction to moonset is at least 15 h 40 min. The sighting the fatwa also requires cannot be computed, so the predicate is the astronomical half of the rule only.
 
 - Reference point: Cairo, 30.0444 N, 31.2357 E, 23 m. No Dar al-Ifta page names a reference location, so this is the library's choice.
 - Sunset: the astronomical convention, the Sun's upper limb at the horizon with standard refraction. Fatwa 13817 defines sunset as the upper limb disappearing below the horizon, and no page states a refraction value.
-- rule_from: 2016-06-16, the date of fatwa 12825. No page says when it stopped or started to govern, and rule_until is open.
-- 15 h 40 min is inclusive ("أو أكثر", or more). Moonset after sunset is strict.
+- rule_from: 2015-06-18, Ramadan 1436, the first announced start the entry is validated against. No page says when Dar al-Ifta's practice started or stopped, and rule_until is open.
+- In `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`, 15 h 40 min is inclusive ("أو أكثر", or more). Moonset after sunset is strict.
 
 ## Scoring
 
@@ -45,11 +47,201 @@ The fixture is the 94 announced starts listed under "Announced starts" below. A 
 
 ## What the score says
 
-The 12825 condition never starts a month early, and it starts 34 of the 94 a day late. In 28 of those 34, Dar al-Ifta's statement reports the crescent as sighted on an evening the condition fails at Cairo, some with the Moon only a few hours old. Safar 1438 (day 1 on 2016-10-31) was announced on a sighting the evening of 2016-10-30, when the conjunction fell after Cairo sunset. Dar al-Ifta therefore accepts sightings its own 2016 condition would reject, and the entry is that condition, not a model of Dar al-Ifta's decisions. The rule closest to the announcements is moonset after sunset alone, which supports all 94 and is early on 22.
+The 12825 condition never starts a month early, and it starts 34 of the 94 a day late. In 28 of those 34, Dar al-Ifta's statement reports the crescent as sighted on an evening the condition fails at Cairo, some with the Moon only a few hours old. Safar 1438 (day 1 on 2016-10-31) was announced on a sighting the evening of 2016-10-30, when the conjunction fell after Cairo sunset. Dar al-Ifta therefore accepts sightings its own 2016 condition would reject. The rule closest to the announcements is moonset after sunset alone, which supports all 94 and is early on 22.
 
 Evaluating at five sites across Egypt changes nothing, so a multi-site basis would not help.
 
 For dates where the announcement is known, pass it to `hijri_authority_from_gregorian_announced`, which takes precedence over the computation.
+
+## The entry's rule
+
+A start is exact when the rule passes at Cairo on the evening before it and fails on the evening two days before it. It is late when the rule fails on the evening before, and early when the rule passes on both evenings. For the Umm al-Qura table, a start is exact when `hijri_umm_al_qura_from_gregorian` gives day 1 of the announced month on the announced day. Every row was run with `hijri.h` v0.8.0 by the program below.
+
+| Rule | Exact of 94 | Late | Early |
+|---|---|---|---|
+| fatwa 12825, `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA` | 60 | 34 | 0 |
+| `HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET` | 80 | 1 | 13 |
+| `HIJRI_PREDICATE_WUJUDUL_HILAL` | 80 | 1 | 13 |
+| conjunction before sunset, moonset after sunset, lag at least 10 min | 81 | 7 | 6 |
+| Umm al-Qura table, day 1 on the start | 80 | n/a | n/a |
+
+Over the 36 Ramadan, Shawwal and Dhu al-Hijjah starts, the months the Gulf and Levant note compares across countries, the entry through `hijri_authority_from_gregorian` and the table each give day 1 of the announced month on the announced day this often:
+
+| Ramadan, Shawwal and Dhu al-Hijjah | Day 1 on the start |
+|---|---|
+| `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` | 30 of 36 |
+| Umm al-Qura table | 30 of 36 |
+
+The lag rule at 10 min takes its number from fatwa 13817. A threshold tuned on the fixture does not hold on months it was not tuned on. The program tries every lag threshold from 0 to 20 min in steps of 0.5, keeps the one with the most exact starts on one half of the rows, the smallest on a tie, and scores it on the other half:
+
+- Tuned on rows 1 to 47: 1.0 min, 41 of 47 exact on rows 48 to 94
+- Tuned on rows 48 to 94: 11.5 min, 40 of 47 exact on rows 1 to 47
+
+The two halves pick thresholds 10.5 min apart, and together score 81 of 94 on months they were not tuned on, one more than the existing predicates with no threshold at all.
+
+`HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` computes `HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET`. It ties for the best score of the library's existing predicates, 80 exact, and is a day late on one start. Its two conditions, the conjunction before sunset and the Moon setting after the Sun, are the parts of fatwa 12825 the announcements bear out, and it drops the 15 h 40 min age condition they do not. It errs early, on 13 starts, where the fatwa condition errs late, on 34. It carries no tuned threshold, because tuning did not hold on unseen months. `HIJRI_PREDICATE_WUJUDUL_HILAL` ties at 80, and it is Muhammadiyah's criterion, not one Dar al-Ifta states. In the registry's measure under "Scoring", which counts exact and early starts together as supported, the entry supports 93 of 94 with 13 early.
+
+Build and run from the repository root with `cc -O2 -std=c11 -I. -o egypt_exact egypt_exact.c -lm && ./egypt_exact`. Its output is the two tables and the two tuning lines above.
+
+```c
+/* Scores rules for Egypt against Dar al-Ifta's 94 announced month starts at
+ * Cairo. Build from the repository root:
+ * cc -O2 -std=c11 -I. -o egypt_exact egypt_exact.c -lm */
+#define HIJRI_IMPLEMENTATION
+#include "hijri.h"
+#include <math.h>
+#include <stdio.h>
+
+/* hijri_year, hijri_month, gregorian y, m, d of day 1, from the fixture
+ * table in docs/research/2026-11-18-egypt-dar-al-ifta.md. */
+static const int ROWS[][5] = {
+    {1436, 9, 2015, 6, 18}, {1436, 10, 2015, 7, 17}, {1436, 12, 2015, 9, 15}, {1437, 7, 2016, 4, 8},
+    {1437, 8, 2016, 5, 8}, {1437, 9, 2016, 6, 6}, {1437, 10, 2016, 7, 6}, {1437, 12, 2016, 9, 3},
+    {1438, 2, 2016, 10, 31}, {1438, 3, 2016, 11, 30}, {1438, 7, 2017, 3, 29}, {1438, 8, 2017, 4, 27},
+    {1438, 9, 2017, 5, 27}, {1438, 10, 2017, 6, 25}, {1438, 11, 2017, 7, 24}, {1438, 12, 2017, 8, 23},
+    {1439, 2, 2017, 10, 21}, {1439, 3, 2017, 11, 20}, {1439, 8, 2018, 4, 17}, {1439, 9, 2018, 5, 17},
+    {1439, 10, 2018, 6, 15}, {1439, 12, 2018, 8, 12}, {1440, 1, 2018, 9, 11}, {1440, 3, 2018, 11, 9},
+    {1440, 7, 2019, 3, 8}, {1440, 8, 2019, 4, 7}, {1440, 9, 2019, 5, 6}, {1440, 10, 2019, 6, 5},
+    {1440, 11, 2019, 7, 4}, {1440, 12, 2019, 8, 2}, {1441, 2, 2019, 9, 30}, {1441, 5, 2019, 12, 27},
+    {1441, 7, 2020, 2, 25}, {1441, 9, 2020, 4, 24}, {1441, 10, 2020, 5, 24}, {1441, 12, 2020, 7, 22},
+    {1442, 2, 2020, 9, 18}, {1442, 7, 2021, 2, 13}, {1442, 8, 2021, 3, 14}, {1442, 9, 2021, 4, 13},
+    {1442, 10, 2021, 5, 13}, {1442, 11, 2021, 6, 12}, {1442, 12, 2021, 7, 11}, {1443, 2, 2021, 9, 8},
+    {1443, 7, 2022, 2, 2}, {1443, 8, 2022, 3, 4}, {1443, 9, 2022, 4, 2}, {1443, 10, 2022, 5, 2},
+    {1443, 11, 2022, 6, 1}, {1443, 12, 2022, 6, 30}, {1444, 2, 2022, 8, 28}, {1444, 3, 2022, 9, 27},
+    {1444, 6, 2022, 12, 25}, {1444, 7, 2023, 1, 23}, {1444, 8, 2023, 2, 21}, {1444, 9, 2023, 3, 23},
+    {1444, 10, 2023, 4, 21}, {1444, 12, 2023, 6, 19}, {1445, 1, 2023, 7, 19}, {1445, 2, 2023, 8, 17},
+    {1445, 4, 2023, 10, 16}, {1445, 5, 2023, 11, 15}, {1445, 7, 2024, 1, 13}, {1445, 8, 2024, 2, 11},
+    {1445, 9, 2024, 3, 11}, {1445, 10, 2024, 4, 10}, {1445, 12, 2024, 6, 7}, {1446, 1, 2024, 7, 7},
+    {1446, 2, 2024, 8, 6}, {1446, 3, 2024, 9, 4}, {1446, 7, 2025, 1, 1}, {1446, 8, 2025, 1, 31},
+    {1446, 9, 2025, 3, 1}, {1446, 10, 2025, 3, 31}, {1446, 11, 2025, 4, 29}, {1446, 12, 2025, 5, 28},
+    {1447, 1, 2025, 6, 26}, {1447, 2, 2025, 7, 26}, {1447, 3, 2025, 8, 24}, {1447, 4, 2025, 9, 23},
+    {1447, 5, 2025, 10, 23}, {1447, 6, 2025, 11, 22}, {1447, 7, 2025, 12, 21}, {1447, 8, 2026, 1, 20},
+    {1447, 9, 2026, 2, 19}, {1447, 10, 2026, 3, 20}, {1447, 11, 2026, 4, 19}, {1447, 12, 2026, 5, 18},
+    {1448, 1, 2026, 6, 16}, {1448, 2, 2026, 7, 15}, {1448, 3, 2026, 8, 14}, {1448, 4, 2026, 9, 13},
+    {1448, 5, 2026, 10, 12}, {1448, 6, 2026, 11, 11},
+};
+#define N (int)(sizeof ROWS / sizeof ROWS[0])
+
+static const HijriLocation CAIRO = {30.0444, 31.2357, 23.0, "Cairo"};
+
+/* The evening `back` days before row i's start. */
+static HijriMonthDecision evening(int i, int back, HijriLocalPredicate p) {
+  int y, m;
+  double d;
+  hijri_gregorian_from_jd(
+      floor(hijri_jd_from_gregorian(ROWS[i][2], ROWS[i][3], ROWS[i][4])) -
+          back + 0.5,
+      &y, &m, &d);
+  return hijri_evaluate_evening(y, m, (int)floor(d), &CAIRO, p);
+}
+
+/* Conjunction before sunset, moonset after sunset, lag at least `min`. */
+static int lag_rule(const HijriEveningParameters *p, double min) {
+  return p->conjunction_before_sunset && p->moonset_status == HIJRI_EVENT_OK &&
+         p->moonset_after_sunset && p->lag_time_minutes >= min;
+}
+
+/* pass[i][0] is the evening before row i, pass[i][1] two evenings before. */
+static int pass[N][2];
+static HijriEveningParameters params[N][2];
+
+static int exact(int lo, int hi) {
+  int i, n = 0;
+  for (i = lo; i < hi; i++) n += pass[i][0] && !pass[i][1];
+  return n;
+}
+
+static void print_row(const char *name) {
+  int i, late = 0, early = 0;
+  for (i = 0; i < N; i++) {
+    late += !pass[i][0];
+    early += pass[i][0] && pass[i][1];
+  }
+  printf("| %s | %d | %d | %d |\n", name, exact(0, N), late, early);
+}
+
+static void set_lag(double min) {
+  int i, b;
+  for (i = 0; i < N; i++)
+    for (b = 0; b < 2; b++) pass[i][b] = lag_rule(&params[i][b], min);
+}
+
+/* The threshold from 0 to 20 min in steps of 0.5 with the most exact on rows
+ * [lo, hi), the smallest on a tie. */
+static double tune(int lo, int hi) {
+  double t, best_t = 0.0;
+  int best = -1;
+  for (t = 0.0; t <= 20.0; t += 0.5) {
+    set_lag(t);
+    if (exact(lo, hi) > best) {
+      best = exact(lo, hi);
+      best_t = t;
+    }
+  }
+  return best_t;
+}
+
+static int day_one(int i, int entry) {
+  HijriDate h;
+  int ok = entry ? hijri_authority_from_gregorian(
+                       HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, ROWS[i][2],
+                       ROWS[i][3], ROWS[i][4], &h) != HIJRI_AUTHORITY_UNRESOLVED
+                 : hijri_umm_al_qura_from_gregorian(ROWS[i][2], ROWS[i][3],
+                                                    ROWS[i][4], &h);
+  return ok && h.year == ROWS[i][0] && h.month == ROWS[i][1] && h.day == 1;
+}
+
+int main(void) {
+  static const struct {
+    const char *name;
+    HijriLocalPredicate p;
+  } preds[] = {
+      {"fatwa 12825, `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`",
+       HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA},
+      {"`HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET`",
+       HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET},
+      {"`HIJRI_PREDICATE_WUJUDUL_HILAL`", HIJRI_PREDICATE_WUJUDUL_HILAL},
+  };
+  int i, b, k, uq = 0, n36 = 0, uq36 = 0, entry36 = 0, half = N / 2;
+  double t1, t2;
+
+  printf("| Rule | Exact of %d | Late | Early |\n|---|---|---|---|\n", N);
+  for (k = 0; k < 3; k++) {
+    for (i = 0; i < N; i++)
+      for (b = 0; b < 2; b++) {
+        HijriMonthDecision d = evening(i, b + 1, preds[k].p);
+        pass[i][b] = d.month_starts_next_day;
+        params[i][b] = d.parameters;
+      }
+    print_row(preds[k].name);
+  }
+  set_lag(10.0);
+  print_row("conjunction before sunset, moonset after sunset, lag at least 10 min");
+  for (i = 0; i < N; i++) uq += day_one(i, 0);
+  printf("| Umm al-Qura table, day 1 on the start | %d | n/a | n/a |\n\n", uq);
+
+  for (i = 0; i < N; i++) {
+    if (ROWS[i][1] != 9 && ROWS[i][1] != 10 && ROWS[i][1] != 12) continue;
+    n36++;
+    uq36 += day_one(i, 0);
+    entry36 += day_one(i, 1);
+  }
+  printf("| Ramadan, Shawwal and Dhu al-Hijjah | Day 1 on the start |\n"
+         "|---|---|\n");
+  printf("| `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` | %d of %d |\n", entry36, n36);
+  printf("| Umm al-Qura table | %d of %d |\n\n", uq36, n36);
+
+  t1 = tune(0, half);
+  t2 = tune(half, N);
+  set_lag(t1);
+  printf("Tuned on rows 1 to %d: %.1f min, %d of %d exact on rows %d to %d\n",
+         half, t1, exact(half, N), N - half, half + 1, N);
+  set_lag(t2);
+  printf("Tuned on rows %d to %d: %.1f min, %d of %d exact on rows 1 to %d\n",
+         half + 1, N, t2, exact(0, half), half, half);
+  return 0;
+}
+```
 
 ## Thresholds
 
