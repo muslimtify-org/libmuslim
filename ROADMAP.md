@@ -447,6 +447,8 @@ above. Muhammadiyah's published calendar later settled it, as below.
 
 **Egypt admitted (2026-11).** `hijri.h` v0.8.0 has `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA`, the condition of Dar al-Ifta's fatwa 12825 (2016) at Cairo: moonset after sunset and at least 15 h 40 min from the conjunction to moonset. Against 94 month starts Dar al-Ifta announced from 1436 to 1448 H it supports 60, never early. Dar al-Ifta decides by sighting and has accepted sightings this condition rules out, so the entry is the stated condition, not a model of the decisions. See `docs/research/2026-11-18-egypt-dar-al-ifta.md`.
 
+**Egypt entry rule changed (2026-11).** `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` computes `HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET` at Cairo, fatwa 12825 without its 15 h 40 min age condition, with rule_from 2015-06-18. Against the same 94 announced starts it gives the announced day on 80, starts 13 a day early and 1 a day late, where the fatwa condition gave 60 and was late on 34. On the 36 Ramadan, Shawwal and Dhu al-Hijjah starts it gives day 1 on 30, the same as the Umm al-Qura table. A lag threshold tuned on the starts did not hold on months it was not tuned on, so the entry has none. The fatwa condition stays callable as `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`. See `docs/research/2026-11-18-egypt-dar-al-ifta.md`.
+
 ### Observation integration
 
 Provide optional data structures for applications that combine calculated

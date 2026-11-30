@@ -144,7 +144,7 @@ KHGT, Kalender Hijriah Global Tunggal, is the same global idea as the section ab
 month starts  ⟺  moonset after sunset  AND  conjunction to moonset ≥ 15 h 40 min
 ```
 
-Dar al-Ifta al-Misriyya announces each month after sighting. Its fatwa 12825 of 16 June 2016 accepts a sighting only when the Moon sets after the Sun and that moonset falls 15 hours 40 minutes or more after the conjunction. `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` computes that condition at Cairo with `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`. Against 94 month starts Dar al-Ifta announced from Ramadan 1436 to Jumada al-Akhira 1448 it supports 60 and is never early, because Dar al-Ifta has accepted sightings the condition rules out. See `docs/research/2026-11-18-egypt-dar-al-ifta.md`.
+Dar al-Ifta al-Misriyya announces each month after sighting. Its fatwa 12825 of 16 June 2016 accepts a sighting only when the Moon sets after the Sun and that moonset falls 15 hours 40 minutes or more after the conjunction, which is `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`. Dar al-Ifta has accepted sightings the age condition rules out, so `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` computes `HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET` at Cairo instead: the conjunction before sunset and the Moon setting after the Sun. Against 94 month starts Dar al-Ifta announced from Ramadan 1436 to Jumada al-Akhira 1448 the entry gives the announced day on 80, starts 13 a day early and 1 a day late. The fatwa condition gives the announced day on 60 and is late on the other 34. See `docs/research/2026-11-18-egypt-dar-al-ifta.md`.
 
 ## 8. Step 6: quantitative visibility models (Yallop, Odeh)
 

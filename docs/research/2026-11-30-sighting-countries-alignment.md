@@ -41,7 +41,7 @@ Two kinds of option are information only, because no function computes them. The
 | Umm al-Qura table | yes | 6 | 28 | 0 | 2 |
 | Diyanet global rule | yes | 6 | 30 | 0 | 0 |
 | KHGT | yes | 5 | 29 | 0 | 2 |
-| Egypt entry | yes | 24 | 12 | 0 | 0 |
+| Egypt entry | yes | 8 | 26 | 0 | 2 |
 | MABIMS 2021 at Islamabad | yes | 26 | 10 | 0 | 0 |
 | MABIMS 2021 at Karachi | yes | 26 | 10 | 0 | 0 |
 | Wujudul Hilal at Islamabad | yes | 10 | 24 | 0 | 2 |
@@ -69,7 +69,7 @@ Two kinds of option are information only, because no function computes them. The
 | Umm al-Qura table | yes | 0 | 33 | 0 | 3 |
 | Diyanet global rule | yes | 1 | 33 | 0 | 2 |
 | KHGT | yes | 0 | 32 | 0 | 4 |
-| Egypt entry | yes | 17 | 19 | 0 | 0 |
+| Egypt entry | yes | 2 | 31 | 0 | 3 |
 | MABIMS 2021 at Dhaka | yes | 19 | 17 | 0 | 0 |
 | MABIMS 2021 at Rajshahi | yes | 19 | 17 | 0 | 0 |
 | Wujudul Hilal at Dhaka | yes | 4 | 30 | 0 | 2 |
@@ -97,7 +97,7 @@ Two kinds of option are information only, because no function computes them. The
 | Umm al-Qura table | yes | 32 | 3 | 0 | 0 |
 | Diyanet global rule | yes | 32 | 2 | 1 | 0 |
 | KHGT | yes | 31 | 4 | 0 | 0 |
-| Egypt entry | yes | 19 | 0 | 16 | 0 |
+| Egypt entry | yes | 30 | 3 | 2 | 0 |
 | MABIMS 2021 at Abuja | yes | 27 | 0 | 8 | 0 |
 | MABIMS 2021 at Lagos | yes | 27 | 0 | 8 | 0 |
 | Wujudul Hilal at Abuja | yes | 29 | 4 | 2 | 0 |
@@ -125,7 +125,7 @@ Two kinds of option are information only, because no function computes them. The
 | Umm al-Qura table | yes | 21 | 1 | 0 | 0 |
 | Diyanet global rule | yes | 20 | 1 | 1 | 0 |
 | KHGT | yes | 21 | 1 | 0 | 0 |
-| Egypt entry | yes | 9 | 0 | 13 | 0 |
+| Egypt entry | yes | 19 | 1 | 2 | 0 |
 | MABIMS 2021 at Baghdad | yes | 14 | 0 | 8 | 0 |
 | MABIMS 2021 at Mosul | yes | 13 | 0 | 9 | 0 |
 | Wujudul Hilal at Baghdad | yes | 19 | 1 | 2 | 0 |
@@ -153,7 +153,7 @@ Two kinds of option are information only, because no function computes them. The
 | Umm al-Qura table | yes | 12 | 2 | 2 | 0 |
 | Diyanet global rule | yes | 10 | 3 | 3 | 0 |
 | KHGT | yes | 11 | 3 | 2 | 0 |
-| Egypt entry | yes | 7 | 0 | 9 | 0 |
+| Egypt entry | yes | 12 | 1 | 3 | 0 |
 | MABIMS 2021 at Kabul | yes | 5 | 1 | 10 | 0 |
 | MABIMS 2021 at Herat | yes | 5 | 1 | 10 | 0 |
 | Wujudul Hilal at Kabul | yes | 12 | 1 | 3 | 0 |
@@ -191,7 +191,7 @@ The rule was fixed before scoring. A country's "Use" is the callable option with
 ## What the scores say
 
 - Nigeria and Iraq's Sunni Endowment follow the Saudi court: Nigeria on all 35 of its starts, Iraq on 21 of 22. The Umm al-Qura table predicts them at 32 of 35 and 21 of 22, above the 90% line.
-- Afghanistan follows the Saudi court on 12 of its 16 starts. The table, Wujudul Hilal, and conjunction and moonset tie at 12, below the line. Its record is the thinnest here.
+- Afghanistan follows the Saudi court on 12 of its 16 starts. The table, the Egypt entry, Wujudul Hilal, and conjunction and moonset tie at 12, below the line. Its record is the thinnest here.
 - Pakistan sights for itself and is usually a day after Saudi Arabia: the table is exact on only 6 of 36 and the court on 7. A visibility threshold fits it far better, Egypt's rule at Islamabad at 28 of 36, then the 5 and 8 degree rule at Islamabad at 27, but nothing reaches the line.
 - Bangladesh is a day after the Saudi court on every one of its 36 starts. The 5 and 8 degree rule at Dhaka is its best fit at 23 of 36.
 - The second site changed little: for any one predicate the two sites differ by at most two starts, and evaluating at either site never beat a country's best callable option.

@@ -970,9 +970,10 @@ typedef enum {
   /* Muhammadiyah's Kalender Hijriah Global Tunggal from 1447 H. Its published
    * table for 1447 to 1492 H, and its stated global rule outside the table. */
   HIJRI_AUTHORITY_MUHAMMADIYAH_KHGT,
-  /* Egypt, Dar al-Ifta al-Misriyya. The astronomical condition of its 2016
-   * fatwa at Cairo, checked against its announced month starts. Egypt
-   * decides by sighting, so read validated_supported before trusting it. */
+  /* Egypt, Dar al-Ifta al-Misriyya, at Cairo. The Moon sets after the Sun
+   * with the conjunction before sunset, the part of Dar al-Ifta's 2016 fatwa
+   * its announced month starts bear out. Egypt decides by sighting, so read
+   * validated_supported before trusting it. */
   HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA,
   HIJRI_AUTHORITY_COUNT
 } HijriAuthority;
@@ -3271,15 +3272,18 @@ static const HijriAuthorityEntry hijri__authority_table[HIJRI_AUTHORITY_COUNT] =
      {-(7.0 + 48.0 / 60.0), 110.0 + 21.0 / 60.0, 90.0, "Yogyakarta"},
      {2025, 6, 26}, {0, 0, 0},
      HIJRI_VALIDATION_PUBLISHED_TABLE, 552, 552},
-    /* rule_from is the date of fatwa 12825, the most recent dated Dar
-     * al-Ifta page stating a threshold. Dar al-Ifta announces after sighting,
-     * and it has announced months this condition rules out at Cairo, so the
-     * counts are the condition against the announcements, not a claim that
-     * Dar al-Ifta applies it. See docs/research/2026-11-18-egypt-dar-al-ifta.md. */
+    /* rule_from is this entry's first validated month start, Ramadan 1436.
+     * The predicate is fatwa 12825 without its 15 h 40 min age condition,
+     * which Dar al-Ifta's announcements show it does not apply. Against its
+     * announced starts the rule gives the announced day on 80, starts 13 a
+     * day early and 1 a day late. The full fatwa condition stays callable as
+     * HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA. See
+     * docs/research/2026-11-18-egypt-dar-al-ifta.md. */
     {"Dar al-Ifta, Egypt", HIJRI_BASIS_LOCAL_PREDICATE,
-     HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA, {30.0444, 31.2357, 23.0, "Cairo"},
-     {2016, 6, 16}, {0, 0, 0},
-     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 60, 94},
+     HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET,
+     {30.0444, 31.2357, 23.0, "Cairo"},
+     {2015, 6, 18}, {0, 0, 0},
+     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 93, 94},
 };
 
 /* Each authority's kind, positional in HijriAuthority order like the table
