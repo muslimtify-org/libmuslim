@@ -4,6 +4,8 @@ An stb-style collection of single-header C libraries for Muslim applications.
 Drop a header in, define its `*_IMPLEMENTATION` macro in one translation unit,
 and you are done. C11 and C++17, no build system, no package manager.
 
+**Documentation:** [muslimtify.org](https://www.muslimtify.org/docs/category/c)
+
 | Header | Version | Provides | Depends on |
 |---|---|---|---|
 | [`prayertimes.h`](prayertimes.h) | `v0.2.4` | Prayer times, 21 calculation methods | `<math.h>` |
