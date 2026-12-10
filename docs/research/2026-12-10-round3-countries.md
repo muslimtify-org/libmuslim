@@ -49,7 +49,7 @@ Two kinds of option are information only, because no function computes them. The
 
 The rule for "Use" was fixed before scoring. The best option is the callable option with the most exact starts, ties going to the first listed. It is recommended when exact on at least 90% of the country's sourced starts. Otherwise the row reads "no good fit". Fewer than 12 sourced starts gives "insufficient record".
 
-For each country whose best local-predicate option is exact on at least 90% of its starts, the program runs a half-split check. It takes the country's starts in the order of its fixture table, chooses the best local-predicate option on starts 1 to n/2 (rounded down), and scores that choice on the rest, then does the reverse. It lists every option tied at the top of each half with its score on the other half, and the tie is taken by listing order. The country is a candidate for an entry when its best local-predicate option is exact on at least 90% of all its starts and the two held-out scores of the options taken by listing order add up to at least 90%.
+For each country with at least 12 sourced starts whose best local-predicate option is exact on at least 90% of its starts, the program runs a half-split check. It takes the country's starts in the order of its fixture table, chooses the best local-predicate option on starts 1 to n/2 (rounded down), and scores that choice on the rest, then does the reverse. It lists every option tied at the top of each half with its score on the other half, and the tie is taken by listing order. The country is a candidate for an entry when it has at least 12 sourced starts, its best local-predicate option is exact on at least 90% of all its starts, and the two held-out scores of the options taken by listing order add up to at least 90%.
 
 ## Scores
 
@@ -418,18 +418,6 @@ For each country whose best local-predicate option is exact on at least 90% of i
 |---|---|---|---|---|---|
 | Morocco | starts 1 to 18 | Yallop zone A or B at Agadir | yes | 18 of 18 | 16 of 18 |
 | Morocco | starts 19 to 36 | Yallop zone A or B at Agadir | yes | 16 of 18 | 18 of 18 |
-| Yemen | starts 1 to 5 | Wujudul Hilal at Sanaa | yes | 5 of 5 | 5 of 6 |
-| Yemen | starts 1 to 5 | Wujudul Hilal at Hodeidah | no | 5 of 5 | 5 of 6 |
-| Yemen | starts 1 to 5 | lag at least 5 min at Sanaa | no | 5 of 5 | 5 of 6 |
-| Yemen | starts 1 to 5 | lag at least 5 min at Hodeidah | no | 5 of 5 | 5 of 6 |
-| Yemen | starts 1 to 5 | conjunction and moonset at Sanaa | no | 5 of 5 | 5 of 6 |
-| Yemen | starts 1 to 5 | conjunction and moonset at Hodeidah | no | 5 of 5 | 5 of 6 |
-| Yemen | starts 6 to 11 | Wujudul Hilal at Sanaa | yes | 5 of 6 | 5 of 5 |
-| Yemen | starts 6 to 11 | Wujudul Hilal at Hodeidah | no | 5 of 6 | 5 of 5 |
-| Yemen | starts 6 to 11 | lag at least 5 min at Sanaa | no | 5 of 6 | 5 of 5 |
-| Yemen | starts 6 to 11 | lag at least 5 min at Hodeidah | no | 5 of 6 | 5 of 5 |
-| Yemen | starts 6 to 11 | conjunction and moonset at Sanaa | no | 5 of 6 | 5 of 5 |
-| Yemen | starts 6 to 11 | conjunction and moonset at Hodeidah | no | 5 of 6 | 5 of 5 |
 | Uzbekistan | starts 1 to 12 | Wujudul Hilal at Tashkent | yes | 12 of 12 | 11 of 12 |
 | Uzbekistan | starts 1 to 12 | Wujudul Hilal at Nukus | no | 12 of 12 | 11 of 12 |
 | Uzbekistan | starts 1 to 12 | lag at least 5 min at Nukus | no | 12 of 12 | 11 of 12 |
@@ -445,7 +433,6 @@ For each country whose best local-predicate option is exact on at least 90% of i
 | Country | Best local-predicate option | Exact | Held out | Candidate |
 |---|---|---|---|---|
 | Morocco | Yallop zone A or B at Agadir | 34 of 36 | 34 of 36 | yes |
-| Yemen | Wujudul Hilal at Sanaa | 10 of 11 | 10 of 11 | yes |
 | Uzbekistan | Wujudul Hilal at Tashkent | 23 of 24 | 23 of 24 | yes |
 
 ## What the scores say
@@ -463,10 +450,9 @@ For each country whose best local-predicate option is exact on at least 90% of i
 
 ## Candidates for an entry
 
-The program marks three countries:
+The program marks two countries. Yemen (11 starts) and Somalia (7) are under the 12-start floor, so they get no half-split row and no candidate status, and both read "insufficient record".
 
 - Morocco: Yallop zone A or B at Agadir, exact on 34 of 36. Chosen on both halves, it scores 16 of 18 and 18 of 18 held out, 34 of 36 together.
-- Yemen: Wujudul Hilal at Sanaa, exact on 10 of 11 and 10 of 11 held out. Its 11 starts are under the 12-start floor of the Use rule, which the candidate rule does not repeat, so its map row reads "insufficient record".
 - Uzbekistan: Wujudul Hilal at Tashkent, exact on 23 of 24 and 23 of 24 held out. Its Use is the Diyanet global rule, which is exact on 23 of 24 already. Uzbekistan's fixture lists its Ramadan rows first, so starts 1 to 12 are 10 Ramadan and 2 Shawwal rows, and starts 13 to 24 are the other Shawwal and Dhu al-Hijjah rows.
 
 ## Decisions on the data
@@ -1010,7 +996,7 @@ int main(void) {
                country, total, sc[best].name, sc[best].n[EXACT]);
     /* Half-split check: choose among the local predicates on one half, in
      * listing order, and score the choice on the other half. */
-    if (sc[lbest].n[EXACT] * 10 >= total * 9) {
+    if (total >= 12 && sc[lbest].n[EXACT] * 10 >= total * 9) {
       int held = 0;
       for (h = 0; h < 2; h++) {
         int from = h ? total / 2 : 0, to = h ? total : total / 2;
