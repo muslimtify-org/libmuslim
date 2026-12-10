@@ -146,6 +146,10 @@ month starts  ⟺  moonset after sunset  AND  conjunction to moonset ≥ 15 h 40
 
 Dar al-Ifta al-Misriyya announces each month after sighting. Its fatwa 12825 of 16 June 2016 accepts a sighting only when the Moon sets after the Sun and that moonset falls 15 hours 40 minutes or more after the conjunction, which is `HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA`. Dar al-Ifta has accepted sightings the age condition rules out, so `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` computes `HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET` at Cairo instead: the conjunction before sunset and the Moon setting after the Sun. Against 94 month starts Dar al-Ifta announced from Ramadan 1436 to Jumada al-Akhira 1448 the entry gives the announced day on 80, starts 13 a day early and 1 a day late. The fatwa condition gives the announced day on 60 and is late on the other 34. See `docs/research/2026-11-18-egypt-dar-al-ifta.md`.
 
+### Pakistan and Bangladesh (Yallop's zones)
+
+Pakistan's Central Ruet-e-Hilal Committee and Bangladesh's National Moon Sighting Committee announce each month after sighting and publish no numeric condition. Their entries compute Yallop's q, described in section 8, at the capital and threshold it at his zone bounds. `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` computes `HIJRI_PREDICATE_YALLOP_A_OR_B` at Islamabad, q above -0.014, and `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` computes `HIJRI_PREDICATE_YALLOP_A` at Dhaka, q above 0.216. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts each announced from 1436 to 1447 H, the Pakistan entry gives the announced day on 33 and is late on the other 3, and the Bangladesh entry gives it on 35 and starts 1 a day early. See `docs/research/2026-12-10-pakistan-bangladesh-yallop.md`.
+
 ## 8. Step 6: quantitative visibility models (Yallop, Odeh)
 
 These two produce a graded classification instead of one fixed threshold. Both come from published research that correlated historical sighting reports with ARCV and crescent width.

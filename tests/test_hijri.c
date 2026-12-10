@@ -61,7 +61,7 @@ static HijriEveningParameters parameters(double center_altitude,
   HijriEveningParameters value = {
       0.0, 0.0, 0.0, HIJRI_EVENT_OK, HIJRI_EVENT_OK, 0.0, 0.0,
       0.0, 0.0, 0.0, 0.0, 0.0, 0,              0,
-      0.0};
+      0.0, 0.0};
   value.sunset_status = HIJRI_EVENT_OK;
   value.moonset_status = HIJRI_EVENT_OK;
   value.moon_center_geometric_altitude_deg = center_altitude;
@@ -73,6 +73,12 @@ static HijriEveningParameters parameters(double center_altitude,
   value.lag_time_minutes = lag;
   value.conjunction_before_sunset = conjunction_before;
   value.moonset_after_sunset = moonset_after;
+  return value;
+}
+
+static HijriEveningParameters with_q(double q) {
+  HijriEveningParameters value = parameters(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1, 1);
+  value.yallop_q = q;
   return value;
 }
 
@@ -468,6 +474,27 @@ static void test_yallop(void) {
   check_true("yallop_unavailable_width_nan",
              isnan(unavailable.crescent_width_arcmin));
   check_true("yallop_unavailable_q_nan", isnan(unavailable.q));
+  {
+    const HijriLocation islamabad = {33.6844, 73.0479, 540.0, "Islamabad"};
+    const HijriLocation dhaka = {23.8103, 90.4125, 4.0, "Dhaka"};
+    check_close("yallop_q_params_islamabad",
+                hijri_compute_evening_parameters(
+                    2015, 6, 18, &islamabad,
+                    &HIJRI_SUNSET_CONVENTION_ASTRONOMICAL)
+                    .yallop_q,
+                hijri_yallop_evaluate_evening(2015, 6, 18, &islamabad).q, 0.0);
+    check_close("yallop_q_params_dhaka",
+                hijri_compute_evening_parameters(
+                    2015, 6, 18, &dhaka,
+                    &HIJRI_SUNSET_CONVENTION_ASTRONOMICAL)
+                    .yallop_q,
+                hijri_yallop_evaluate_evening(2015, 6, 18, &dhaka).q, 0.0);
+    check_true("yallop_q_params_no_sunset_nan",
+               isnan(hijri_compute_evening_parameters(
+                         2025, 6, 21, &north_pole,
+                         &HIJRI_SUNSET_CONVENTION_ASTRONOMICAL)
+                         .yallop_q));
+  }
 }
 
 static void test_odeh(void) {
@@ -676,7 +703,9 @@ static void test_orchestration(void) {
        HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET},
       {"geocentric_altitude_5_elongation_8",
        HIJRI_PREDICATE_GEOCENTRIC_ALTITUDE_5_ELONGATION_8},
-      {"egypt_dar_al_ifta", HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA}};
+      {"egypt_dar_al_ifta", HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA},
+      {"yallop_a", HIJRI_PREDICATE_YALLOP_A},
+      {"yallop_a_or_b", HIJRI_PREDICATE_YALLOP_A_OR_B}};
   size_t date_index;
   size_t predicate_index;
 
@@ -2170,6 +2199,140 @@ static void test_egypt_official_calendar(void) {
              got.year == 1446 && got.month == 10 && got.day == 1);
 }
 
+/* Pakistan: every Ramadan, Shawwal and Dhu al-Hijjah start the Central
+ * Ruet-e-Hilal Committee announced, Ramadan 1436 to Dhu al-Hijjah 1447.
+ *
+ * Provenance: the "Pakistan" rows of STARTS in the program under "Fixtures" of
+ * docs/research/2026-11-30-sighting-countries-alignment.md, copied in the
+ * same order. The unofficial Peshawar committee's days are not scored.
+ *
+ * The entry is Yallop's zone A or B at Islamabad, and the committee decides by
+ * sighting. The rule gives the announced day on 33 of the 36 starts and none
+ * a day early. See docs/research/2026-12-10-pakistan-bangladesh-yallop.md.
+ *
+ * Mutation record, run on 2026-12-10:
+ * The two registry rows' predicates swapped, Pakistan on HIJRI_PREDICATE_YALLOP_A
+ * and Bangladesh on HIJRI_PREDICATE_YALLOP_A_OR_B.
+ * Observed:
+ *      FAIL exact/pakistan_supported_matches_entry actual=29 expected=33
+ *      FAIL exact/bangladesh_early_count actual=7 expected=1
+ *      FAIL exact/authority_pakistan_predicate actual=8 expected=9
+ *      FAIL exact/authority_bangladesh_predicate actual=9 expected=8
+ *      FAIL exact/authority_pakistan_supported_matches_fixture actual=29 expected=33
+ *      Hijri tests: 3971 checks, 5 failures
+ * Swapping back restores 3971 checks with 0 failures. */
+static const int PAKISTAN_STARTS[][3] = {
+    {2015, 6, 19}, {2015, 7, 18}, {2015, 9, 16}, {2016, 6, 7},
+    {2016, 7, 6}, {2016, 9, 4}, {2017, 5, 28}, {2017, 6, 26},
+    {2017, 8, 24}, {2018, 5, 17}, {2018, 6, 16}, {2018, 8, 13},
+    {2019, 5, 7}, {2019, 6, 5}, {2019, 8, 3}, {2020, 4, 25},
+    {2020, 5, 24}, {2020, 7, 23}, {2021, 4, 14}, {2021, 5, 13},
+    {2021, 7, 12}, {2022, 4, 3}, {2022, 5, 3}, {2022, 7, 1},
+    {2023, 3, 23}, {2023, 4, 22}, {2023, 6, 20}, {2024, 3, 12},
+    {2024, 4, 10}, {2024, 6, 8}, {2025, 3, 2}, {2025, 3, 31},
+    {2025, 5, 29}, {2026, 2, 19}, {2026, 3, 21}, {2026, 5, 18}};
+
+/* Bangladesh: every Ramadan, Shawwal and Dhu al-Hijjah start the National
+ * Moon Sighting Committee announced, Ramadan 1436 to Dhu al-Hijjah 1447.
+ *
+ * Provenance: the "Bangladesh" rows of STARTS in the program under "Fixtures"
+ * of docs/research/2026-11-30-sighting-countries-alignment.md, copied in the
+ * same order.
+ *
+ * The entry is Yallop's zone A at Dhaka, and the committee decides by
+ * sighting. The rule gives the announced day on all 36 starts and starts 1 a
+ * day early. See docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
+static const int BANGLADESH_STARTS[][3] = {
+    {2015, 6, 19}, {2015, 7, 18}, {2015, 9, 16}, {2016, 6, 7},
+    {2016, 7, 7}, {2016, 9, 4}, {2017, 5, 28}, {2017, 6, 26},
+    {2017, 8, 24}, {2018, 5, 18}, {2018, 6, 16}, {2018, 8, 13},
+    {2019, 5, 7}, {2019, 6, 5}, {2019, 8, 3}, {2020, 4, 25},
+    {2020, 5, 25}, {2020, 7, 23}, {2021, 4, 14}, {2021, 5, 14},
+    {2021, 7, 12}, {2022, 4, 3}, {2022, 5, 3}, {2022, 7, 1},
+    {2023, 3, 24}, {2023, 4, 22}, {2023, 6, 20}, {2024, 3, 12},
+    {2024, 4, 11}, {2024, 6, 8}, {2025, 3, 2}, {2025, 3, 31},
+    {2025, 5, 29}, {2026, 2, 19}, {2026, 3, 21}, {2026, 5, 19}};
+
+static void test_pakistan_official_calendar(void) {
+  const HijriAuthorityEntry *e =
+      hijri_authority_get(HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL);
+  const size_t total = sizeof(PAKISTAN_STARTS) / sizeof(PAKISTAN_STARTS[0]);
+  HijriAnnouncedStart announced[1] = {{{2016, 7, 6}, 1437, 10}};
+  HijriDate got;
+  int support, early;
+
+  check_true("pakistan_entry_present", e != 0);
+  if (e == 0) {
+    return;
+  }
+  count_start_support(PAKISTAN_STARTS, total, &e->reference, e->predicate,
+                      &support, &early);
+  check_int("pakistan_supported_matches_entry", support, e->validated_supported);
+  check_int("pakistan_total_matches_entry", (int)total, e->validated_total);
+  check_int("pakistan_early_count", early, 0);
+
+  /* Real Islamabad evenings. The committee began Ramadan 1437 on 2016-06-07:
+   * the evening before passes zone A or B and the one before that fails. */
+  check_int("pakistan_entry_passes_2016_06_06",
+            hijri_evaluate_evening(2016, 6, 6, &e->reference, e->predicate)
+                .month_starts_next_day,
+            1);
+  check_int("pakistan_entry_fails_2016_06_05",
+            hijri_evaluate_evening(2016, 6, 5, &e->reference, e->predicate)
+                .month_starts_next_day,
+            0);
+
+  /* An announcement the rule misses moves the date. The committee began
+   * Shawwal 1437 on 2016-07-06, a day after the rule. */
+  check_int("pakistan_computed_status_2016_07_06",
+            (int)hijri_authority_from_gregorian(
+                HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL, 2016, 7, 6, &got),
+            (int)HIJRI_AUTHORITY_IN_RULE_PERIOD);
+  check_true("pakistan_computed_2016_07_06",
+             got.year == 1437 && got.month == 9 && got.day == 30);
+  check_int("pakistan_announced_status_2016_07_06",
+            (int)hijri_authority_from_gregorian_announced(
+                HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL, announced, 1, 2016, 7,
+                6, &got),
+            (int)HIJRI_ANNOUNCED_FROM_ANNOUNCEMENT);
+  check_true("pakistan_announced_2016_07_06",
+             got.year == 1437 && got.month == 10 && got.day == 1);
+}
+
+static void test_bangladesh_official_calendar(void) {
+  const HijriAuthorityEntry *e =
+      hijri_authority_get(HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING);
+  const size_t total = sizeof(BANGLADESH_STARTS) / sizeof(BANGLADESH_STARTS[0]);
+  int support, early;
+
+  check_true("bangladesh_entry_present", e != 0);
+  if (e == 0) {
+    return;
+  }
+  count_start_support(BANGLADESH_STARTS, total, &e->reference, e->predicate,
+                      &support, &early);
+  check_int("bangladesh_supported_matches_entry", support,
+            e->validated_supported);
+  check_int("bangladesh_total_matches_entry", (int)total, e->validated_total);
+  check_int("bangladesh_early_count", early, 1);
+
+  /* Real Dhaka evenings. The committee began Ramadan 1436 on 2015-06-19: the
+   * evening before passes zone A and the one before that fails. 2018-05-16
+   * passes too, a day before the committee's start of 2018-05-18. */
+  check_int("bangladesh_entry_passes_2015_06_18",
+            hijri_evaluate_evening(2015, 6, 18, &e->reference, e->predicate)
+                .month_starts_next_day,
+            1);
+  check_int("bangladesh_entry_fails_2015_06_17",
+            hijri_evaluate_evening(2015, 6, 17, &e->reference, e->predicate)
+                .month_starts_next_day,
+            0);
+  check_int("bangladesh_entry_early_2018_05_16",
+            hijri_evaluate_evening(2018, 5, 16, &e->reference, e->predicate)
+                .month_starts_next_day,
+            1);
+}
+
 /* Singapore: the MUIS calendar, every month start of 2024 and 2025, plus the
  * two announced starts of 2026.
  *
@@ -2921,7 +3084,15 @@ static void test_authority_registry(void) {
       {HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, "egypt", HIJRI_BASIS_LOCAL_PREDICATE,
        HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET, 30.0444, 31.2357, 23.0,
        {2015, 6, 18}, {0, 0, 0},
-       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 93, 94}};
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 93, 94},
+      {HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL, "pakistan",
+       HIJRI_BASIS_LOCAL_PREDICATE, HIJRI_PREDICATE_YALLOP_A_OR_B, 33.6844,
+       73.0479, 540.0, {2015, 6, 19}, {0, 0, 0},
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 33, 36},
+      {HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, "bangladesh",
+       HIJRI_BASIS_LOCAL_PREDICATE, HIJRI_PREDICATE_YALLOP_A, 23.8103,
+       90.4125, 4.0, {2015, 6, 19}, {0, 0, 0},
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 36, 36}};
   /* The fixture table behind each local-predicate entry. */
   static const struct {
     HijriAuthority authority;
@@ -2940,7 +3111,12 @@ static void test_authority_registry(void) {
       {HIJRI_AUTHORITY_MUHAMMADIYAH_WUJUDUL_HILAL, "muhammadiyah",
        MUH_STARTS, sizeof(MUH_STARTS) / sizeof(MUH_STARTS[0])},
       {HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, "egypt", EGYPT_STARTS,
-       sizeof(EGYPT_STARTS) / sizeof(EGYPT_STARTS[0])}};
+       sizeof(EGYPT_STARTS) / sizeof(EGYPT_STARTS[0])},
+      {HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL, "pakistan", PAKISTAN_STARTS,
+       sizeof(PAKISTAN_STARTS) / sizeof(PAKISTAN_STARTS[0])},
+      {HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, "bangladesh",
+       BANGLADESH_STARTS,
+       sizeof(BANGLADESH_STARTS) / sizeof(BANGLADESH_STARTS[0])}};
   /* A date, the authority asked, and the status it must return. Each bound
    * is tested on its own day and on the day outside it. */
   static const struct {
@@ -2994,11 +3170,19 @@ static void test_authority_registry(void) {
       {"egypt_first_day", HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2015, 6, 18,
        HIJRI_AUTHORITY_IN_RULE_PERIOD},
       {"egypt_day_before", HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA, 2015, 6, 17,
-       HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD}};
+       HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD},
+      {"pakistan_first_day", HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL, 2015, 6, 19,
+       HIJRI_AUTHORITY_IN_RULE_PERIOD},
+      {"pakistan_day_before", HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL, 2015, 6,
+       18, HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD},
+      {"bangladesh_first_day", HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, 2015,
+       6, 19, HIJRI_AUTHORITY_IN_RULE_PERIOD},
+      {"bangladesh_day_before", HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, 2015,
+       6, 18, HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD}};
   char name[96];
   size_t index;
 
-  check_int("authority_count", (int)HIJRI_AUTHORITY_COUNT, 9);
+  check_int("authority_count", (int)HIJRI_AUTHORITY_COUNT, 11);
   check_int("authority_expected_rows",
             (int)(sizeof(EXPECTED) / sizeof(EXPECTED[0])),
             (int)HIJRI_AUTHORITY_COUNT);
@@ -3248,6 +3432,10 @@ static void test_authority_registry(void) {
         {"muhammadiyah_khgt", HIJRI_AUTHORITY_MUHAMMADIYAH_KHGT,
          hijri__kind_khgt},
         {"egypt", HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA,
+         hijri__kind_local_predicate},
+        {"pakistan", HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL,
+         hijri__kind_local_predicate},
+        {"bangladesh", HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING,
          hijri__kind_local_predicate}};
     check_int("authority_kind_rows", (int)(sizeof KINDS / sizeof KINDS[0]),
               (int)HIJRI_AUTHORITY_COUNT);
@@ -3744,6 +3932,9 @@ static int recombine_margins(HijriLocalPredicate predicate,
     return m->terms[0].passes && m->terms[1].passes;
   case HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA:
     return m->terms[0].passes && m->terms[1].passes;
+  case HIJRI_PREDICATE_YALLOP_A:
+  case HIJRI_PREDICATE_YALLOP_A_OR_B:
+    return m->terms[0].passes;
   default:
     return 0;
   }
@@ -4084,6 +4275,20 @@ static void test_decision_margins(void) {
        {HIJRI_UNIT_MINUTES, HIJRI_UNIT_HOURS, HIJRI_UNIT_HOURS},
        {HIJRI_EGYPT_LAG_MINUTES, HIJRI_EGYPT_AGE_AT_MOONSET_HOURS, 0.0},
        {1, 0, 0}},
+      {HIJRI_PREDICATE_YALLOP_A,
+       "yallop_a",
+       1,
+       {HIJRI_TERM_YALLOP_Q},
+       {HIJRI_UNIT_NONE},
+       {HIJRI_YALLOP_ZONE_A_Q},
+       {1}},
+      {HIJRI_PREDICATE_YALLOP_A_OR_B,
+       "yallop_a_or_b",
+       1,
+       {HIJRI_TERM_YALLOP_Q},
+       {HIJRI_UNIT_NONE},
+       {HIJRI_YALLOP_ZONE_B_Q},
+       {1}},
   };
   static const HijriLocation sites[] = {
       {-6.2088, 106.8456, 8.0, "jakarta"},
@@ -4110,6 +4315,8 @@ static void test_decision_margins(void) {
                  HIJRI_RESEARCH_ELONGATION_DEG, 0.0, 0.0, 0.0, 1, 1),
       parameters(0.0, 0.0, 0.0, 0.0, HIJRI_EGYPT_AGE_AT_MOONSET_HOURS,
                  HIJRI_EGYPT_LAG_MINUTES, 1, 1),
+      with_q(HIJRI_YALLOP_ZONE_A_Q),
+      with_q(HIJRI_YALLOP_ZONE_B_Q),
   };
   size_t predicate_index;
   size_t site_index;
@@ -4237,6 +4444,31 @@ static void test_decision_margins(void) {
     }
   }
 
+  /* A hair above each Yallop bound passes, and the predicate agrees. */
+  {
+    HijriEveningParameters over_a = with_q(HIJRI_YALLOP_ZONE_A_Q + 1e-9);
+    HijriEveningParameters over_b = with_q(HIJRI_YALLOP_ZONE_B_Q + 1e-9);
+    check_int("yallop_a_above_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A,
+                                             &over_a),
+              1);
+    check_int("yallop_a_or_b_above_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A_OR_B,
+                                             &over_b),
+              1);
+  }
+  {
+    HijriEveningParameters on_a = with_q(HIJRI_YALLOP_ZONE_A_Q);
+    HijriEveningParameters on_b = with_q(HIJRI_YALLOP_ZONE_B_Q);
+    check_int("yallop_a_on_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A, &on_a),
+              0);
+    check_int("yallop_a_or_b_on_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A_OR_B,
+                                             &on_b),
+              0);
+  }
+
   /* Sunset never found, so every quantity is NAN. Every term of every
    * predicate must report a NAN margin and must not pass. */
   {
@@ -4244,6 +4476,7 @@ static void test_decision_margins(void) {
         parameters(NAN, NAN, NAN, NAN, NAN, NAN, 0, 0);
     dark.sunset_status = HIJRI_EVENT_NOT_FOUND;
     dark.moonset_status = HIJRI_EVENT_NOT_FOUND;
+    dark.yallop_q = NAN;
     for (predicate_index = 0;
          predicate_index < sizeof(table) / sizeof(table[0]);
          predicate_index++) {
@@ -4321,6 +4554,8 @@ int main(void) {
   test_kemenag_published_quantities();
   test_muhammadiyah_official_calendar();
   test_egypt_official_calendar();
+  test_pakistan_official_calendar();
+  test_bangladesh_official_calendar();
   test_muis_official_calendar();
   test_malaysia_official_calendar();
   test_brunei_official_calendar();
@@ -4333,9 +4568,8 @@ int main(void) {
   test_decision_margins();
   test_mabims_states_diverge();
   check_true("all_predicate_enums_represented",
-             HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA - HIJRI_PREDICATE_MABIMS_1992 +
-                     1 ==
-                 8);
+             HIJRI_PREDICATE_YALLOP_A_OR_B - HIJRI_PREDICATE_MABIMS_1992 + 1 ==
+                 10);
   printf("Hijri tests: %d checks, %d failures\n", checks, failures);
   return failures == 0 ? 0 : 1;
 }

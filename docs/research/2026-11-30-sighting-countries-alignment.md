@@ -198,6 +198,8 @@ The rule was fixed before scoring. A country's "Use" is the callable option with
 
 For Pakistan, Bangladesh and Afghanistan, and for months the table misses elsewhere, pass the country's announced starts to `hijri_authority_from_gregorian_announced`.
 
+Pakistan and Bangladesh have entries on Yallop's visibility zones, scored on these starts in `docs/research/2026-12-10-pakistan-bangladesh-yallop.md`.
+
 ## Program
 
 Build from the repository root with `cc -O2 -std=c11 -I. -o score score.c -lm && ./score`. Its output is the tables under "Scores". It takes about 40 seconds, most of it in the two global rules.

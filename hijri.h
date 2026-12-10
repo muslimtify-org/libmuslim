@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-/* hijri.h -- v0.8.0 -- stb-style single-file astronomical Hijri calendar library
+/* hijri.h -- v0.9.0 -- stb-style single-file astronomical Hijri calendar library
  *
  * The version above is this file's own. It is not the libmuslim release
  * tag, which is a calendar date such as 2026.08.18 and covers a snapshot
@@ -710,6 +710,10 @@ hijri_find_relevant_conjunction(double jd_evening, double *result_jd);
  * conjunction. See docs/research/2026-11-18-egypt-dar-al-ifta.md. */
 #define HIJRI_EGYPT_LAG_MINUTES            0.0
 #define HIJRI_EGYPT_AGE_AT_MOONSET_HOURS   (15.0 + 40.0 / 60.0)
+/* Yallop (1997), Technical Note 69: the q bounds of zone A (easily visible)
+ * and zone B (visible in perfect conditions). */
+#define HIJRI_YALLOP_ZONE_A_Q              0.216
+#define HIJRI_YALLOP_ZONE_B_Q              (-0.014)
 
 typedef enum {
   HIJRI_PREDICATE_MABIMS_1992,
@@ -725,7 +729,12 @@ typedef enum {
    * sunset, and 15 h 40 min or more from the conjunction to that moonset.
    * The fatwa also requires the crescent to be seen, which no calculation
    * can supply, so this is the astronomical half of the rule only. */
-  HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA
+  HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA,
+  /* Yallop's zone A, easily visible: yallop_q above HIJRI_YALLOP_ZONE_A_Q. */
+  HIJRI_PREDICATE_YALLOP_A,
+  /* Yallop's zone A or B, visible in perfect conditions or better: yallop_q
+   * above HIJRI_YALLOP_ZONE_B_Q. */
+  HIJRI_PREDICATE_YALLOP_A_OR_B
 } HijriLocalPredicate;
 
 typedef struct {
@@ -788,6 +797,11 @@ typedef struct {
    * HIJRI_PREDICATE_GEOCENTRIC_ALTITUDE_5_ELONGATION_8 thresholds at 5 deg.
    * NAN if sunset_status is not HIJRI_EVENT_OK. */
   double moon_center_geocentric_altitude_deg;
+  /* Yallop's q at his best time, sunset plus 4/9 of the lag, from this
+   * call's sunset and moonset. Equals hijri_yallop_evaluate_evening's q when
+   * the sunset convention is HIJRI_SUNSET_CONVENTION_ASTRONOMICAL. NAN unless
+   * sunset_status and moonset_status are both HIJRI_EVENT_OK. */
+  double yallop_q;
 } HijriEveningParameters;
 
 HIJRIDEF HijriEveningParameters
@@ -802,7 +816,8 @@ hijri_local_predicate_evaluate(HijriLocalPredicate predicate,
 typedef enum {
   HIJRI_UNIT_DEGREES,
   HIJRI_UNIT_HOURS,
-  HIJRI_UNIT_MINUTES
+  HIJRI_UNIT_MINUTES,
+  HIJRI_UNIT_NONE
 } HijriUnit;
 
 typedef enum {
@@ -815,7 +830,8 @@ typedef enum {
   HIJRI_TERM_MOON_GEOCENTRIC_ALTITUDE,
   /* Hours from the relevant conjunction to moonset: moon_age_hours plus
    * lag_time_minutes / 60. NAN whenever either is NAN. */
-  HIJRI_TERM_MOON_AGE_AT_MOONSET
+  HIJRI_TERM_MOON_AGE_AT_MOONSET,
+  HIJRI_TERM_YALLOP_Q
 } HijriDecisionTerm;
 
 typedef struct {
@@ -933,9 +949,10 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Oman, Jordan   no entry. Measured, and neither Saudi calendar fits.
  *   Nigeria, Iraq  HIJRI_AUTHORITY_UMM_AL_QURA. Both follow the Saudi
  *                  Supreme Court. For Iraq, the Sunni Endowment.
- *   Pakistan,      no entry. Measured against every calendar in this
- *   Bangladesh,    file, and none fits well enough to recommend.
- *   Afghanistan
+ *   Pakistan       HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL
+ *   Bangladesh     HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING
+ *   Afghanistan    no entry. Measured against every calendar in this
+ *                  file, and none fits well enough to recommend.
  *
  * For any country, its own announced month starts passed to
  * hijri_authority_from_gregorian_announced take precedence over the
@@ -975,6 +992,14 @@ typedef enum {
    * its announced month starts bear out. Egypt decides by sighting, so read
    * validated_supported before trusting it. */
   HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA,
+  /* Pakistan, the Central Ruet-e-Hilal Committee. Yallop's zone A or B at
+   * Islamabad. Pakistan decides by sighting, so read validated_supported
+   * before trusting it. */
+  HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL,
+  /* Bangladesh, the National Moon Sighting Committee. Yallop's zone A at
+   * Dhaka. Bangladesh decides by sighting, so read validated_supported
+   * before trusting it. */
+  HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING,
   HIJRI_AUTHORITY_COUNT
 } HijriAuthority;
 
@@ -2081,6 +2106,10 @@ static void hijri__evening_positions(HijriEveningParameters *p,
       sun.declination_deg);
 }
 
+static void hijri__yallop_from_parameters(const HijriEveningParameters *p,
+                                          const HijriLocation *loc,
+                                          HijriYallopResult *out);
+
 HIJRIDEF HijriEveningParameters
 hijri_compute_evening_parameters(int gy, int gm, int gd,
                                  const HijriLocation *loc,
@@ -2123,6 +2152,7 @@ hijri_compute_evening_parameters(int gy, int gm, int gd,
   p.lag_time_minutes = NAN;
   p.conjunction_before_sunset = 0;
   p.moonset_after_sunset = 0;
+  p.yallop_q = NAN;
 
   if (p.sunset_status != HIJRI_EVENT_OK) {
     p.jd_sunset_ut = NAN;
@@ -2153,6 +2183,12 @@ hijri_compute_evening_parameters(int gy, int gm, int gd,
     p.moonset_after_sunset = (p.jd_moonset_ut > p.jd_sunset_ut);
   } else {
     p.jd_moonset_ut = NAN;
+  }
+
+  if (p.sunset_status == HIJRI_EVENT_OK && p.moonset_status == HIJRI_EVENT_OK) {
+    HijriYallopResult y;
+    hijri__yallop_from_parameters(&p, loc, &y);
+    p.yallop_q = y.q;
   }
 
   return p;
@@ -2324,6 +2360,10 @@ hijri_local_predicate_evaluate(HijriLocalPredicate predicate,
            p->lag_time_minutes > HIJRI_EGYPT_LAG_MINUTES &&
            p->moon_age_hours + p->lag_time_minutes / 60.0 >=
                HIJRI_EGYPT_AGE_AT_MOONSET_HOURS;
+  case HIJRI_PREDICATE_YALLOP_A:
+    return p->yallop_q > HIJRI_YALLOP_ZONE_A_Q;
+  case HIJRI_PREDICATE_YALLOP_A_OR_B:
+    return p->yallop_q > HIJRI_YALLOP_ZONE_B_Q;
   default:
     return 0;
   }
@@ -2449,6 +2489,16 @@ hijri_predicate_margins(HijriLocalPredicate predicate,
         p->moon_age_hours + p->lag_time_minutes / 60.0,
         HIJRI_EGYPT_AGE_AT_MOONSET_HOURS, 0);
     break;
+  case HIJRI_PREDICATE_YALLOP_A:
+    out.count = 1;
+    out.terms[0] = hijri__decision_term(HIJRI_TERM_YALLOP_Q, HIJRI_UNIT_NONE,
+                                        p->yallop_q, HIJRI_YALLOP_ZONE_A_Q, 1);
+    break;
+  case HIJRI_PREDICATE_YALLOP_A_OR_B:
+    out.count = 1;
+    out.terms[0] = hijri__decision_term(HIJRI_TERM_YALLOP_Q, HIJRI_UNIT_NONE,
+                                        p->yallop_q, HIJRI_YALLOP_ZONE_B_Q, 1);
+    break;
   default:
     break;
   }
@@ -2464,9 +2514,9 @@ HIJRIDEF double hijri_yallop_q(double arcv_deg, double w) {
 
 HIJRIDEF HijriYallopZone hijri_yallop_classify(double arcv_deg, double w) {
   double q = hijri_yallop_q(arcv_deg, w);
-  if (q > 0.216)
+  if (q > HIJRI_YALLOP_ZONE_A_Q)
     return HIJRI_YALLOP_A_EASILY_VISIBLE;
-  if (q > -0.014)
+  if (q > HIJRI_YALLOP_ZONE_B_Q)
     return HIJRI_YALLOP_B_VISIBLE_PERFECT_CONDITIONS;
   if (q > -0.160)
     return HIJRI_YALLOP_C_MAY_NEED_OPTICAL_AID;
@@ -2513,6 +2563,48 @@ hijri__topocentric_crescent_width_arcmin(const HijriMoonPosition *moon,
          (1.0 - cos(HIJRI__DEG2RAD(elongation_deg)));
 }
 
+static void hijri__yallop_from_parameters(const HijriEveningParameters *p,
+                                          const HijriLocation *loc,
+                                          HijriYallopResult *out) {
+  HijriYallopResult result;
+  double jd_tt;
+  HijriSunPosition sun;
+  HijriMoonPosition moon;
+  double sun_altitude;
+  double moon_geocentric_altitude;
+  double moon_ra_topocentric;
+  double moon_dec_topocentric;
+  double elongation_topocentric;
+
+  result.jd_best_time_ut =
+      p->jd_sunset_ut + (p->lag_time_minutes * 4.0 / 9.0) / 1440.0;
+  jd_tt = hijri_jd_tt_from_ut(result.jd_best_time_ut);
+  sun = hijri_sun_position(jd_tt);
+  moon = hijri_moon_position(jd_tt);
+  sun_altitude =
+      hijri__altitude_gast_deg(sun.right_ascension_deg,
+                               sun.declination_deg, result.jd_best_time_ut,
+                               loc);
+  moon_geocentric_altitude =
+      hijri__altitude_deg(moon.right_ascension_deg, moon.declination_deg,
+                          result.jd_best_time_ut, loc);
+  hijri_moon_topocentric(
+      &moon, result.jd_best_time_ut, loc->latitude_deg, loc->longitude_deg,
+      loc->elevation_m, &moon_ra_topocentric, &moon_dec_topocentric);
+  elongation_topocentric = hijri__angular_separation_deg(
+      moon_ra_topocentric, moon_dec_topocentric, sun.right_ascension_deg,
+      sun.declination_deg);
+  result.arcv_deg = moon_geocentric_altitude - sun_altitude;
+  result.crescent_width_arcmin =
+      hijri__topocentric_crescent_width_arcmin(
+          &moon, moon_geocentric_altitude, elongation_topocentric, loc);
+  result.q = hijri_yallop_q(result.arcv_deg,
+                            result.crescent_width_arcmin);
+  result.zone = hijri_yallop_classify(result.arcv_deg,
+                                       result.crescent_width_arcmin);
+  *out = result;
+}
+
 HIJRIDEF HijriYallopResult
 hijri_yallop_evaluate_evening(int gy, int gm, int gd,
                               const HijriLocation *loc) {
@@ -2527,41 +2619,7 @@ hijri_yallop_evaluate_evening(int gy, int gm, int gd,
 
   if (p.sunset_status == HIJRI_EVENT_OK &&
       p.moonset_status == HIJRI_EVENT_OK) {
-    double jd_tt;
-    HijriSunPosition sun;
-    HijriMoonPosition moon;
-    double sun_altitude;
-    double moon_geocentric_altitude;
-    double moon_ra_topocentric;
-    double moon_dec_topocentric;
-    double elongation_topocentric;
-
-    result.jd_best_time_ut =
-        p.jd_sunset_ut + (p.lag_time_minutes * 4.0 / 9.0) / 1440.0;
-    jd_tt = hijri_jd_tt_from_ut(result.jd_best_time_ut);
-    sun = hijri_sun_position(jd_tt);
-    moon = hijri_moon_position(jd_tt);
-    sun_altitude =
-        hijri__altitude_gast_deg(sun.right_ascension_deg,
-                                 sun.declination_deg, result.jd_best_time_ut,
-                                 loc);
-    moon_geocentric_altitude =
-        hijri__altitude_deg(moon.right_ascension_deg, moon.declination_deg,
-                            result.jd_best_time_ut, loc);
-    hijri_moon_topocentric(
-        &moon, result.jd_best_time_ut, loc->latitude_deg, loc->longitude_deg,
-        loc->elevation_m, &moon_ra_topocentric, &moon_dec_topocentric);
-    elongation_topocentric = hijri__angular_separation_deg(
-        moon_ra_topocentric, moon_dec_topocentric, sun.right_ascension_deg,
-        sun.declination_deg);
-    result.arcv_deg = moon_geocentric_altitude - sun_altitude;
-    result.crescent_width_arcmin =
-        hijri__topocentric_crescent_width_arcmin(
-            &moon, moon_geocentric_altitude, elongation_topocentric, loc);
-    result.q = hijri_yallop_q(result.arcv_deg,
-                              result.crescent_width_arcmin);
-    result.zone = hijri_yallop_classify(result.arcv_deg,
-                                         result.crescent_width_arcmin);
+    hijri__yallop_from_parameters(&p, loc, &result);
   }
   return result;
 }
@@ -3284,6 +3342,24 @@ static const HijriAuthorityEntry hijri__authority_table[HIJRI_AUTHORITY_COUNT] =
      {30.0444, 31.2357, 23.0, "Cairo"},
      {2015, 6, 18}, {0, 0, 0},
      HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 93, 94},
+    /* The rule is Yallop's zone test at Islamabad, zone A or B. Pakistan's
+     * Central Ruet-e-Hilal Committee decides by sighting. The rule gives the
+     * announced day on 33 of the 36 starts and none a day early. See
+     * docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
+    {"Ruet-e-Hilal, Pakistan", HIJRI_BASIS_LOCAL_PREDICATE,
+     HIJRI_PREDICATE_YALLOP_A_OR_B,
+     {33.6844, 73.0479, 540.0, "Islamabad"},
+     {2015, 6, 19}, {0, 0, 0},
+     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 33, 36},
+    /* The rule is Yallop's zone test at Dhaka, zone A. Bangladesh's National
+     * Moon Sighting Committee decides by sighting. The rule gives the
+     * announced day on all 36 starts and starts 1 a day early. See
+     * docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
+    {"Moon Sighting Committee, Bangladesh", HIJRI_BASIS_LOCAL_PREDICATE,
+     HIJRI_PREDICATE_YALLOP_A,
+     {23.8103, 90.4125, 4.0, "Dhaka"},
+     {2015, 6, 19}, {0, 0, 0},
+     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 36, 36},
 };
 
 /* Each authority's kind, positional in HijriAuthority order like the table
@@ -3299,6 +3375,8 @@ static const hijri__authority_convert_fn
         hijri__kind_global_rule,     /* DIYANET */
         hijri__kind_khgt,            /* MUHAMMADIYAH_KHGT */
         hijri__kind_local_predicate, /* EGYPT_DAR_AL_IFTA */
+        hijri__kind_local_predicate, /* PAKISTAN_RUET_E_HILAL */
+        hijri__kind_local_predicate, /* BANGLADESH_MOON_SIGHTING */
 };
 
 HIJRIDEF const HijriAuthorityEntry *hijri_authority_get(HijriAuthority authority) {
