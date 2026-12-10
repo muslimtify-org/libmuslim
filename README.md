@@ -369,6 +369,7 @@ signature fails there rather than diverging silently.
 |---|---|---|
 | Rust | [libmuslim-rs](https://github.com/muslimtify-org/libmuslim-rs) | `prayertimes.h`, `timezone.h` |
 | Dart | [libmuslim-dart](https://github.com/muslimtify-org/libmuslim-dart) | `prayertimes.h` |
+| Kotlin (Android) | [libmuslim-kt](https://github.com/muslimtify-org/libmuslim-kt) | `prayertimes.h` |
 
 ## Built with libmuslim
 
