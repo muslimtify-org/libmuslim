@@ -2,7 +2,7 @@
 
 Official body: the federal Ministry of Endowments and Religious Affairs (the Minister announces after reports reach the national moon-sighting committee in Mogadishu). Somaliland's announcements are noted and never scored.
 
-How sources were found: web searches in English, Somali and Arabic, then fetches of the pages returned. The ministry's own site and SONNA were not readable (SONNA returned HTTP 403 to every fetch, as did Hiiraan and Eastleigh Voice). The web search budget ran out before every year could be searched, so most years are missing. Only dates read on a fetched page are recorded, except the one row marked snippet only. Eight starts were found, two of them derived.
+How sources were found: web searches in English, Somali and Arabic, then fetches of the pages returned. The ministry's own site and SONNA were not readable (SONNA returned HTTP 403 to every fetch, as did Hiiraan and Eastleigh Voice). The web search budget ran out before every year could be searched, so most years are missing. Only dates read on a fetched page are recorded, except the one row marked snippet only. Nine starts were found, two of them derived.
 
 ## Ramadan 1438 H
 
@@ -84,9 +84,21 @@ How sources were found: web searches in English, Somali and Arabic, then fetches
 - Derived: no
 - Notes: the page names Minister of Endowments and Religious Affairs Mukhtar Robow as the announcer. The official SONNA page (https://sonna.so/en/somalia-declares-wednesday-18-february-2026-as-first-day-of-ramadan/) gave the same date in search results but returned HTTP 403, so it was not read.
 
+## Shawwal 1447 H
+
+- Gregorian date: 2026-03-20 (Friday, weekday computed, not named in the source)
+- Source URL: https://en.goobjoog.com/somalia-celebrates-eid-in-unity-as-thousands-throng-streets-of-mogadishu/
+- Source type: press (Goobjoog)
+- Publication date: 2026-03-20
+- Quote: "Mogadishu and the rest of Somalia today marked Eid with widespread celebrations."
+- Derived: no
+- Notes: the page does not name the announcing body, so this is weaker than an official statement. It says Eid was observed simultaneously across all regions, so no split date is reported. A presidential greeting for Eid al-Fitr on 2026-03-20 (https://allafrica.com/stories/202603200075.html) agrees but gives no date for the start of Shawwal.
+
 ## Missing starts
 
 Not found, either because no fetched page named the date or because the search budget ran out. Leads that were seen only in search results and not fetched are noted.
+
+A second pass in English, Somali and Arabic found no further fetchable pages. The Wadani Eid pages returned HTTP 525, and SONNA and Hiiraan returned HTTP 403. Garowe Online pages for 2018 (Eid al-Adha, Eid al-Fitr) name no Somali body, so they were not used. Goobjoog's 2014 Eid page is before 1436 H.
 
 - 1436 H: 9, 10 and 12. A Hiiraan page "Ramadan Starts Thursday" (2015) exists but returned HTTP 403.
 - 1437 H: 9, 10 and 12. A Hiiraan page "Somalia declares Monday first day of Ramadan" (2016) exists but returned HTTP 403.
@@ -98,7 +110,7 @@ Not found, either because no fetched page named the date or because the search b
 - 1443 H: 9, 10 and 12. A Somali Dispatch page dated 2022-04-01 says the ministry had not yet issued a statement on the start of Ramadan.
 - 1444 H: 10 and 12. A Wadani page about the government announcing Eid al-Fitr (year unconfirmed) failed to load with HTTP 525.
 - 1445 H: 10 and 12.
-- 1447 H: 10 and 12. A Goobjoog page dated 2026-03-20 says Eid was observed simultaneously across all regions but names no body or date.
+- 1447 H: 12. The SONNA page on Eid al-Adha 2026 was not found. A presidential greeting (https://allafrica.com/stories/202605270079.html, 2026-05-26) gives no date for Eid al-Adha.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
 |---|---|---|---|---|---|---|
@@ -110,3 +122,4 @@ Not found, either because no fetched page named the date or because the search b
 | Somalia | 1446 | 10 | 2025-03-31 | no | https://www.ftlsomalia.com/somalia-announces-march-31-as-eid-al-fitr/ |  |
 | Somalia | 1446 | 12 | 2025-05-29 | yes | https://en.goobjoog.com/somalia-declares-three-day-eid-al-adha-holiday-for-public-and-private-sectors |  |
 | Somalia | 1447 | 9 | 2026-02-18 | no | https://en.goobjoog.com/somalia-declares-start-of-ramadan-as-president-calls-for-unity-and-drought-relief |  |
+| Somalia | 1447 | 10 | 2026-03-20 | no | https://en.goobjoog.com/somalia-celebrates-eid-in-unity-as-thousands-throng-streets-of-mogadishu/ | body not named |
