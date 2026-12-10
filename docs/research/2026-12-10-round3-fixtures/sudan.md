@@ -2,7 +2,7 @@
 
 The official body is the Sudanese Islamic Fiqh Academy (مجمع الفقه الإسلامي السوداني, also reported as the Islamic Fiqh Council), which announces the moon sighting for Sudan. The Ministry of Religious Affairs and Endowments is the other body named in the brief. No page from either body's own site or from SUNA could be fetched, so every row below rests on a press or agency page that reports the announcement. Rows where the page only lists Sudan among several countries say so in the notes.
 
-Sources were found with English and Arabic web searches, then each page was fetched and the quote read from the fetched text. Search snippets were not used as evidence. Dates from Saudi Arabia, Egypt, calendar sites and astronomical predictions were ignored. Of 36 possible starts, 21 were found and 15 are missing. One start is derived.
+Sources were found with English and Arabic web searches, then each page was fetched and the quote read from the fetched text. Search snippets were not used as evidence. Dates from Saudi Arabia, Egypt, calendar sites and astronomical predictions were ignored. Of 36 possible starts, 22 were found and 14 are missing. Two starts are derived.
 
 ## Ramadan 1437
 
@@ -66,6 +66,15 @@ Sources were found with English and Arabic web searches, then each page was fetc
 - Quote: "At night, the state-run SUNA news agency announced that the country will celebrate the first day of Eid on Wednesday."
 - Derived: no
 - Notes: the page also says Sudan's official council for Islamic jurisprudence said Eid al-Fitr would begin Wednesday. Sources disagree. Arabi21 (https://arabi21.com/story/1185571, 2019-06-04) reports Sudanese were split, with an opposition alliance calling Tuesday 4 June the first day. That Tuesday claim was not in the fetched text. The Wednesday date is the official body's.
+
+## Dhu al-Hijjah 1440
+
+- Gregorian date: 2019-08-02 (Friday)
+- Source: https://www.emaratalyoum.com/local-section/other/2019-08-03-1.1239186
+- Source type: press, published 2019-08-03
+- Quote: "وسوريا، والسودان، والعراق" in a list of countries celebrating Eid al-Adha on "يوم الأحد 11 أغسطس الجاري"
+- Derived: yes
+- Notes: the source gives only Eid al-Adha, 2019-08-11 (Sunday, weekday matches). 1 Dhu al-Hijjah is that date minus 9 days. The page lists Sudan among about 20 countries and the fetch tool returned only the part of the sentence naming Sudan, so this row is weak. It does not name the Fiqh Academy.
 
 ## Ramadan 1441
 
@@ -196,10 +205,10 @@ Sources were found with English and Arabic web searches, then each page was fetc
 ## Missing starts
 
 - Ramadan 1436, Shawwal 1436, Dhu al-Hijjah 1436: no page naming Sudan was found.
-- Dhu al-Hijjah 1438: no page naming Sudan was found.
+- Dhu al-Hijjah 1438: no page naming Sudan was found. Al Jazeera pages for 1 September 2017 did not confirm Sudan in search results.
 - Shawwal 1439 and Dhu al-Hijjah 1439: no announcement found. A Dabanga item said only that Eid al-Adha was "expected" on 21 August 2018, which is a forecast.
-- Ramadan 1440: a Fiqh Academy page (https://www.tagpress.net/26509/) names 5 May 2019 as the sighting day only and does not state the start.
-- Dhu al-Hijjah 1440, 1441, 1442, 1443, 1444, 1445, 1446 and 1447: no Sudanese crescent announcement was found. Dabanga reports of government Eid holidays do not state 1 Dhu al-Hijjah.
+- Ramadan 1440: a slaati.com page (https://slaati.com/2019/05/04/p1391074.html) lists Sudan among countries whose sighting was on Sunday 5 May, which is a sighting day and not a stated start. A Fiqh Academy page (https://www.tagpress.net/26509/) names 5 May 2019 as the sighting day only and does not state the start.
+- Dhu al-Hijjah 1441, 1442, 1443, 1444, 1445, 1446 and 1447: no page naming Sudan was found. Searches for the Eid al-Adha roundups of each year and fetches of the pages found (Al Ain 2024, Akhbarona 2021, Al Bayan 2022, Gulf News 2023) returned pages that do not name Sudan. Al Khaleej 2026 and Akhbar El Yom 2026 returned HTTP 403. No Sudanese crescent announcement was found. Dabanga reports of government Eid holidays do not state 1 Dhu al-Hijjah.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
 |---|---|---|---|---|---|---|
@@ -210,6 +219,7 @@ Sources were found with English and Arabic web searches, then each page was fetc
 | Sudan | 1438 | 10 | 2017-06-25 | no | https://www.aljazeera.com/amp/news/2017/6/24/eid-al-fitr-saudi-arabia-declares-sunday-first-day |  |
 | Sudan | 1439 | 9 | 2018-05-17 | no | https://www.radiotamazuj.org/en/news/article/sudan-south-sudan-muslims-to-begin-fasting-month-of-ramadan-thursday |  |
 | Sudan | 1440 | 10 | 2019-06-05 | no | https://www.dailysabah.com/mideast/2019/06/04/chaos-ridden-sudan-divided-libya-mark-ramadan-bayram-in-confusion |  |
+| Sudan | 1440 | 12 | 2019-08-02 | yes | https://www.emaratalyoum.com/local-section/other/2019-08-03-1.1239186 |  |
 | Sudan | 1441 | 9 | 2020-04-25 | no | https://www.skynewsarabia.com/middle-east/1339155-الجمعة-أيام-شهر-رمضان-غالبية-الدول-العربية |  |
 | Sudan | 1441 | 10 | 2020-05-24 | no | https://www.aljazeera.net/politics/2020/5/23/العيد-اليوم-في-موريتانيا-والصومال |  |
 | Sudan | 1442 | 9 | 2021-04-13 | no | http://www.arabiaweather.com/ar/content/السودان-غداً-الثلاثاء-أول-أيام-شهر-رمضان |  |
