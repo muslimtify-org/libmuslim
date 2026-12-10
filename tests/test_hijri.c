@@ -468,6 +468,27 @@ static void test_yallop(void) {
   check_true("yallop_unavailable_width_nan",
              isnan(unavailable.crescent_width_arcmin));
   check_true("yallop_unavailable_q_nan", isnan(unavailable.q));
+  {
+    const HijriLocation islamabad = {33.6844, 73.0479, 540.0, "Islamabad"};
+    const HijriLocation dhaka = {23.8103, 90.4125, 4.0, "Dhaka"};
+    check_close("yallop_q_params_islamabad",
+                hijri_compute_evening_parameters(
+                    2015, 6, 18, &islamabad,
+                    &HIJRI_SUNSET_CONVENTION_ASTRONOMICAL)
+                    .yallop_q,
+                hijri_yallop_evaluate_evening(2015, 6, 18, &islamabad).q, 0.0);
+    check_close("yallop_q_params_dhaka",
+                hijri_compute_evening_parameters(
+                    2015, 6, 18, &dhaka,
+                    &HIJRI_SUNSET_CONVENTION_ASTRONOMICAL)
+                    .yallop_q,
+                hijri_yallop_evaluate_evening(2015, 6, 18, &dhaka).q, 0.0);
+    check_true("yallop_q_params_no_sunset_nan",
+               isnan(hijri_compute_evening_parameters(
+                         2025, 6, 21, &north_pole,
+                         &HIJRI_SUNSET_CONVENTION_ASTRONOMICAL)
+                         .yallop_q));
+  }
 }
 
 static void test_odeh(void) {

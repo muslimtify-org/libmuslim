@@ -788,6 +788,11 @@ typedef struct {
    * HIJRI_PREDICATE_GEOCENTRIC_ALTITUDE_5_ELONGATION_8 thresholds at 5 deg.
    * NAN if sunset_status is not HIJRI_EVENT_OK. */
   double moon_center_geocentric_altitude_deg;
+  /* Yallop's q at his best time, sunset plus 4/9 of the lag, from this
+   * call's sunset and moonset. Equals hijri_yallop_evaluate_evening's q when
+   * the sunset convention is HIJRI_SUNSET_CONVENTION_ASTRONOMICAL. NAN unless
+   * sunset_status and moonset_status are both HIJRI_EVENT_OK. */
+  double yallop_q;
 } HijriEveningParameters;
 
 HIJRIDEF HijriEveningParameters
@@ -2081,6 +2086,10 @@ static void hijri__evening_positions(HijriEveningParameters *p,
       sun.declination_deg);
 }
 
+static void hijri__yallop_from_parameters(const HijriEveningParameters *p,
+                                          const HijriLocation *loc,
+                                          HijriYallopResult *out);
+
 HIJRIDEF HijriEveningParameters
 hijri_compute_evening_parameters(int gy, int gm, int gd,
                                  const HijriLocation *loc,
@@ -2123,6 +2132,7 @@ hijri_compute_evening_parameters(int gy, int gm, int gd,
   p.lag_time_minutes = NAN;
   p.conjunction_before_sunset = 0;
   p.moonset_after_sunset = 0;
+  p.yallop_q = NAN;
 
   if (p.sunset_status != HIJRI_EVENT_OK) {
     p.jd_sunset_ut = NAN;
@@ -2153,6 +2163,12 @@ hijri_compute_evening_parameters(int gy, int gm, int gd,
     p.moonset_after_sunset = (p.jd_moonset_ut > p.jd_sunset_ut);
   } else {
     p.jd_moonset_ut = NAN;
+  }
+
+  if (p.sunset_status == HIJRI_EVENT_OK && p.moonset_status == HIJRI_EVENT_OK) {
+    HijriYallopResult y;
+    hijri__yallop_from_parameters(&p, loc, &y);
+    p.yallop_q = y.q;
   }
 
   return p;
@@ -2513,6 +2529,48 @@ hijri__topocentric_crescent_width_arcmin(const HijriMoonPosition *moon,
          (1.0 - cos(HIJRI__DEG2RAD(elongation_deg)));
 }
 
+static void hijri__yallop_from_parameters(const HijriEveningParameters *p,
+                                          const HijriLocation *loc,
+                                          HijriYallopResult *out) {
+  HijriYallopResult result;
+  double jd_tt;
+  HijriSunPosition sun;
+  HijriMoonPosition moon;
+  double sun_altitude;
+  double moon_geocentric_altitude;
+  double moon_ra_topocentric;
+  double moon_dec_topocentric;
+  double elongation_topocentric;
+
+  result.jd_best_time_ut =
+      p->jd_sunset_ut + (p->lag_time_minutes * 4.0 / 9.0) / 1440.0;
+  jd_tt = hijri_jd_tt_from_ut(result.jd_best_time_ut);
+  sun = hijri_sun_position(jd_tt);
+  moon = hijri_moon_position(jd_tt);
+  sun_altitude =
+      hijri__altitude_gast_deg(sun.right_ascension_deg,
+                               sun.declination_deg, result.jd_best_time_ut,
+                               loc);
+  moon_geocentric_altitude =
+      hijri__altitude_deg(moon.right_ascension_deg, moon.declination_deg,
+                          result.jd_best_time_ut, loc);
+  hijri_moon_topocentric(
+      &moon, result.jd_best_time_ut, loc->latitude_deg, loc->longitude_deg,
+      loc->elevation_m, &moon_ra_topocentric, &moon_dec_topocentric);
+  elongation_topocentric = hijri__angular_separation_deg(
+      moon_ra_topocentric, moon_dec_topocentric, sun.right_ascension_deg,
+      sun.declination_deg);
+  result.arcv_deg = moon_geocentric_altitude - sun_altitude;
+  result.crescent_width_arcmin =
+      hijri__topocentric_crescent_width_arcmin(
+          &moon, moon_geocentric_altitude, elongation_topocentric, loc);
+  result.q = hijri_yallop_q(result.arcv_deg,
+                            result.crescent_width_arcmin);
+  result.zone = hijri_yallop_classify(result.arcv_deg,
+                                       result.crescent_width_arcmin);
+  *out = result;
+}
+
 HIJRIDEF HijriYallopResult
 hijri_yallop_evaluate_evening(int gy, int gm, int gd,
                               const HijriLocation *loc) {
@@ -2527,41 +2585,7 @@ hijri_yallop_evaluate_evening(int gy, int gm, int gd,
 
   if (p.sunset_status == HIJRI_EVENT_OK &&
       p.moonset_status == HIJRI_EVENT_OK) {
-    double jd_tt;
-    HijriSunPosition sun;
-    HijriMoonPosition moon;
-    double sun_altitude;
-    double moon_geocentric_altitude;
-    double moon_ra_topocentric;
-    double moon_dec_topocentric;
-    double elongation_topocentric;
-
-    result.jd_best_time_ut =
-        p.jd_sunset_ut + (p.lag_time_minutes * 4.0 / 9.0) / 1440.0;
-    jd_tt = hijri_jd_tt_from_ut(result.jd_best_time_ut);
-    sun = hijri_sun_position(jd_tt);
-    moon = hijri_moon_position(jd_tt);
-    sun_altitude =
-        hijri__altitude_gast_deg(sun.right_ascension_deg,
-                                 sun.declination_deg, result.jd_best_time_ut,
-                                 loc);
-    moon_geocentric_altitude =
-        hijri__altitude_deg(moon.right_ascension_deg, moon.declination_deg,
-                            result.jd_best_time_ut, loc);
-    hijri_moon_topocentric(
-        &moon, result.jd_best_time_ut, loc->latitude_deg, loc->longitude_deg,
-        loc->elevation_m, &moon_ra_topocentric, &moon_dec_topocentric);
-    elongation_topocentric = hijri__angular_separation_deg(
-        moon_ra_topocentric, moon_dec_topocentric, sun.right_ascension_deg,
-        sun.declination_deg);
-    result.arcv_deg = moon_geocentric_altitude - sun_altitude;
-    result.crescent_width_arcmin =
-        hijri__topocentric_crescent_width_arcmin(
-            &moon, moon_geocentric_altitude, elongation_topocentric, loc);
-    result.q = hijri_yallop_q(result.arcv_deg,
-                              result.crescent_width_arcmin);
-    result.zone = hijri_yallop_classify(result.arcv_deg,
-                                         result.crescent_width_arcmin);
+    hijri__yallop_from_parameters(&p, loc, &result);
   }
   return result;
 }
