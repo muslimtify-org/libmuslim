@@ -710,6 +710,10 @@ hijri_find_relevant_conjunction(double jd_evening, double *result_jd);
  * conjunction. See docs/research/2026-11-18-egypt-dar-al-ifta.md. */
 #define HIJRI_EGYPT_LAG_MINUTES            0.0
 #define HIJRI_EGYPT_AGE_AT_MOONSET_HOURS   (15.0 + 40.0 / 60.0)
+/* Yallop (1997), Technical Note 69: the q bounds of zone A (easily visible)
+ * and zone B (visible in perfect conditions). */
+#define HIJRI_YALLOP_ZONE_A_Q              0.216
+#define HIJRI_YALLOP_ZONE_B_Q              (-0.014)
 
 typedef enum {
   HIJRI_PREDICATE_MABIMS_1992,
@@ -725,7 +729,12 @@ typedef enum {
    * sunset, and 15 h 40 min or more from the conjunction to that moonset.
    * The fatwa also requires the crescent to be seen, which no calculation
    * can supply, so this is the astronomical half of the rule only. */
-  HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA
+  HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA,
+  /* Yallop's zone A, easily visible: yallop_q above HIJRI_YALLOP_ZONE_A_Q. */
+  HIJRI_PREDICATE_YALLOP_A,
+  /* Yallop's zone A or B, visible in perfect conditions or better: yallop_q
+   * above HIJRI_YALLOP_ZONE_B_Q. */
+  HIJRI_PREDICATE_YALLOP_A_OR_B
 } HijriLocalPredicate;
 
 typedef struct {
@@ -807,7 +816,8 @@ hijri_local_predicate_evaluate(HijriLocalPredicate predicate,
 typedef enum {
   HIJRI_UNIT_DEGREES,
   HIJRI_UNIT_HOURS,
-  HIJRI_UNIT_MINUTES
+  HIJRI_UNIT_MINUTES,
+  HIJRI_UNIT_NONE
 } HijriUnit;
 
 typedef enum {
@@ -820,7 +830,8 @@ typedef enum {
   HIJRI_TERM_MOON_GEOCENTRIC_ALTITUDE,
   /* Hours from the relevant conjunction to moonset: moon_age_hours plus
    * lag_time_minutes / 60. NAN whenever either is NAN. */
-  HIJRI_TERM_MOON_AGE_AT_MOONSET
+  HIJRI_TERM_MOON_AGE_AT_MOONSET,
+  HIJRI_TERM_YALLOP_Q
 } HijriDecisionTerm;
 
 typedef struct {
@@ -2340,6 +2351,10 @@ hijri_local_predicate_evaluate(HijriLocalPredicate predicate,
            p->lag_time_minutes > HIJRI_EGYPT_LAG_MINUTES &&
            p->moon_age_hours + p->lag_time_minutes / 60.0 >=
                HIJRI_EGYPT_AGE_AT_MOONSET_HOURS;
+  case HIJRI_PREDICATE_YALLOP_A:
+    return p->yallop_q > HIJRI_YALLOP_ZONE_A_Q;
+  case HIJRI_PREDICATE_YALLOP_A_OR_B:
+    return p->yallop_q > HIJRI_YALLOP_ZONE_B_Q;
   default:
     return 0;
   }
@@ -2465,6 +2480,16 @@ hijri_predicate_margins(HijriLocalPredicate predicate,
         p->moon_age_hours + p->lag_time_minutes / 60.0,
         HIJRI_EGYPT_AGE_AT_MOONSET_HOURS, 0);
     break;
+  case HIJRI_PREDICATE_YALLOP_A:
+    out.count = 1;
+    out.terms[0] = hijri__decision_term(HIJRI_TERM_YALLOP_Q, HIJRI_UNIT_NONE,
+                                        p->yallop_q, HIJRI_YALLOP_ZONE_A_Q, 1);
+    break;
+  case HIJRI_PREDICATE_YALLOP_A_OR_B:
+    out.count = 1;
+    out.terms[0] = hijri__decision_term(HIJRI_TERM_YALLOP_Q, HIJRI_UNIT_NONE,
+                                        p->yallop_q, HIJRI_YALLOP_ZONE_B_Q, 1);
+    break;
   default:
     break;
   }
@@ -2480,9 +2505,9 @@ HIJRIDEF double hijri_yallop_q(double arcv_deg, double w) {
 
 HIJRIDEF HijriYallopZone hijri_yallop_classify(double arcv_deg, double w) {
   double q = hijri_yallop_q(arcv_deg, w);
-  if (q > 0.216)
+  if (q > HIJRI_YALLOP_ZONE_A_Q)
     return HIJRI_YALLOP_A_EASILY_VISIBLE;
-  if (q > -0.014)
+  if (q > HIJRI_YALLOP_ZONE_B_Q)
     return HIJRI_YALLOP_B_VISIBLE_PERFECT_CONDITIONS;
   if (q > -0.160)
     return HIJRI_YALLOP_C_MAY_NEED_OPTICAL_AID;

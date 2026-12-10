@@ -76,6 +76,12 @@ static HijriEveningParameters parameters(double center_altitude,
   return value;
 }
 
+static HijriEveningParameters with_q(double q) {
+  HijriEveningParameters value = parameters(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1, 1);
+  value.yallop_q = q;
+  return value;
+}
+
 static void test_julian_day(void) {
   int year;
   int month;
@@ -697,7 +703,9 @@ static void test_orchestration(void) {
        HIJRI_PREDICATE_CONJUNCTION_AND_MOONSET},
       {"geocentric_altitude_5_elongation_8",
        HIJRI_PREDICATE_GEOCENTRIC_ALTITUDE_5_ELONGATION_8},
-      {"egypt_dar_al_ifta", HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA}};
+      {"egypt_dar_al_ifta", HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA},
+      {"yallop_a", HIJRI_PREDICATE_YALLOP_A},
+      {"yallop_a_or_b", HIJRI_PREDICATE_YALLOP_A_OR_B}};
   size_t date_index;
   size_t predicate_index;
 
@@ -3765,6 +3773,9 @@ static int recombine_margins(HijriLocalPredicate predicate,
     return m->terms[0].passes && m->terms[1].passes;
   case HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA:
     return m->terms[0].passes && m->terms[1].passes;
+  case HIJRI_PREDICATE_YALLOP_A:
+  case HIJRI_PREDICATE_YALLOP_A_OR_B:
+    return m->terms[0].passes;
   default:
     return 0;
   }
@@ -4105,6 +4116,20 @@ static void test_decision_margins(void) {
        {HIJRI_UNIT_MINUTES, HIJRI_UNIT_HOURS, HIJRI_UNIT_HOURS},
        {HIJRI_EGYPT_LAG_MINUTES, HIJRI_EGYPT_AGE_AT_MOONSET_HOURS, 0.0},
        {1, 0, 0}},
+      {HIJRI_PREDICATE_YALLOP_A,
+       "yallop_a",
+       1,
+       {HIJRI_TERM_YALLOP_Q},
+       {HIJRI_UNIT_NONE},
+       {HIJRI_YALLOP_ZONE_A_Q},
+       {1}},
+      {HIJRI_PREDICATE_YALLOP_A_OR_B,
+       "yallop_a_or_b",
+       1,
+       {HIJRI_TERM_YALLOP_Q},
+       {HIJRI_UNIT_NONE},
+       {HIJRI_YALLOP_ZONE_B_Q},
+       {1}},
   };
   static const HijriLocation sites[] = {
       {-6.2088, 106.8456, 8.0, "jakarta"},
@@ -4131,6 +4156,8 @@ static void test_decision_margins(void) {
                  HIJRI_RESEARCH_ELONGATION_DEG, 0.0, 0.0, 0.0, 1, 1),
       parameters(0.0, 0.0, 0.0, 0.0, HIJRI_EGYPT_AGE_AT_MOONSET_HOURS,
                  HIJRI_EGYPT_LAG_MINUTES, 1, 1),
+      with_q(HIJRI_YALLOP_ZONE_A_Q),
+      with_q(HIJRI_YALLOP_ZONE_B_Q),
   };
   size_t predicate_index;
   size_t site_index;
@@ -4258,6 +4285,31 @@ static void test_decision_margins(void) {
     }
   }
 
+  /* A hair above each Yallop bound passes, and the predicate agrees. */
+  {
+    HijriEveningParameters over_a = with_q(HIJRI_YALLOP_ZONE_A_Q + 1e-9);
+    HijriEveningParameters over_b = with_q(HIJRI_YALLOP_ZONE_B_Q + 1e-9);
+    check_int("yallop_a_above_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A,
+                                             &over_a),
+              1);
+    check_int("yallop_a_or_b_above_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A_OR_B,
+                                             &over_b),
+              1);
+  }
+  {
+    HijriEveningParameters on_a = with_q(HIJRI_YALLOP_ZONE_A_Q);
+    HijriEveningParameters on_b = with_q(HIJRI_YALLOP_ZONE_B_Q);
+    check_int("yallop_a_on_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A, &on_a),
+              0);
+    check_int("yallop_a_or_b_on_bound",
+              hijri_local_predicate_evaluate(HIJRI_PREDICATE_YALLOP_A_OR_B,
+                                             &on_b),
+              0);
+  }
+
   /* Sunset never found, so every quantity is NAN. Every term of every
    * predicate must report a NAN margin and must not pass. */
   {
@@ -4265,6 +4317,7 @@ static void test_decision_margins(void) {
         parameters(NAN, NAN, NAN, NAN, NAN, NAN, 0, 0);
     dark.sunset_status = HIJRI_EVENT_NOT_FOUND;
     dark.moonset_status = HIJRI_EVENT_NOT_FOUND;
+    dark.yallop_q = NAN;
     for (predicate_index = 0;
          predicate_index < sizeof(table) / sizeof(table[0]);
          predicate_index++) {
@@ -4354,9 +4407,8 @@ int main(void) {
   test_decision_margins();
   test_mabims_states_diverge();
   check_true("all_predicate_enums_represented",
-             HIJRI_PREDICATE_EGYPT_DAR_AL_IFTA - HIJRI_PREDICATE_MABIMS_1992 +
-                     1 ==
-                 8);
+             HIJRI_PREDICATE_YALLOP_A_OR_B - HIJRI_PREDICATE_MABIMS_1992 + 1 ==
+                 10);
   printf("Hijri tests: %d checks, %d failures\n", checks, failures);
   return failures == 0 ? 0 : 1;
 }
