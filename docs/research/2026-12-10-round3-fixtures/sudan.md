@@ -187,7 +187,7 @@ Sources were found with English and Arabic web searches, then each page was fetc
 ## Shawwal 1447
 
 - Gregorian date: 2026-03-20 (Friday, weekday matches)
-- Source: Al Jazeera Arabic, "10 دول عربية تعلن الجمعة أول أيام عيد الفطر", under https://www.aljazeera.net/misc/2026/3/18/ (the full address is long and percent-encoded)
+- Source: Al Jazeera Arabic, "10 دول عربية تعلن الجمعة أول أيام عيد الفطر", https://www.aljazeera.net/misc/2026/3/18/%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d9%88%d9%82%d8%b7%d8%b1-%d8%aa%d8%b9%d9%84%d9%86%d8%a7%d9%86-%d8%a7%d9%84%d8%ac%d9%85%d8%b9%d8%a9-%d8%a3%d9%88%d9%84-%d8%a3%d9%8a%d8%a7%d9%85
 - Source type: press, published 2026-03-18
 - Quote: "وفي السودان، أعلن مجمع الفقه الإسلامي أن يوم غد الخميس سيكون المتمم لشهر رمضان، وأن يوم الجمعة هو أول أيام عيد الفطر المبارك."
 - Derived: no
@@ -223,4 +223,4 @@ Sources were found with English and Arabic web searches, then each page was fetc
 | Sudan | 1446 | 9 | 2025-03-01 | no | https://www.emaratalyoum.com/local-section/other/2025-02-28-1.1924760 |  |
 | Sudan | 1446 | 10 | 2025-03-30 | no | https://gulfnews.com/world/gulf/saudi/eid-al-fitr-2025-11-countries-to-celebrate-on-sunday-13-on-monday-1.500076947 |  |
 | Sudan | 1447 | 9 | 2026-02-18 | no | https://www.adaderana.lk/news/118587/several-arab-islamic-countries-welcome-holy-month-of-ramadan- |  |
-| Sudan | 1447 | 10 | 2026-03-20 | no | https://www.aljazeera.net/misc/2026/3/18/ |  |
+| Sudan | 1447 | 10 | 2026-03-20 | no | https://www.aljazeera.net/misc/2026/3/18/%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a%d8%a9-%d9%88%d9%82%d8%b7%d8%b1-%d8%aa%d8%b9%d9%84%d9%86%d8%a7%d9%86-%d8%a7%d9%84%d8%ac%d9%85%d8%b9%d8%a9-%d8%a3%d9%88%d9%84-%d8%a3%d9%8a%d8%a7%d9%85 |  |
