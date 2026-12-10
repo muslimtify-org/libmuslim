@@ -2,7 +2,7 @@
 
 The official body is the Ministry of Endowments and Guidance (وزارة الأوقاف والإرشاد) of the internationally recognised government, which announces the moon sighting for Yemen. Dates from the Sanaa authorities were not scored.
 
-Sources were found with English and Arabic web searches, then each page was fetched and the quote read from the fetched text. The search tool ran out of budget partway through, so the years 1436 to 1439 and several others were never reached. No page from the ministry's own site or from the Saba agency story pages was found for the older years, so most rows rest on press pages that report the ministry's statement. Dates from Saudi Arabia, other countries, calendar sites and astronomical predictions were ignored. Of 36 possible starts, 12 were found and 24 are missing. None is derived. One row is snippet only. No two sources disagreed on a Yemen date.
+Sources were found with English and Arabic web searches, then each page was fetched and the quote read from the fetched text. The search tool ran out of budget partway through, and a later pass added 7 more starts. No page from the ministry's own site or from the Saba agency story pages was found for the older years, so most rows rest on press pages that report the ministry's statement. Dates from Saudi Arabia, other countries, calendar sites and astronomical predictions were ignored. Of 36 possible starts, 19 were found and 17 are missing. None is derived. One row is snippet only. No two sources disagreed on a Yemen date.
 
 ## Ramadan 1441
 
@@ -112,20 +112,89 @@ Sources were found with English and Arabic web searches, then each page was fetc
 - Derived: no
 - Notes: snippet only. The post came back in a search result and the page itself failed to load (HTTP 402). Two fetched pages (https://yemen-press.net/news186168.html and https://yemen-press.net/news186114.html) carry only the conditional "if the crescent is not seen then Monday 18 May 2026" and do not name the country, so they were not used as evidence.
 
+## Shawwal 1438
+
+- Gregorian date: 2017-06-25 (Sunday, weekday matches)
+- Source: https://almawqeapost.net/news/20815
+- Source type: press, published 2017-06-24
+- Quote: "أعلن وزير الأوقاف والإرشاد اليمني احمد عطية ان يوم غدا الاحد هو أول ايام عيد الفطر المبارك."
+- Derived: no
+- Notes: the page is dated Saturday 24 June 2017, so Sunday is 25 June. The page names no Gregorian date for Eid and gives Shawwal 1438 as the month.
+
+## Ramadan 1439
+
+- Gregorian date: 2018-05-17 (Thursday, weekday matches)
+- Source: https://www.ennaharonline.com/مصر-اليمن-والكويت-يعلنون-الخميس-أول-أي/
+- Source type: press (Algerian paper Ennahar), published 2018-05-15
+- Quote: "أعلنت كل من مصر، اليمن والكويت رسميا، أنّ يوم الخميس الموافق لـ17 ماي سيكون أول أيام شهر رمضان المبارك."
+- Derived: no
+- Notes: the page says Yemen announced officially but does not name the ministry. The year is not in the sentence, the page is dated 15 May 2018.
+
+## Shawwal 1439
+
+- Gregorian date: 2018-06-15 (Friday, weekday matches)
+- Source: https://sabanew.net/story/ar/34518
+- Source type: agency (Saba), published 2018-06-14
+- Quote: "وبذلك يكون يوم غدا الجمعة الموافق 15 يونيو 2018م هو أول أيام عيد الفطر المبارك"
+- Derived: no
+- Notes: the page is the ministry statement as carried by Saba. The sighting was by the committee on the Yemeni coast.
+
+## Ramadan 1440
+
+- Gregorian date: 2019-05-06 (Monday, weekday matches)
+- Source: https://almawqeapost.net/news/40236
+- Source type: press, published 2019-05-04
+- Quote: "يوم بعد غد الاثنين الموافق 6 / مايو / 2019 م هو أول أيام شهر رمضان المبارك للعام الهجري 1440هـ"
+- Derived: no
+- Notes: the ministry statement says Sunday completes Shaban.
+
+## Shawwal 1441
+
+- Gregorian date: 2020-05-24 (Sunday, weekday matches)
+- Source: https://al-ain.com/article/1590151383
+- Source type: press (Al Ain), published 2020-05-22
+- Quote: "وأعلنت وزارة الأوقاف والإرشاد اليمنية، أن غدا السبت هو المتمم لشهر رمضان، والأحد هو أول أيام عيد الفطر المبارك."
+- Derived: no
+- Notes: the page is dated Friday 22 May 2020, so Saturday is 23 May and Sunday is 24 May. The date is read from the page date and the weekday, and the page itself names Sunday 24 May for the Saudi announcement.
+
+## Ramadan 1443
+
+- Gregorian date: 2022-04-02 (Saturday, weekday matches)
+- Source: https://www.almawqeapost.net/news/71327
+- Source type: press, published 2022-04-01
+- Quote: "ليكون يوم غد السبت هو أول أيام الشهر الكريم."
+- Derived: no
+- Notes: the page attributes it to the ministry of the recognised government and says Dar al-Ifta in Sanaa also named Saturday 2 April 2022. Aden Time (https://www.aden-tm.net/news/203027, published 2022-04-01) says the ministry named Saturday.
+
+## Shawwal 1443
+
+- Gregorian date: 2022-05-02 (Monday, weekday matches)
+- Source: https://www.aden-tm.net/NDetails.aspx?contid=205795
+- Source type: press, published 2022-04-30
+- Quote: "أعلنت وزارة الأوقاف والإرشاد في اليمن أن الإثنين هو أول أيام عيد الفطر المبارك."
+- Derived: no
+- Notes: the page is dated Saturday 30 April 2022, the crescent was not seen that evening, and Sunday completes Ramadan, so Monday is 2 May.
+
 ## Missing starts
 
-- Ramadan, Shawwal and Dhu al-Hijjah for 1436, 1437, 1438 and 1439
-- Ramadan 1440 and Dhu al-Hijjah 1440
-- Shawwal 1441 and Dhu al-Hijjah 1441
-- Shawwal 1442 and Dhu al-Hijjah 1442
-- Ramadan, Shawwal and Dhu al-Hijjah 1443
-- Dhu al-Hijjah 1444, 1445 and 1446
+- Ramadan, Shawwal and Dhu al-Hijjah 1436 and 1437: searches for these years returned nothing from Yemen.
+- Ramadan 1438: a search for the minister Ahmed Attia and Ramadan 2017 returned only Egyptian pages.
+- Dhu al-Hijjah 1438
+- Dhu al-Hijjah 1439, 1440, 1441, 1442, 1443, 1444, 1445 and 1446: searches for the ministry's Dhu al-Hijjah or Eid al-Adha announcement, in Arabic and English, returned only other countries and the civil service holiday notices.
+- Shawwal 1442: Al Ain (https://al-ain.com/article/eid-alfitr-shawwal-ramadan-crescent, published 2021-05-12) says the Yemeni "لجنة الأهلة" named Thursday 13 May 2021, but it does not say whether that is the ministry's committee or the Sanaa one, so it was not used.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
 |---|---|---|---|---|---|---|
+| Yemen | 1438 | 10 | 2017-06-25 | no | https://almawqeapost.net/news/20815 |  |
+| Yemen | 1439 | 9 | 2018-05-17 | no | https://www.ennaharonline.com/مصر-اليمن-والكويت-يعلنون-الخميس-أول-أي/ | ministry not named |
+| Yemen | 1439 | 10 | 2018-06-15 | no | https://sabanew.net/story/ar/34518 |  |
+| Yemen | 1440 | 9 | 2019-05-06 | no | https://almawqeapost.net/news/40236 |  |
 | Yemen | 1440 | 10 | 2019-06-04 | no | https://arabi21.com/story/1185686 | |
 | Yemen | 1441 | 9 | 2020-04-24 | no | https://www.sada-alsahel.net/news/39304 | |
+| Yemen | 1441 | 10 | 2020-05-24 | no | https://al-ain.com/article/1590151383 |  |
 | Yemen | 1442 | 9 | 2021-04-13 | no | https://aljwzanews.net/2021/04/12/%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D9%81-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%A3%D9%88%D9%84-%D8%A3%D9%8A%D8%A7%D9%85-%D8%B1%D9%85%D8%B6%D8%A7%D9%86-%D8%A7/ | |
+| Yemen | 1443 | 9 | 2022-04-02 | no | https://www.almawqeapost.net/news/71327 |  |
+| Yemen | 1443 | 10 | 2022-05-02 | no | https://www.aden-tm.net/NDetails.aspx?contid=205795 |  |
 | Yemen | 1444 | 9 | 2023-03-23 | no | https://www.emaratalyoum.com/politics/news/2023-03-21-1.1730423 | |
 | Yemen | 1444 | 10 | 2023-04-21 | no | https://pmo-ye.net/post/4642 | |
 | Yemen | 1445 | 9 | 2024-03-11 | no | https://www.adngad.net/news/729450 | |
