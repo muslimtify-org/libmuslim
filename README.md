@@ -145,14 +145,15 @@ HijriAnnouncedStatus status = hijri_authority_from_gregorian_announced(
 | Malaysia | `HIJRI_AUTHORITY_JAKIM` |
 | Singapore | `HIJRI_AUTHORITY_MUIS` |
 | Brunei | `HIJRI_AUTHORITY_BRUNEI_KHEU` |
-| Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Nigeria, Iraq | `HIJRI_AUTHORITY_UMM_AL_QURA` |
-| Turkey, Algeria, Uzbekistan | `HIJRI_AUTHORITY_DIYANET` |
+| Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Nigeria, Iraq, Yemen | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Turkey, Algeria | `HIJRI_AUTHORITY_DIYANET` |
+| Uzbekistan | `HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES` at Nukus |
 | Egypt | `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` |
 | Pakistan | `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` |
 | Bangladesh | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` |
 | Morocco | `HIJRI_AUTHORITY_MOROCCO_HABOUS` |
 | Oman, Jordan, Afghanistan, Sudan, Senegal | no calendar here fits well enough, pass announced starts |
-| Yemen, Somalia | too few sourced dates to judge |
+| Somalia | too few sourced dates to judge |
 
 The scores behind each row, and how each country was measured, are in [`docs/HIJRI_AUTHORITIES.md`](docs/HIJRI_AUTHORITIES.md).
 

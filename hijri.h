@@ -956,9 +956,10 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *                  file, and none fits well enough to recommend.
  *   Morocco        HIJRI_AUTHORITY_MOROCCO_HABOUS
  *   Algeria        HIJRI_AUTHORITY_DIYANET
- *   Uzbekistan     HIJRI_AUTHORITY_DIYANET, a candidate for an entry
+ *   Uzbekistan     HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES at Nukus
  *   Sudan, Senegal no good fit
- *   Yemen, Somalia insufficient record
+ *   Yemen          HIJRI_AUTHORITY_UMM_AL_QURA
+ *   Somalia        insufficient record
  *
  * For any country, its own announced month starts passed to
  * hijri_authority_from_gregorian_announced take precedence over the
