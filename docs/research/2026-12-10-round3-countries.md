@@ -455,6 +455,7 @@ The program marks two countries. Yemen (11 starts) and Somalia (7) are under the
 - Morocco: Yallop zone A or B at Agadir, exact on 34 of 36. Chosen on both halves, it scores 16 of 18 and 18 of 18 held out, 34 of 36 together.
 - Morocco was admitted as `HIJRI_AUTHORITY_MOROCCO_HABOUS` in `hijri.h` v0.10.0.
 - Uzbekistan: Wujudul Hilal at Tashkent, exact on 23 of 24 and 23 of 24 held out. Its Use is the Diyanet global rule, which is exact on 23 of 24 already. Uzbekistan's fixture lists its Ramadan rows first, so starts 1 to 12 are 10 Ramadan and 2 Shawwal rows, and starts 13 to 24 are the other Shawwal and Dhu al-Hijjah rows.
+- [`2026-12-10-gaps-nofit.md`](2026-12-10-gaps-nofit.md) updates the Sudan, Yemen, Uzbekistan and Somalia fixtures and scores the zone models.
 
 ## Decisions on the data
 
