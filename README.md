@@ -195,7 +195,7 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 
 `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` computes `HIJRI_PREDICATE_YALLOP_A` at Dhaka: Yallop's q above 0.216, his zone A, a crescent easily visible. Bangladesh's National Moon Sighting Committee decides each month by sighting. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts it announced from 1436 to 1447 H, the entry gives day 1 on 35 and starts 1 a day early. Pass the committee's announcements to `hijri_authority_from_gregorian_announced` for dates they cover. See [`docs/research/2026-12-10-pakistan-bangladesh-yallop.md`](docs/research/2026-12-10-pakistan-bangladesh-yallop.md).
 
-**Countries without their own entry.** Egypt, Pakistan and Bangladesh, which have one, are listed for comparison. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
+**Countries without their own entry.** Egypt, Pakistan and Bangladesh, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](docs/research/2026-12-10-round3-countries.md), which scored each against every calendar here. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
 
 | Country | Umm al-Qura table | Saudi court | Best option | Use |
 |---|---|---|---|---|
@@ -203,14 +203,21 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 | Qatar | 24 of 25 | 25 of 25 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Kuwait | 18 of 19 | 19 of 19 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Bahrain | 12 of 13 | 13 of 13 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
-| Oman | 16 of 32 | 18 of 32 | Umm al-Qura table | no entry, sights for itself and is often a day later |
-| Jordan | 19 of 26 | 20 of 26 | Umm al-Qura table | no entry |
+| Oman | 16 of 32 | 18 of 32 | `HIJRI_PREDICATE_MABIMS_2021` at Muscat, 28 of 32 | no good fit |
+| Jordan | 19 of 26 | 20 of 26 | `HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES` at Amman, 21 of 26 | no good fit |
 | Egypt | 30 of 36 | 33 of 36 | Umm al-Qura table | its own entry, `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA`, listed for comparison. The table and the entry tie on these three months, at 30 each |
 | Nigeria | 32 of 35 | 35 of 35 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Iraq (Sunni Endowment) | 21 of 22 | 21 of 22 | Umm al-Qura table | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Afghanistan | 12 of 16 | 12 of 16 | Umm al-Qura table, 12 of 16 | no good fit |
 | Pakistan | 6 of 36 | 7 of 36 | `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL`, 33 of 36 | its own entry, `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` |
 | Bangladesh | 0 of 36 | 0 of 36 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, 35 of 36 | its own entry, `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` |
+| Morocco | 13 of 36 | 16 of 36 | `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir, 34 of 36 | `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir, candidate for an entry |
+| Algeria | 31 of 36 | 34 of 36 | `HIJRI_AUTHORITY_DIYANET`, 33 of 36 | `HIJRI_AUTHORITY_DIYANET` |
+| Sudan | 17 of 21 | 19 of 21 | Umm al-Qura table, 17 of 21 | no good fit |
+| Yemen | 11 of 11 | 11 of 11 | Umm al-Qura table, 11 of 11 | insufficient record |
+| Uzbekistan | 22 of 24 | 23 of 24 | `HIJRI_AUTHORITY_DIYANET`, 23 of 24 | `HIJRI_AUTHORITY_DIYANET`, candidate for an entry |
+| Somalia | 5 of 7 | 5 of 7 | Umm al-Qura table, 5 of 7 | insufficient record |
+| Senegal | 8 of 29 | 8 of 29 | `HIJRI_PREDICATE_YALLOP_A` at Dakar, 25 of 29 | no good fit |
 
 The four Gulf states started every sourced month on the Saudi court's day. The table misses only the months where the court itself started a day after the table, 3 of its 36 here. For those months, and for any country above, pass the country's announced starts to `hijri_authority_from_gregorian_announced`. Most of these dates come from press reports of the announcement, since several official sites could not be fetched. See [`docs/research/2026-11-18-gulf-levant-saudi-alignment.md`](docs/research/2026-11-18-gulf-levant-saudi-alignment.md) for every date, its source and the scoring program.
 
