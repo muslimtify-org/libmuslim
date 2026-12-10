@@ -2333,6 +2333,84 @@ static void test_bangladesh_official_calendar(void) {
             1);
 }
 
+/* Morocco: every Ramadan, Shawwal and Dhu al-Hijjah start the Ministry of
+ * Habous and Islamic Affairs announced, Ramadan 1436 to Dhu al-Hijjah 1447.
+ *
+ * Provenance: the 36 rows of the final table of
+ * docs/research/2026-12-10-round3-fixtures/morocco.md, the gregorian column,
+ * copied in the same order. See docs/research/2026-12-10-round3-countries.md.
+ *
+ * The entry is Yallop's zone A or B at Agadir, and Morocco decides by
+ * sighting. The rule gives the announced day on 35 of the 36 starts and
+ * starts 1 a day early.
+ *
+ * Mutation record, run on 2026-12-10:
+ * The registry row's predicate changed to HIJRI_PREDICATE_YALLOP_A.
+ * Observed:
+ *      FAIL exact/morocco_supported_matches_entry actual=28 expected=35
+ *      FAIL exact/morocco_early_count actual=0 expected=1
+ *      FAIL exact/morocco_entry_passes_2015_06_17 actual=0 expected=1
+ *      FAIL exact/authority_morocco_predicate actual=8 expected=9
+ *      FAIL exact/authority_morocco_supported_matches_fixture actual=28 expected=35
+ *      Hijri tests: 4001 checks, 5 failures
+ * Changing it back restores 4001 checks with 0 failures. */
+static const int MOROCCO_STARTS[][3] = {
+    {2015, 6, 18}, {2015, 7, 18}, {2015, 9, 15}, {2016, 6, 7},
+    {2016, 7, 6}, {2016, 9, 3}, {2017, 5, 27}, {2017, 6, 26},
+    {2017, 8, 23}, {2018, 5, 17}, {2018, 6, 15}, {2018, 8, 13},
+    {2019, 5, 7}, {2019, 6, 5}, {2019, 8, 3}, {2020, 4, 25},
+    {2020, 5, 24}, {2020, 7, 22}, {2021, 4, 14}, {2021, 5, 13},
+    {2021, 7, 12}, {2022, 4, 3}, {2022, 5, 2}, {2022, 7, 1},
+    {2023, 3, 23}, {2023, 4, 22}, {2023, 6, 20}, {2024, 3, 12},
+    {2024, 4, 10}, {2024, 6, 8}, {2025, 3, 2}, {2025, 3, 31},
+    {2025, 5, 29}, {2026, 2, 19}, {2026, 3, 20}, {2026, 5, 18}};
+
+static void test_morocco_official_calendar(void) {
+  const HijriAuthorityEntry *e =
+      hijri_authority_get(HIJRI_AUTHORITY_MOROCCO_HABOUS);
+  const size_t total = sizeof(MOROCCO_STARTS) / sizeof(MOROCCO_STARTS[0]);
+  HijriAnnouncedStart announced[1] = {{{2026, 3, 20}, 1447, 10}};
+  HijriDate got;
+  int support, early;
+
+  check_true("morocco_entry_present", e != 0);
+  if (e == 0) {
+    return;
+  }
+  count_start_support(MOROCCO_STARTS, total, &e->reference, e->predicate,
+                      &support, &early);
+  check_int("morocco_supported_matches_entry", support, e->validated_supported);
+  check_int("morocco_total_matches_entry", (int)total, e->validated_total);
+  check_int("morocco_early_count", early, 1);
+
+  /* Real Agadir evenings. The Ministry began Ramadan 1436 on 2015-06-18: the
+   * evening before passes zone A or B and the one before that fails. */
+  check_int("morocco_entry_passes_2015_06_17",
+            hijri_evaluate_evening(2015, 6, 17, &e->reference, e->predicate)
+                .month_starts_next_day,
+            1);
+  check_int("morocco_entry_fails_2015_06_16",
+            hijri_evaluate_evening(2015, 6, 16, &e->reference, e->predicate)
+                .month_starts_next_day,
+            0);
+
+  /* An announcement the rule misses moves the date. The Ministry began
+   * Shawwal 1447 on 2026-03-20, a day before the rule. */
+  check_int("morocco_computed_status_2026_03_20",
+            (int)hijri_authority_from_gregorian(
+                HIJRI_AUTHORITY_MOROCCO_HABOUS, 2026, 3, 20, &got),
+            (int)HIJRI_AUTHORITY_IN_RULE_PERIOD);
+  check_true("morocco_computed_2026_03_20",
+             got.year == 1447 && got.month == 9 && got.day == 30);
+  check_int("morocco_announced_status_2026_03_20",
+            (int)hijri_authority_from_gregorian_announced(
+                HIJRI_AUTHORITY_MOROCCO_HABOUS, announced, 1, 2026, 3, 20,
+                &got),
+            (int)HIJRI_ANNOUNCED_FROM_ANNOUNCEMENT);
+  check_true("morocco_announced_2026_03_20",
+             got.year == 1447 && got.month == 10 && got.day == 1);
+}
+
 /* Singapore: the MUIS calendar, every month start of 2024 and 2025, plus the
  * two announced starts of 2026.
  *
@@ -3092,7 +3170,11 @@ static void test_authority_registry(void) {
       {HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, "bangladesh",
        HIJRI_BASIS_LOCAL_PREDICATE, HIJRI_PREDICATE_YALLOP_A, 23.8103,
        90.4125, 4.0, {2015, 6, 19}, {0, 0, 0},
-       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 36, 36}};
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 36, 36},
+      {HIJRI_AUTHORITY_MOROCCO_HABOUS, "morocco",
+       HIJRI_BASIS_LOCAL_PREDICATE, HIJRI_PREDICATE_YALLOP_A_OR_B, 30.4278,
+       -9.5981, 74.0, {2015, 6, 18}, {0, 0, 0},
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 35, 36}};
   /* The fixture table behind each local-predicate entry. */
   static const struct {
     HijriAuthority authority;
@@ -3116,7 +3198,9 @@ static void test_authority_registry(void) {
        sizeof(PAKISTAN_STARTS) / sizeof(PAKISTAN_STARTS[0])},
       {HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, "bangladesh",
        BANGLADESH_STARTS,
-       sizeof(BANGLADESH_STARTS) / sizeof(BANGLADESH_STARTS[0])}};
+       sizeof(BANGLADESH_STARTS) / sizeof(BANGLADESH_STARTS[0])},
+      {HIJRI_AUTHORITY_MOROCCO_HABOUS, "morocco", MOROCCO_STARTS,
+       sizeof(MOROCCO_STARTS) / sizeof(MOROCCO_STARTS[0])}};
   /* A date, the authority asked, and the status it must return. Each bound
    * is tested on its own day and on the day outside it. */
   static const struct {
@@ -3178,11 +3262,15 @@ static void test_authority_registry(void) {
       {"bangladesh_first_day", HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, 2015,
        6, 19, HIJRI_AUTHORITY_IN_RULE_PERIOD},
       {"bangladesh_day_before", HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING, 2015,
-       6, 18, HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD}};
+       6, 18, HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD},
+      {"morocco_first_day", HIJRI_AUTHORITY_MOROCCO_HABOUS, 2015, 6, 18,
+       HIJRI_AUTHORITY_IN_RULE_PERIOD},
+      {"morocco_day_before", HIJRI_AUTHORITY_MOROCCO_HABOUS, 2015, 6, 17,
+       HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD}};
   char name[96];
   size_t index;
 
-  check_int("authority_count", (int)HIJRI_AUTHORITY_COUNT, 11);
+  check_int("authority_count", (int)HIJRI_AUTHORITY_COUNT, 12);
   check_int("authority_expected_rows",
             (int)(sizeof(EXPECTED) / sizeof(EXPECTED[0])),
             (int)HIJRI_AUTHORITY_COUNT);
@@ -3436,6 +3524,8 @@ static void test_authority_registry(void) {
         {"pakistan", HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL,
          hijri__kind_local_predicate},
         {"bangladesh", HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING,
+         hijri__kind_local_predicate},
+        {"morocco", HIJRI_AUTHORITY_MOROCCO_HABOUS,
          hijri__kind_local_predicate}};
     check_int("authority_kind_rows", (int)(sizeof KINDS / sizeof KINDS[0]),
               (int)HIJRI_AUTHORITY_COUNT);
@@ -4556,6 +4646,7 @@ int main(void) {
   test_egypt_official_calendar();
   test_pakistan_official_calendar();
   test_bangladesh_official_calendar();
+  test_morocco_official_calendar();
   test_muis_official_calendar();
   test_malaysia_official_calendar();
   test_brunei_official_calendar();
