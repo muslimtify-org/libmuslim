@@ -61,7 +61,7 @@ static HijriEveningParameters parameters(double center_altitude,
   HijriEveningParameters value = {
       0.0, 0.0, 0.0, HIJRI_EVENT_OK, HIJRI_EVENT_OK, 0.0, 0.0,
       0.0, 0.0, 0.0, 0.0, 0.0, 0,              0,
-      0.0};
+      0.0, 0.0};
   value.sunset_status = HIJRI_EVENT_OK;
   value.moonset_status = HIJRI_EVENT_OK;
   value.moon_center_geometric_altitude_deg = center_altitude;
