@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-/* hijri.h -- v0.9.0 -- stb-style single-file astronomical Hijri calendar library
+/* hijri.h -- v0.10.0 -- stb-style single-file astronomical Hijri calendar library
  *
  * The version above is this file's own. It is not the libmuslim release
  * tag, which is a calendar date such as 2026.08.18 and covers a snapshot
@@ -953,8 +953,7 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Bangladesh     HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING
  *   Afghanistan    no entry. Measured against every calendar in this
  *                  file, and none fits well enough to recommend.
- *   Morocco        HIJRI_PREDICATE_YALLOP_A_OR_B at Agadir, a candidate
- *                  for an entry
+ *   Morocco        HIJRI_AUTHORITY_MOROCCO_HABOUS
  *   Algeria        HIJRI_AUTHORITY_DIYANET
  *   Uzbekistan     HIJRI_AUTHORITY_DIYANET, a candidate for an entry
  *   Sudan, Senegal no good fit
@@ -1006,6 +1005,10 @@ typedef enum {
    * Dhaka. Bangladesh decides by sighting, so read validated_supported
    * before trusting it. */
   HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING,
+  /* Morocco, the Ministry of Habous and Islamic Affairs. Yallop's zone A or B
+   * at Agadir. Morocco decides by sighting, so read validated_supported
+   * before trusting it. */
+  HIJRI_AUTHORITY_MOROCCO_HABOUS,
   HIJRI_AUTHORITY_COUNT
 } HijriAuthority;
 
@@ -3366,6 +3369,15 @@ static const HijriAuthorityEntry hijri__authority_table[HIJRI_AUTHORITY_COUNT] =
      {23.8103, 90.4125, 4.0, "Dhaka"},
      {2015, 6, 19}, {0, 0, 0},
      HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 36, 36},
+    /* The rule is Yallop's zone test at Agadir, zone A or B, the westernmost
+     * major city. The Ministry of Habous and Islamic Affairs decides by
+     * sighting. The rule gives the announced day on 35 of the 36 starts. See
+     * docs/research/2026-12-10-round3-countries.md. */
+    {"Ministry of Habous, Morocco", HIJRI_BASIS_LOCAL_PREDICATE,
+     HIJRI_PREDICATE_YALLOP_A_OR_B,
+     {30.4278, -9.5981, 74.0, "Agadir"},
+     {2015, 6, 18}, {0, 0, 0},
+     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 35, 36},
 };
 
 /* Each authority's kind, positional in HijriAuthority order like the table
@@ -3383,6 +3395,7 @@ static const hijri__authority_convert_fn
         hijri__kind_local_predicate, /* EGYPT_DAR_AL_IFTA */
         hijri__kind_local_predicate, /* PAKISTAN_RUET_E_HILAL */
         hijri__kind_local_predicate, /* BANGLADESH_MOON_SIGHTING */
+        hijri__kind_local_predicate, /* MOROCCO_HABOUS */
 };
 
 HIJRIDEF const HijriAuthorityEntry *hijri_authority_get(HijriAuthority authority) {

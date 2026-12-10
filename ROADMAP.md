@@ -451,6 +451,8 @@ above. Muhammadiyah's published calendar later settled it, as below.
 
 **Pakistan and Bangladesh admitted (2026-12).** `hijri.h` v0.9.0 has `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL`, Yallop's zone A or B at Islamabad, and `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, Yallop's zone A at Dhaka, through the new local predicates `HIJRI_PREDICATE_YALLOP_A_OR_B` and `HIJRI_PREDICATE_YALLOP_A`. Both countries decide by sighting and publish no numeric condition, so the policy that turns a zone into a date is the library's: the month starts the day after an evening in the zone. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts each announced from 1436 to 1447 H, Pakistan's supports 33 with 0 early and Bangladesh's 36 with 1 early. The zones are Yallop's published bounds, not fitted. Chosen on one half of the starts and scored on the other, Bangladesh's zone held at 35 of 36 and Pakistan's choices at 30 of 36. See `docs/research/2026-12-10-pakistan-bangladesh-yallop.md`.
 
+**Morocco admitted (2026-12).** `hijri.h` v0.10.0 has `HIJRI_AUTHORITY_MOROCCO_HABOUS`, Yallop's zone A or B at Agadir, using the existing `HIJRI_PREDICATE_YALLOP_A_OR_B`. Morocco's Ministry of Habous and Islamic Affairs decides by sighting and publishes no numeric condition, so the zone is the library's choice, as for Pakistan. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts announced from 1436 to 1447 H, the entry supports 35 with 1 early. Chosen on one half of the starts and scored on the other, it held at 16 of 18 and 18 of 18. See `docs/research/2026-12-10-round3-countries.md`.
+
 ### Observation integration
 
 Provide optional data structures for applications that combine calculated

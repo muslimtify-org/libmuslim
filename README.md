@@ -9,7 +9,7 @@ and you are done. C11 and C++17, no build system, no package manager.
 | Header | Version | Provides | Depends on |
 |---|---|---|---|
 | [`prayertimes.h`](prayertimes.h) | `v0.2.4` | Prayer times, 21 calculation methods | `<math.h>` |
-| [`hijri.h`](hijri.h) | `v0.9.0` | Hijri calendar, crescent visibility models | `<math.h>` |
+| [`hijri.h`](hijri.h) | `v0.10.0` | Hijri calendar, crescent visibility models | `<math.h>` |
 | [`timezone.h`](timezone.h) | `v0.1.2` | IANA zone name → UTC offset, DST applied | OS timezone database |
 
 `prayertimes.h` and `hijri.h` are independent and dependency-free.
@@ -184,6 +184,7 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 | `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` | conjunction before sunset and moonset after sunset | Cairo | 93 of 94 announced starts, 13 early |
 | `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` | Yallop zone A or B | Islamabad | 33 of 36 announced starts, 0 early |
 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` | Yallop zone A | Dhaka | 36 of 36 announced starts, 1 early |
+| `HIJRI_AUTHORITY_MOROCCO_HABOUS` | Yallop zone A or B | Agadir | 35 of 36 announced starts, 1 early |
 
 `HIJRI_AUTHORITY_DIYANET` computes the 2016 Istanbul rule Diyanet states in its own bulletin. Day D begins a month when the crescent reaches 5 degrees of altitude and 8 degrees of elongation somewhere on Earth with sunset before 00:00 UT of D, or on the Americas mainland provided the conjunction falls before dawn in Wellington. Checked against Diyanet's published calendar, every month start from 2021-01-14 to 2035-12-31 as printed on two Diyanet sites, it reproduces 184 of the 186. The rule has no end date. Because it searches the globe, a conversion costs about 9 ms. See [`docs/research/2026-10-25-diyanet-global-rule.md`](docs/research/2026-10-25-diyanet-global-rule.md) for the search and the score, and [`docs/research/2026-10-17-diyanet-calendar.md`](docs/research/2026-10-17-diyanet-calendar.md) for the published calendar.
 
@@ -195,7 +196,9 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 
 `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` computes `HIJRI_PREDICATE_YALLOP_A` at Dhaka: Yallop's q above 0.216, his zone A, a crescent easily visible. Bangladesh's National Moon Sighting Committee decides each month by sighting. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts it announced from 1436 to 1447 H, the entry gives day 1 on 35 and starts 1 a day early. Pass the committee's announcements to `hijri_authority_from_gregorian_announced` for dates they cover. See [`docs/research/2026-12-10-pakistan-bangladesh-yallop.md`](docs/research/2026-12-10-pakistan-bangladesh-yallop.md).
 
-**Countries without their own entry.** Egypt, Pakistan and Bangladesh, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](docs/research/2026-12-10-round3-countries.md), which scored each against every calendar here. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
+`HIJRI_AUTHORITY_MOROCCO_HABOUS` computes `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir: Yallop's q above -0.014, his zone A or B. Morocco's Ministry of Habous and Islamic Affairs decides each month by sighting. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts it announced from 1436 to 1447 H, the entry gives day 1 on 35 and starts 1 a day early, on 2025-05-29. Agadir is the westernmost major city and the round 3 note scored it 34 of 36 against 31 at Rabat. Chosen on each half of the starts and scored on the other, it held at 16 of 18 and 18 of 18, so both halves of the check chose it. Pass the Ministry's announcements to `hijri_authority_from_gregorian_announced` for dates they cover. See [`docs/research/2026-12-10-round3-countries.md`](docs/research/2026-12-10-round3-countries.md).
+
+**Countries without their own entry.** Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](docs/research/2026-12-10-round3-countries.md), which scored each against every calendar here. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
 
 | Country | Umm al-Qura table | Saudi court | Best option | Use |
 |---|---|---|---|---|
@@ -211,7 +214,7 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 | Afghanistan | 12 of 16 | 12 of 16 | Umm al-Qura table, 12 of 16 | no good fit |
 | Pakistan | 6 of 36 | 7 of 36 | `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL`, 33 of 36 | its own entry, `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` |
 | Bangladesh | 0 of 36 | 0 of 36 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, 35 of 36 | its own entry, `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` |
-| Morocco | 13 of 36 | 16 of 36 | `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir, 34 of 36 | `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir, candidate for an entry |
+| Morocco | 13 of 36 | 16 of 36 | `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir, 34 of 36 | its own entry, `HIJRI_AUTHORITY_MOROCCO_HABOUS` |
 | Algeria | 31 of 36 | 34 of 36 | `HIJRI_AUTHORITY_DIYANET`, 33 of 36 | `HIJRI_AUTHORITY_DIYANET` |
 | Sudan | 17 of 21 | 19 of 21 | Umm al-Qura table, 17 of 21 | no good fit |
 | Yemen | 11 of 11 | 11 of 11 | Umm al-Qura table, 11 of 11 | insufficient record |

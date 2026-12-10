@@ -150,6 +150,8 @@ Dar al-Ifta al-Misriyya announces each month after sighting. Its fatwa 12825 of 
 
 Pakistan's Central Ruet-e-Hilal Committee and Bangladesh's National Moon Sighting Committee announce each month after sighting and publish no numeric condition. Their entries compute Yallop's q, described in section 8, at the capital and threshold it at his zone bounds. `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` computes `HIJRI_PREDICATE_YALLOP_A_OR_B` at Islamabad, q above -0.014, and `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` computes `HIJRI_PREDICATE_YALLOP_A` at Dhaka, q above 0.216. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts each announced from 1436 to 1447 H, the Pakistan entry gives the announced day on 33 and is late on the other 3, and the Bangladesh entry gives it on 35 and starts 1 a day early. See `docs/research/2026-12-10-pakistan-bangladesh-yallop.md`.
 
+Morocco's Ministry of Habous and Islamic Affairs also announces each month after sighting. `HIJRI_AUTHORITY_MOROCCO_HABOUS` computes `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir, q above -0.014, added in `hijri.h` v0.10.0. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts announced from 1436 to 1447 H, it gives the announced day on 35 and starts 1 a day early, on 2025-05-29. At Rabat the same rule gives 31 of 36. See `docs/research/2026-12-10-round3-countries.md`.
+
 ## 8. Step 6: quantitative visibility models (Yallop, Odeh)
 
 These two produce a graded classification instead of one fixed threshold. Both come from published research that correlated historical sighting reports with ARCV and crescent width.
