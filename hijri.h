@@ -932,8 +932,9 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  * for it has been admitted, not because it was overlooked. See ROADMAP.md,
  * "Additional named policies".
  *
- * Which entry to use, by country. Measured scores are in README.md and
- * docs/research, and are not repeated here so they cannot go stale.
+ * Which entry to use, by country. Measured scores are in
+ * docs/HIJRI_AUTHORITIES.md and docs/research, and are not repeated here so
+ * they cannot go stale.
  *
  *   Indonesia      HIJRI_AUTHORITY_KEMENAG (government), or
  *                  HIJRI_AUTHORITY_MUHAMMADIYAH_KHGT (Muhammadiyah)
