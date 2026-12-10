@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-/* hijri.h -- v0.8.0 -- stb-style single-file astronomical Hijri calendar library
+/* hijri.h -- v0.9.0 -- stb-style single-file astronomical Hijri calendar library
  *
  * The version above is this file's own. It is not the libmuslim release
  * tag, which is a calendar date such as 2026.08.18 and covers a snapshot
@@ -949,9 +949,10 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Oman, Jordan   no entry. Measured, and neither Saudi calendar fits.
  *   Nigeria, Iraq  HIJRI_AUTHORITY_UMM_AL_QURA. Both follow the Saudi
  *                  Supreme Court. For Iraq, the Sunni Endowment.
- *   Pakistan,      no entry. Measured against every calendar in this
- *   Bangladesh,    file, and none fits well enough to recommend.
- *   Afghanistan
+ *   Pakistan       HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL
+ *   Bangladesh     HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING
+ *   Afghanistan    no entry. Measured against every calendar in this
+ *                  file, and none fits well enough to recommend.
  *
  * For any country, its own announced month starts passed to
  * hijri_authority_from_gregorian_announced take precedence over the
@@ -991,6 +992,14 @@ typedef enum {
    * its announced month starts bear out. Egypt decides by sighting, so read
    * validated_supported before trusting it. */
   HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA,
+  /* Pakistan, the Central Ruet-e-Hilal Committee. Yallop's zone A or B at
+   * Islamabad. Pakistan decides by sighting, so read validated_supported
+   * before trusting it. */
+  HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL,
+  /* Bangladesh, the National Moon Sighting Committee. Yallop's zone A at
+   * Dhaka. Bangladesh decides by sighting, so read validated_supported
+   * before trusting it. */
+  HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING,
   HIJRI_AUTHORITY_COUNT
 } HijriAuthority;
 
@@ -3333,6 +3342,24 @@ static const HijriAuthorityEntry hijri__authority_table[HIJRI_AUTHORITY_COUNT] =
      {30.0444, 31.2357, 23.0, "Cairo"},
      {2015, 6, 18}, {0, 0, 0},
      HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 93, 94},
+    /* The rule is Yallop's zone test at Islamabad, zone A or B. Pakistan's
+     * Central Ruet-e-Hilal Committee decides by sighting. The rule gives the
+     * announced day on 33 of the 36 starts and none a day early. See
+     * docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
+    {"Ruet-e-Hilal, Pakistan", HIJRI_BASIS_LOCAL_PREDICATE,
+     HIJRI_PREDICATE_YALLOP_A_OR_B,
+     {33.6844, 73.0479, 540.0, "Islamabad"},
+     {2015, 6, 19}, {0, 0, 0},
+     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 33, 36},
+    /* The rule is Yallop's zone test at Dhaka, zone A. Bangladesh's National
+     * Moon Sighting Committee decides by sighting. The rule gives the
+     * announced day on all 36 starts and starts 1 a day early. See
+     * docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
+    {"Moon Sighting Committee, Bangladesh", HIJRI_BASIS_LOCAL_PREDICATE,
+     HIJRI_PREDICATE_YALLOP_A,
+     {23.8103, 90.4125, 4.0, "Dhaka"},
+     {2015, 6, 19}, {0, 0, 0},
+     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 36, 36},
 };
 
 /* Each authority's kind, positional in HijriAuthority order like the table
@@ -3348,6 +3375,8 @@ static const hijri__authority_convert_fn
         hijri__kind_global_rule,     /* DIYANET */
         hijri__kind_khgt,            /* MUHAMMADIYAH_KHGT */
         hijri__kind_local_predicate, /* EGYPT_DAR_AL_IFTA */
+        hijri__kind_local_predicate, /* PAKISTAN_RUET_E_HILAL */
+        hijri__kind_local_predicate, /* BANGLADESH_MOON_SIGHTING */
 };
 
 HIJRIDEF const HijriAuthorityEntry *hijri_authority_get(HijriAuthority authority) {
