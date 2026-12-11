@@ -27,7 +27,7 @@ The starts per country, before and after this run:
 
 The before counts are the scored counts of `docs/research/2026-12-11-round6-countries.md`, `docs/research/2026-12-11-gaps-thin.md` and `docs/research/2026-12-11-round5-countries.md`, and 0 for the four new countries. The France fixture holds 32 rows and one rests on a search snippet, which leaves 31 scored.
 
-The record stays thin for Thailand, Sri Lanka, Syria, Mali, Sierra Leone, Djibouti and the UK. Their missing starts are search gaps, since searches ran out of budget or returned pages the fetch tool could not read, and they are not starts the bodies failed to announce. The UK holds 1 row because the London Central Mosque site returned only its home page and every other host that might carry its announcements refused the fetch.
+The record stays thin for Ethiopia, Tanzania, Syria, Mali, Sierra Leone, Djibouti and the UK, each under 12 starts. Their missing starts were not found by the searches run, which were limited by the shared search budget and by pages the fetch tool could not read, so the record does not show whether those starts were announced. The UK holds 1 row because the London Central Mosque site returned only its home page and every other host that might carry its announcements refused the fetch.
 
 ## Official body per country
 
@@ -828,8 +828,8 @@ None. No country with 12 or more starts has a zone model exact on 90% of them, s
 
 - Ghana: MABIMS 2021 at Accra is exact on 17 of 18 and is the Use, as MABIMS 2021 at Sekondi-Takoradi also gives 17. It was exact on 14 of 14 at 14 starts. It is a day late on 1 start. Altitude 5, elongation 8 at Accra and Egypt's rule at Accra give 16. The Umm al-Qura table gives 12 and is a day late on 6 starts, the Diyanet global rule gives 13 and the Saudi Supreme Court gives 12.
 - Russia: 17 starts, and the Diyanet global rule is exact on 17 of 17 and is the Use. It was an insufficient record at 2 starts, so the Use is now a named option. It misses none. The Egypt entry and KHGT give 16, the Umm al-Qura table gives 15 and the Saudi Supreme Court gives 15.
-- Thailand: the Morocco entry is exact on 12 of 13 and is the Use, unchanged at 13 starts. It is a day late on 1 start. The Pakistan entry gives 10, the Umm al-Qura table gives 4 and is a day late on 9 starts, and the Saudi Supreme Court gives 5. The missing starts are a search gap.
-- Sri Lanka: Yallop zone A at Colombo is exact on 31 of 35, no good fit, and was 28 of 32, also no good fit. It is a day early on Ramadan 1438, Shawwal 1441 and Shawwal 1445 and a day late on Ramadan 1439. The Bangladesh entry gives 29 and the Pakistan entry gives 28. The Umm al-Qura table gives 3 and is a day late on 31 starts. The Saudi Supreme Court gives 5. The best zone model is the same Yallop zone A at Colombo, 31, and falls short of 90%. The missing starts are a search gap.
+- Thailand: the Morocco entry is exact on 12 of 13 and is the Use, unchanged at 13 starts. It is a day late on 1 start. The Pakistan entry gives 10, the Umm al-Qura table gives 4 and is a day late on 9 starts, and the Saudi Supreme Court gives 5. The missing starts were not found by the searches run.
+- Sri Lanka: Yallop zone A at Colombo is exact on 31 of 35, no good fit, and was 28 of 32, also no good fit. It is a day early on Ramadan 1438, Shawwal 1441 and Shawwal 1445 and a day late on Ramadan 1439. The Bangladesh entry gives 29 and the Pakistan entry gives 28. The Umm al-Qura table gives 3 and is a day late on 31 starts. The Saudi Supreme Court gives 5. The best zone model is the same Yallop zone A at Colombo, 31, and falls short of 90%. The missing starts were not found by the searches run.
 - Ethiopia: 9 starts, an insufficient record, as it was at 6. The Umm al-Qura table gives 9 of 9 and misses none, as the Diyanet global rule, KHGT, the Egypt entry and the Saudi Supreme Court do. The best zone model, Odeh optical aid or better at Addis Ababa, gives 7 and is a day late on Shawwal 1444 and Shawwal 1446.
 - Tanzania: 7 starts, an insufficient record, unchanged. The Morocco entry gives 7 of 7 and misses none. The Umm al-Qura table gives 3 and is a day late on 4 starts, as the Diyanet global rule, KHGT, the Egypt entry and the Saudi Supreme Court also give 3. The best zone model, Yallop zone A or B at Dodoma, gives 7.
 - Syria: 9 starts, an insufficient record, unchanged. The Diyanet global rule gives 8 of 9 and is a day late on Shawwal 1446, as the Egypt entry also gives 8. The Umm al-Qura table gives 7 and is a day late on 2 starts. The best zone model, Odeh optical aid or better at Damascus, gives 7 and is a day late on Ramadan 1437 and Ramadan 1445.
@@ -849,7 +849,7 @@ Rows dropped as snippet only, not scored:
 
 Some starts were seen only in a search result with no fixture row. They are not dropped rows and they are not scored. The Thailand Dhu al-Hijjah 1443 start and the Thailand Ramadan 1441 start were seen in search summaries, and their pages returned 403 and a certificate error. A Ghana Eid in 2021 was seen in a Citi report summary that was not fetched. The UK Eid al-Adha 2022 and Ramadan 2024 starts were seen in search snippets whose pages could not be read.
 
-Thailand, Sri Lanka, Syria, Mali, Sierra Leone, Djibouti and the UK have missing starts that are search gaps, not starts without an announcement.
+Ethiopia, Tanzania, Syria, Mali, Sierra Leone, Djibouti and the UK have missing starts that the searches run did not find.
 
 Disagreements between sources, and the date taken:
 
@@ -857,6 +857,9 @@ Disagreements between sources, and the date taken:
 - Mali: for Dhu al-Hijjah 1446 AMAP first gave 29 May and the ministry then revised it to 28 May after a sighting in Koro. The revised date is scored.
 - France: before 2022 the CFCM often announced the date at the mosque, so those rows are press reports that name the CFCM, and no source read showed the CFCM date differing from the mosque date.
 - Several countries: Dhu al-Hijjah starts given only as the Eid al-Adha date are derived as that date minus 9 days, and the fixtures flag them.
+- Russia: some rows give a Hijri year worked out from the neighbouring year's page rather than stated on the page, and the fixture notes say which.
+- Germany: most rows for 1440 to 1447 rest on the ZMD's undated calendar page rather than a dated announcement, and the fixture notes say which.
+- USA: the Dhu al-Hijjah starts of 1440 to 1447 rest on the FCNA calendar page, read in December 2026, rather than a dated announcement, and the fixture notes say which.
 
 ## Build line
 
