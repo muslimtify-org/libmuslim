@@ -142,6 +142,8 @@ Ramadan 1445 (Daily News 2024-03-13 says Muslims in Tanzania started "yesterday"
 
 Other items found but not usable: Citizen 2018-06-13 (Eid expected on 15 or 16 June, no final date), Daily News 2026-03-21 (national Eid prayers, no date announcement), Kenyan Chief Kadhi pages, JMT circulars on astronomical dates, and forecast pages. None is a BAKWATA announcement.
 
+A second round searched English and Swahili for Ramadan 1445 and 1447, Shawwal 1446 and 1447, and Dhu al-Hijjah 1445 to 1447, and fetched the Daily News and Citizen pages the searches returned. None gave a new Mufti or BAKWATA announcement, and the Daily News 2023-04-17 page only gives Eid as 21 or 22 April. The allAfrica 2024 Eid al-Adha page returned 403 and is unread.
+
 Not readable or not searched: BAKWATA's site and social accounts, allafrica.com (connection refused), the Citizen site search (no results), and Mwananchi and TBC archives, which returned nothing through web search. The Citizen's 2019 Eid page returned 404. Older years may exist in those archives.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
