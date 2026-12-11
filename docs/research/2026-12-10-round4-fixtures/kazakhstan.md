@@ -2,9 +2,9 @@
 
 The official body is the Spiritual Administration of Muslims of Kazakhstan (QMDB in Kazakh, DUMK in Russian), whose site is muftyat.kz. The DUMK publishes a religious calendar in advance and the Supreme Mufti congratulates the public at each holiday.
 
-Sources were found with the site search of tengrinews.kz, because web search was out of budget, and each article page was fetched and read. The site search of muftyat.kz returned only a generic list with no start announcements and inform.kz (Kazinform) answered 403. No row rests on a search snippet. All rows are press reports, none is from the body's own site. The page text was read through a fetch summarizer, so quotes are as returned by it.
+Sources were found with the site search of tengrinews.kz and, in a second round, with web search, and each article page was fetched and read. The second round used lada.kz, zakon.kz, nur.kz, informburo.kz and Sputnik Kazakhstan pages, one caravan.kz page answered 403 and the Wayback Machine could not be fetched. The site search of muftyat.kz returned only a generic list with no start announcements and inform.kz (Kazinform) answered 403. No row rests on a search snippet. All rows are press reports, none is from the body's own site. The page text was read through a fetch summarizer, so quotes are as returned by it.
 
-Of the 36 starts, 18 were found and 8 of those are derived from Eid al-Adha. Every weekday that a source names matches the date. No source disagreed with another. Most press pages name no announcing body and the notes say where the DUMK is named.
+Of the 36 starts, 29 were found and 8 of those are derived from Eid al-Adha. Every weekday that a source names matches the date. No source disagreed with another. Most press pages name no announcing body and the notes say where the DUMK is named.
 
 
 ## Ramadan 1436 H
@@ -61,6 +61,78 @@ Derived: yes
 
 Notes: Eid al-Adha 2015-09-24 (Thursday) minus 9 days. The article quotes the Supreme Mufti Yerzhan Mayamerov, the body's chairman, and the first day 24 September is read from the range.
 
+## Ramadan 1437 H
+
+Hijri month and year: 9 of 1437
+
+Gregorian date: 2016-06-06 (Monday)
+
+Source URL: https://www.lada.kz/another_news/38851-v-rk-nazvali-datu-nachala-posta-oraza-i-summu-milostyni-ptr-sadaa-v-2016-godu.html
+
+Source type: press
+
+Publication date: 2016-05-25
+
+Quote: "Первый день Священного месяца Рамадан и поста Ораза начинается 6 июня 2016 года"
+
+Derived: no
+
+Notes: Lada.kz carrying a Today.kz report of the DUMK press service. The page names no weekday, Monday is computed.
+
+## Shawwal 1437 H
+
+Hijri month and year: 10 of 1437
+
+Gregorian date: 2016-07-05 (Tuesday)
+
+Source URL: https://www.zakon.kz/redaktsiia-zakonkz/4803636-5-ijulja-nachnetsja-oraza-ajjt-prazdnik.html
+
+Source type: press
+
+Publication date: 2016-07-04
+
+Quote: "5 июля начнется Ораза-айт - праздник милосердия, единства, благополучия и благородства"
+
+Derived: no
+
+Notes: Zakon.kz headline, with the greeting of the DUMK chairman Yerzhan kazhy Malgazhyuly. No weekday on the page, Tuesday is computed. Eid al-Fitr is the first day of Shawwal.
+
+## Ramadan 1438 H
+
+Hijri month and year: 9 of 1438
+
+Gregorian date: 2017-05-27 (Saturday)
+
+Source URL: https://www.lada.kz/another_news/49213-nastupil-svyaschennyy-dlya-musulman-mesyac-ramazan.html
+
+Source type: press
+
+Publication date: 2017-05-27
+
+Quote: "27 мая наступил священный для мусульман всего мира месяц Рамазан, передает Today.kz."
+
+Derived: no
+
+Notes: Lada.kz carrying Today.kz, no body named on the page. The DUMK announced 27 May beforehand, see lada.kz item 47787-v-dumk-nazvali-datu-nachala-posta-oraza of 2017-04-10. No weekday on the page, Saturday is computed.
+
+## Shawwal 1438 H
+
+Hijri month and year: 10 of 1438
+
+Gregorian date: 2017-06-25 (Sunday)
+
+Source URL: https://www.zakon.kz/redaktsiia-zakonkz/4865811-kazahstantsy-otmechayut-oraza-ayt.html
+
+Source type: press
+
+Publication date: 2017-06-25
+
+Quote: "Сегодня в Казахстане отмечают Ораза-айт - один из важнейших мусульманских праздников, передает Казинформ."
+
+Derived: no
+
+Notes: Page dated 25 June 2017 says Oraza ait is today, and cites the Supreme Mufti address from the DUMK. The DUMK date 25 June is also in lada.kz item 47787 of 2017-04-10. Another outlet, informburo.kz, was seen in a search result naming 26 June, that page was not fetched. Sunday is computed.
+
 ## Dhu al-Hijjah 1438 H
 
 Hijri month and year: 12 of 1438
@@ -78,6 +150,24 @@ Quote: "Первый день праздника Курбан айт в 2017 г�
 Derived: yes
 
 Notes: Eid al-Adha 2017-09-01 (Friday) minus 9 days. Tengrinews gives no announcing body, a Tengrinews report of 2017-09-01 says the DUMK chairman congratulated the public but gives no date.
+
+## Ramadan 1439 H
+
+Hijri month and year: 9 of 1439
+
+Gregorian date: 2018-05-17 (Thursday)
+
+Source URL: https://www.lada.kz/another_news/58653-pervyy-den-svyaschennogo-mesyaca-ramazan-nastupit-17-maya.html
+
+Source type: press
+
+Publication date: 2018-05-12
+
+Quote: ""17 мая - первый день месяца Рамазан", - сказал Серикбай кажы Ораз."
+
+Derived: no
+
+Notes: Supreme Mufti Serikbay kazhy Oraz, relayed from the DUMK site. An earlier lada.kz item of 2018-02-01 gave 16 May, the DUMK later date 17 May is the one recorded. No weekday on the page, Thursday is computed.
 
 ## Dhu al-Hijjah 1439 H
 
@@ -132,6 +222,114 @@ Quote: "В этом году первый день праздника выпад
 Derived: yes
 
 Notes: Eid al-Adha 2019-08-11 (Sunday) minus 9 days. Congratulation by the Supreme Mufti Serikbai kazhy Oraz.
+
+## Ramadan 1441 H
+
+Hijri month and year: 9 of 1441
+
+Gregorian date: 2020-04-24 (Friday)
+
+Source URL: https://www.lada.kz/another_news/79003-svyaschennyy-dlya-musulman-mesyac-ramazan-nachnetsya-24-aprelya-v-kazahstane.html
+
+Source type: press
+
+Publication date: 2020-04-14
+
+Quote: "В этом году Рамазан в стране начнется 24 апреля"
+
+Derived: no
+
+Notes: Announced by Supreme Mufti Nauryzbay kazhy Taganuly, chairman of the DUMK. No weekday on the page, Friday is computed.
+
+## Shawwal 1441 H
+
+Hijri month and year: 10 of 1441
+
+Gregorian date: 2020-05-24 (Sunday)
+
+Source URL: https://informburo.kz/novosti/verhovnyy-muftiy-kazahstana-pozdravil-zhiteley-strany-s-prazdnikom-oraza-ayt-.html
+
+Source type: press
+
+Publication date: 2020-05-23
+
+Quote: "24 мая начинается праздник Ораза айт."
+
+Derived: no
+
+Notes: Greeting of the DUMK chairman Nauryzbay kazhy Taganuly. No weekday on the page, Sunday is computed.
+
+## Ramadan 1442 H
+
+Hijri month and year: 9 of 1442
+
+Gregorian date: 2021-04-13 (Tuesday)
+
+Source URL: https://www.nur.kz/society/1907589-nachalsya-svyaschennyy-mesyats-ramazan-verhovnyy-muftiy-kazahstana-obratilsya-k-musulmanam/
+
+Source type: press
+
+Publication date: 2021-04-13
+
+Quote: "Сегодня, 13 апреля, начался священный для мусульман месяц Рамазан."
+
+Derived: no
+
+Notes: The address of the Supreme Mufti was published on the DUMK site. The DUMK also announced 13 April on 2021-04-02, see https://ru.sputnik.kz/20210402/Nazvana-data-nachala-Ramadana-2021-v-Kazakhstane-16685472.html. A Sputnik item of 2021-03-16 gave a preliminary 14 April, the DUMK date is 13 April. No weekday on the page, Tuesday is computed.
+
+## Shawwal 1442 H
+
+Hijri month and year: 10 of 1442
+
+Gregorian date: 2021-05-13 (Thursday)
+
+Source URL: https://www.zakon.kz/redaktsiia-zakonkz/5068541-oraza-ayt-otmechayut-musulmane.html
+
+Source type: press
+
+Publication date: 2021-05-13
+
+Quote: "В Казахстане Ораза айт выпал на 13 мая - этот день не выходной для казахстанцев."
+
+Derived: no
+
+Notes: Zakon.kz does not name the DUMK as the announcer of the date. The DUMK date 13 May is in the Sputnik item of 2021-04-02. No weekday on the page, Thursday is computed.
+
+## Ramadan 1443 H
+
+Hijri month and year: 9 of 1443
+
+Gregorian date: 2022-04-02 (Saturday)
+
+Source URL: https://ru.sputnik.kz/20220325/svyaschennyy-mesyats-ramadan-nachnetsya-2-aprelya---dumk-23733042.html
+
+Source type: press
+
+Publication date: 2022-03-25
+
+Quote: "В этом году священный месяц Рамадан начнется 2 апреля"
+
+Derived: no
+
+Notes: Announced by the DUMK, agreed with the spiritual boards of Uzbekistan and Kyrgyzstan. No weekday on the page, Saturday is computed.
+
+## Shawwal 1443 H
+
+Hijri month and year: 10 of 1443
+
+Gregorian date: 2022-05-02 (Monday)
+
+Source URL: https://www.zakon.kz/redaktsiia-zakonkz/6013360-verkhovnyi-muftii-pozdravil-kazakhstantsev-s-oraza-ait.html
+
+Source type: press
+
+Publication date: 2022-05-02
+
+Quote: "Ораза айт отмечается 2 мая"
+
+Derived: no
+
+Notes: Greeting of the Supreme Mufti Nauryzbay kazhy Taganuly, chairman of the DUMK. No weekday on the page, Monday is computed.
 
 ## Ramadan 1444 H
 
@@ -333,17 +531,28 @@ Notes: Eid al-Adha 2026-05-27 (Wednesday) minus 9 days. The page says the date i
 
 ## Missing starts
 
-Not found on any fetched page, so left out: Ramadan 1437, Shawwal 1437, Dhu al-Hijjah 1437, Ramadan 1438, Shawwal 1438, Ramadan 1439, Shawwal 1439, Shawwal 1440, Ramadan 1441, Shawwal 1441, Dhu al-Hijjah 1441, Ramadan 1442, Shawwal 1442, Dhu al-Hijjah 1442, Ramadan 1443, Shawwal 1443, Dhu al-Hijjah 1443, Shawwal 1444.
+Not found on any fetched page, so left out: Dhu al-Hijjah 1437, Shawwal 1439, Shawwal 1440, Dhu al-Hijjah 1441, Dhu al-Hijjah 1442, Dhu al-Hijjah 1443, Shawwal 1444. Tried in a second round with web search in Russian: Eid al-Fitr 1439 only appears as a 15 June date from before the DUMK moved Ramadan to 17 May and no later page was fetched, the Eid al-Adha years and the other Shawwal years returned no page that states the start.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
 |---|---|---|---|---|---|---|
 | Kazakhstan | 1436 | 9 | 2015-06-18 | no | https://tengrinews.kz/kazakhstan_news/nastupil-svyaschennyiy-mesyats-ramadan-276383/ | |
 | Kazakhstan | 1436 | 10 | 2015-07-17 | no | https://tengrinews.kz/kazakhstan_news/kazahstan-prazdnuet-oraza-ayt-277896/ | |
 | Kazakhstan | 1436 | 12 | 2015-09-15 | yes | https://tengrinews.kz/kazakhstan_news/glavnyiy-muftiy-kazahstana-sovetuet-delat-selfi-jivotnyimi-281232/ | |
+| Kazakhstan | 1437 | 9 | 2016-06-06 | no | https://www.lada.kz/another_news/38851-v-rk-nazvali-datu-nachala-posta-oraza-i-summu-milostyni-ptr-sadaa-v-2016-godu.html | |
+| Kazakhstan | 1437 | 10 | 2016-07-05 | no | https://www.zakon.kz/redaktsiia-zakonkz/4803636-5-ijulja-nachnetsja-oraza-ajjt-prazdnik.html | |
+| Kazakhstan | 1438 | 9 | 2017-05-27 | no | https://www.lada.kz/another_news/49213-nastupil-svyaschennyy-dlya-musulman-mesyac-ramazan.html | |
+| Kazakhstan | 1438 | 10 | 2017-06-25 | no | https://www.zakon.kz/redaktsiia-zakonkz/4865811-kazahstantsy-otmechayut-oraza-ayt.html | |
 | Kazakhstan | 1438 | 12 | 2017-08-23 | yes | https://tengrinews.kz/kazakhstan_news/1-sentyabrya-budet-vyihodnyim-dnem-dlya-kazahstantsev-322233/ | |
+| Kazakhstan | 1439 | 9 | 2018-05-17 | no | https://www.lada.kz/another_news/58653-pervyy-den-svyaschennogo-mesyaca-ramazan-nastupit-17-maya.html | |
 | Kazakhstan | 1439 | 12 | 2018-08-12 | yes | https://tengrinews.kz/kazakhstan_news/glavnyiy-muftiy-pozdravil-kazahstantsev-s-kurban-aytom-351900/ | |
 | Kazakhstan | 1440 | 9 | 2019-05-06 | no | https://tengrinews.kz/kazakhstan_news/nazarbaev-nakryil-dastarhan-v-chest-ramazana-369850/ | |
 | Kazakhstan | 1440 | 12 | 2019-08-02 | yes | https://tengrinews.kz/kazakhstan_news/verhovnyiy-muftiy-pozdravil-kazahstantsev-prazdnikom-kurban-376179/ | |
+| Kazakhstan | 1441 | 9 | 2020-04-24 | no | https://www.lada.kz/another_news/79003-svyaschennyy-dlya-musulman-mesyac-ramazan-nachnetsya-24-aprelya-v-kazahstane.html | |
+| Kazakhstan | 1441 | 10 | 2020-05-24 | no | https://informburo.kz/novosti/verhovnyy-muftiy-kazahstana-pozdravil-zhiteley-strany-s-prazdnikom-oraza-ayt-.html | |
+| Kazakhstan | 1442 | 9 | 2021-04-13 | no | https://www.nur.kz/society/1907589-nachalsya-svyaschennyy-mesyats-ramazan-verhovnyy-muftiy-kazahstana-obratilsya-k-musulmanam/ | |
+| Kazakhstan | 1442 | 10 | 2021-05-13 | no | https://www.zakon.kz/redaktsiia-zakonkz/5068541-oraza-ayt-otmechayut-musulmane.html | |
+| Kazakhstan | 1443 | 9 | 2022-04-02 | no | https://ru.sputnik.kz/20220325/svyaschennyy-mesyats-ramadan-nachnetsya-2-aprelya---dumk-23733042.html | |
+| Kazakhstan | 1443 | 10 | 2022-05-02 | no | https://www.zakon.kz/redaktsiia-zakonkz/6013360-verkhovnyi-muftii-pozdravil-kazakhstantsev-s-oraza-ait.html | |
 | Kazakhstan | 1444 | 9 | 2023-03-23 | no | https://tengrinews.kz/kazakhstan_news/nazvana-data-nachala-ramadana-v-kazahstane-493608/ | |
 | Kazakhstan | 1444 | 12 | 2023-06-19 | yes | https://tengrinews.kz/kazakhstan_news/skolko-dney-kazahstantsyi-otdohnut-kurban-ayt-den-stolitsyi-503147/ | |
 | Kazakhstan | 1445 | 9 | 2024-03-11 | no | https://tengrinews.kz/kazakhstan_news/oraza-2024-v-kazahstane-polnoe-raspisanie-526943/ | |
