@@ -252,6 +252,8 @@ Dhu al-Hijjah 1443. A search summary said the Office gave Friday 1 July 2022 aft
 
 Dhu al-Hijjah 1445, Shawwal 1446 and Dhu al-Hijjah 1446. Searches returned only other years and other countries, and a Thansettakij page that only calls for a moon sighting on 2025-02-28. No Office announcement page was read.
 
+Round 7 searches in Thai and English for Ramadan 1441, Dhu al-Hijjah 1446, Shawwal 1446 and Dhu al-Hijjah 1445 found no readable Office announcement page, so no start was added. The only 1441 hit was a search summary that gives Friday 24 April 2020 for Ramadan 1441 from posttoday.com/politics/621694, but that page failed on a certificate error, so it stays out as snippet only. A Bangkok Biz Insight page of 2020-04-15 was fetched but only gives a date range with no start. The thaipost.net page for Dhu al-Hijjah 1443 returned 403 again and Wayback Machine fetches are not permitted. Ramadan 1436 to 1438, 1440 and 1442 and the Shawwal and Dhu al-Hijjah starts of 1436 to 1438 and 1440 to 1442 were not searched again.
+
 Items of 2014 from Isranews and Pattaya Mail are 1435 H, which is out of range.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
