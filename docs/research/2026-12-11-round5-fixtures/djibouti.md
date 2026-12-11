@@ -58,7 +58,7 @@ Notes: The page names only the weekday. The date is the Wednesday on or after th
 
 ## Missing starts
 
-Ramadan 1436 to 1443 and 1445. Shawwal 1436 to 1447. Dhu al-Hijjah 1436 to 1447. No fetched page gave a Djibouti announcement for these starts. Searches returned other countries, calendar sites and astronomical predictions, which do not count. A La Nation article of 31 March 2022 only gives an astrological forecast of Saturday 2 April 2022 for Ramadan 1443 and says the Haut Conseil Islamique decides, so nothing is recorded. The Eid al-Adha dates for Djibouti were not found for any year, so no start could be derived.
+Ramadan 1436 to 1443 and 1445. Shawwal 1436 to 1447. Dhu al-Hijjah 1436 to 1447. No fetched page gave a Djibouti announcement for these starts. Searches returned other countries, calendar sites and astronomical predictions, which do not count. A La Nation article of 31 March 2022 only gives an astrological forecast of Saturday 2 April 2022 for Ramadan 1443 and says the Haut Conseil Islamique decides, so nothing is recorded. The Eid al-Adha dates for Djibouti were not found for any year, so no start could be derived. A later round searched again in French, Arabic and English for Ramadan 1445, Shawwal and Dhu al-Hijjah. Results were other countries and calendar sites, and the RTHK and EWN pages for Ramadan 1445 did not name Djibouti, so nothing was added.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
 |---|---|---|---|---|---|---|
