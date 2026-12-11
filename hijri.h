@@ -960,14 +960,24 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Sudan, Senegal no good fit
  *   Yemen          HIJRI_AUTHORITY_UMM_AL_QURA
  *   Somalia        no good fit
- *   Tunisia, Libya, Mauritania, Niger, Tajikistan
+ *   Tunisia, Libya, Mauritania, Niger, Tajikistan, Burkina Faso,
+ *   Gambia, Comoros
  *                  no good fit
- *   Syria, Mali    insufficient record
+ *   Syria, Mali,   insufficient record
+ *   Sierra Leone,
+ *   Djibouti
  *   Chad,          HIJRI_AUTHORITY_UMM_AL_QURA
  *   Lebanon,
- *   Palestine
+ *   Palestine,
+ *   Guinea,
+ *   Maldives,
+ *   Turkmenistan
  *   Kazakhstan,    HIJRI_AUTHORITY_DIYANET
- *   Kyrgyzstan
+ *   Kyrgyzstan,
+ *   Albania,
+ *   Kosovo,
+ *   Bosnia and
+ *   Herzegovina
  *   India          HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING
  *
  * For any country, its own announced month starts passed to
