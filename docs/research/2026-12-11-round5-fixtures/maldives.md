@@ -54,7 +54,7 @@ Quote: "Islamic Affairs Ministry has declared Tuesday as the 30th day of Ramadan
 
 Derived: no
 
-Notes: The page shows no year or publication date. July 6 is a Wednesday in 2016, which agrees with the weekday in the page and with the date of Eid al-Fitr 1437 in Saudi Arabia. 6 July is also a Wednesday in 2022, but that year the Maldives Eid was 2 May.
+Notes: The page shows no year or publication date. July 6 is a Wednesday in 2016, which agrees with the weekday in the page. 6 July is also a Wednesday in 2022, but that year the Maldives Eid was 2 May.
 
 ## Ramadan 1438 H
 

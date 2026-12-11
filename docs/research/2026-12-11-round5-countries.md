@@ -517,7 +517,8 @@ None. No country with 12 or more starts has a zone model exact on 90% of them, s
 Rows dropped as snippet only, not scored:
 
 - Albania, Dhu al-Hijjah 1439, 2018-08-12: only the Top Channel search snippet was read.
-- Gambia, Shawwal 1444, probably 2023-04-21: a search summary said the Council confirmed it, no fetched page showed it, and The Standard says Eid was kept on both 21 and 22 April 2023. The row is not in the fixture table.
+
+Gambia's Shawwal 1444 start, probably 2023-04-21, was seen only in a search summary that said the Council confirmed it. No fetched page showed it, and The Standard says Eid was kept on both 21 and 22 April 2023, so no row was made.
 
 Disagreements between sources, and the date taken:
 
