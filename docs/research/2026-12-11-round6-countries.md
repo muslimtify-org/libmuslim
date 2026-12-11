@@ -757,7 +757,7 @@ Russia, Thailand and Sri Lanka were searched with a web search budget that ran o
 Disagreements between sources, and the date taken:
 
 - Uganda: the Kibuli Supreme Mufti's statements are noted and never scored. Where a page quotes both offices, the Muslim Supreme Council date is scored.
-- Ghana: for Shawwal 1444 one page gives Eid prayers a day after the end of the fast. The first day of Shawwal is the day the fast ended, and that date is scored.
+- Ghana: for Shawwal 1444 the Chief Imam's office said 21 April 2023 would be the first day without fasting, and the Eid prayer was held on 22 April. The first day without fasting, 2023-04-21, is scored.
 - Philippines: Dhu al-Hijjah rows rest on holiday proclamations that recite the National Commission's recommendation, with the holiday date taken as the Eid date and the start derived as that date minus 9 days. The fixtures flag them.
 - Cameroon: the CNCL is the body scored, and dates announced by the CCCL or COCIMAI are not used. Every row rests on a press page that reports a CNCL announcement.
 - Several countries: Dhu al-Hijjah starts given only as the Eid al-Adha date are derived as that date minus 9 days, and the fixtures flag them.
