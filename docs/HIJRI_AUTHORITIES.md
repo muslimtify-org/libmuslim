@@ -61,7 +61,7 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 
 ## Countries without their own entry
 
-Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](research/2026-12-10-round3-countries.md), which scored each against every calendar here. [`docs/research/2026-12-10-gaps-nofit.md`](research/2026-12-10-gaps-nofit.md) searched again for the missing starts of Sudan, Yemen, Uzbekistan and Somalia, rescored them, and scored the zone models, which gave no candidate for a new predicate. The last thirteen rows, Tunisia to India, come from [`docs/research/2026-12-10-round4-countries.md`](research/2026-12-10-round4-countries.md), which measured each against every callable option and marks Lebanon, Kyrgyzstan and India as candidates for an entry, where an existing option already ties or beats the predicate. [`docs/research/2026-12-11-gaps-thin.md`](research/2026-12-11-gaps-thin.md) filled the thin records of Syria, Mali, Chad, Somalia, Lebanon and Kazakhstan and rescored those six rows. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
+Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](research/2026-12-10-round3-countries.md), which scored each against every calendar here. [`docs/research/2026-12-10-gaps-nofit.md`](research/2026-12-10-gaps-nofit.md) searched again for the missing starts of Sudan, Yemen, Uzbekistan and Somalia, rescored them, and scored the zone models, which gave no candidate for a new predicate. The last thirteen rows, Tunisia to India, come from [`docs/research/2026-12-10-round4-countries.md`](research/2026-12-10-round4-countries.md), which measured each against every callable option and marks Lebanon, Kyrgyzstan and India as candidates for an entry, where an existing option already ties or beats the predicate. [`docs/research/2026-12-11-gaps-thin.md`](research/2026-12-11-gaps-thin.md) filled the thin records of Syria, Mali, Chad, Somalia, Lebanon and Kazakhstan and rescored those six rows. [`docs/research/2026-12-11-round5-countries.md`](research/2026-12-11-round5-countries.md) measured the last eleven rows, Guinea to Bosnia and Herzegovina. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
 
 | Country | Umm al-Qura table | Saudi court | Best option | Use |
 |---|---|---|---|---|
@@ -97,6 +97,17 @@ Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparis
 | Tajikistan | 27 of 32 | 29 of 32 | `HIJRI_AUTHORITY_DIYANET`, 28 of 32 | no good fit |
 | Kyrgyzstan | 26 of 31 | 27 of 31 | `HIJRI_AUTHORITY_DIYANET`, 28 of 31 | `HIJRI_AUTHORITY_DIYANET`, candidate for an entry |
 | India | 0 of 35 | 1 of 35 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, 35 of 35 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, candidate for an entry |
+| Guinea | 12 of 13 | 12 of 13 | Umm al-Qura table, 12 of 13 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Burkina Faso | 29 of 36 | 32 of 36 | `HIJRI_AUTHORITY_DIYANET`, 31 of 36 | no good fit |
+| Sierra Leone | 4 of 4 | 4 of 4 | Umm al-Qura table, 4 of 4 | insufficient record |
+| Gambia | 10 of 12 | 11 of 12 | Umm al-Qura table, 10 of 12 | no good fit |
+| Djibouti | 3 of 3 | 3 of 3 | Umm al-Qura table, 3 of 3 | insufficient record |
+| Comoros | 3 of 19 | 4 of 19 | `HIJRI_PREDICATE_YALLOP_A_OR_B` at Moroni, 17 of 19 | no good fit |
+| Maldives | 28 of 29 | 28 of 29 | Umm al-Qura table, 28 of 29 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Turkmenistan | 21 of 22 | 21 of 22 | Umm al-Qura table, 21 of 22 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Albania | 29 of 33 | 30 of 33 | `HIJRI_AUTHORITY_DIYANET`, 33 of 33 | `HIJRI_AUTHORITY_DIYANET` |
+| Kosovo | 30 of 34 | 31 of 34 | `HIJRI_AUTHORITY_DIYANET`, 34 of 34 | `HIJRI_AUTHORITY_DIYANET` |
+| Bosnia and Herzegovina | 32 of 36 | 33 of 36 | `HIJRI_AUTHORITY_DIYANET`, 36 of 36 | `HIJRI_AUTHORITY_DIYANET` |
 
 The four Gulf states started every sourced month on the Saudi court's day. The table misses only the months where the court itself started a day after the table, 3 of its 36 here. For those months, and for any country above, pass the country's announced starts to `hijri_authority_from_gregorian_announced`. Most of these dates come from press reports of the announcement, since several official sites could not be fetched. See [`docs/research/2026-11-18-gulf-levant-saudi-alignment.md`](research/2026-11-18-gulf-levant-saudi-alignment.md) for every date, its source and the scoring program.
 
