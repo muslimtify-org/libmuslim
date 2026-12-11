@@ -959,12 +959,12 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Uzbekistan     HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES at Nukus
  *   Sudan, Senegal no good fit
  *   Yemen          HIJRI_AUTHORITY_UMM_AL_QURA
- *   Somalia        insufficient record
+ *   Somalia        no good fit
  *   Tunisia, Libya, Mauritania, Niger, Tajikistan
  *                  no good fit
- *   Syria, Mali,   insufficient record
- *   Chad
- *   Lebanon,       HIJRI_AUTHORITY_UMM_AL_QURA
+ *   Syria, Mali    insufficient record
+ *   Chad,          HIJRI_AUTHORITY_UMM_AL_QURA
+ *   Lebanon,
  *   Palestine
  *   Kazakhstan,    HIJRI_AUTHORITY_DIYANET
  *   Kyrgyzstan

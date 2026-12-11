@@ -61,7 +61,7 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 
 ## Countries without their own entry
 
-Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](research/2026-12-10-round3-countries.md), which scored each against every calendar here. [`docs/research/2026-12-10-gaps-nofit.md`](research/2026-12-10-gaps-nofit.md) searched again for the missing starts of Sudan, Yemen, Uzbekistan and Somalia, rescored them, and scored the zone models, which gave no candidate for a new predicate. The last thirteen rows, Tunisia to India, come from [`docs/research/2026-12-10-round4-countries.md`](research/2026-12-10-round4-countries.md), which measured each against every callable option and marks Lebanon, Kyrgyzstan and India as candidates for an entry, where an existing option already ties or beats the predicate. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
+Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](research/2026-12-10-round3-countries.md), which scored each against every calendar here. [`docs/research/2026-12-10-gaps-nofit.md`](research/2026-12-10-gaps-nofit.md) searched again for the missing starts of Sudan, Yemen, Uzbekistan and Somalia, rescored them, and scored the zone models, which gave no candidate for a new predicate. The last thirteen rows, Tunisia to India, come from [`docs/research/2026-12-10-round4-countries.md`](research/2026-12-10-round4-countries.md), which measured each against every callable option and marks Lebanon, Kyrgyzstan and India as candidates for an entry, where an existing option already ties or beats the predicate. [`docs/research/2026-12-11-gaps-thin.md`](research/2026-12-11-gaps-thin.md) filled the thin records of Syria, Mali, Chad, Somalia, Lebanon and Kazakhstan and rescored those six rows. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
 
 | Country | Umm al-Qura table | Saudi court | Best option | Use |
 |---|---|---|---|---|
@@ -82,18 +82,18 @@ Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparis
 | Sudan | 18 of 22 | 20 of 22 | Umm al-Qura table, 18 of 22 | no good fit |
 | Yemen | 17 of 18 | 18 of 18 | Umm al-Qura table, 17 of 18 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Uzbekistan | 29 of 36 | 32 of 36 | `HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES` at Nukus, 34 of 36 | `HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES` at Nukus |
-| Somalia | 6 of 8 | 6 of 8 | Umm al-Qura table, 6 of 8 | insufficient record |
+| Somalia | 10 of 13 | 10 of 13 | Umm al-Qura table, 10 of 13 | no good fit |
 | Senegal | 8 of 29 | 8 of 29 | `HIJRI_PREDICATE_YALLOP_A` at Dakar, 25 of 29 | no good fit |
 | Tunisia | 29 of 35 | 32 of 35 | `HIJRI_AUTHORITY_DIYANET`, 31 of 35 | no good fit |
 | Libya | 21 of 26 | 22 of 26 | `HIJRI_AUTHORITY_DIYANET`, 22 of 26 | no good fit |
-| Syria | 5 of 7 | 5 of 7 | `HIJRI_AUTHORITY_DIYANET`, 6 of 7 | insufficient record |
-| Lebanon | 16 of 16 | 16 of 16 | Umm al-Qura table, 16 of 16 | `HIJRI_AUTHORITY_UMM_AL_QURA`, candidate for an entry |
+| Syria | 7 of 9 | 7 of 9 | `HIJRI_AUTHORITY_DIYANET`, 8 of 9 | insufficient record |
+| Lebanon | 25 of 25 | 25 of 25 | Umm al-Qura table, 25 of 25 | `HIJRI_AUTHORITY_UMM_AL_QURA`, candidate for an entry |
 | Palestine | 20 of 21 | 20 of 21 | Umm al-Qura table, 20 of 21 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Mauritania | 19 of 25 | 20 of 25 | `HIJRI_AUTHORITY_DIYANET`, 21 of 25 | no good fit |
-| Mali | 6 of 6 | 6 of 6 | Umm al-Qura table, 6 of 6 | insufficient record |
+| Mali | 7 of 8 | 7 of 8 | Umm al-Qura table, 7 of 8 | insufficient record |
 | Niger | 20 of 29 | 22 of 29 | `HIJRI_AUTHORITY_DIYANET`, 22 of 29 | no good fit |
-| Chad | 9 of 9 | 9 of 9 | Umm al-Qura table, 9 of 9 | insufficient record |
-| Kazakhstan | 16 of 18 | 17 of 18 | `HIJRI_AUTHORITY_DIYANET`, 18 of 18 | `HIJRI_AUTHORITY_DIYANET` |
+| Chad | 13 of 13 | 13 of 13 | Umm al-Qura table, 13 of 13 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Kazakhstan | 25 of 29 | 27 of 29 | `HIJRI_AUTHORITY_DIYANET`, 28 of 29 | `HIJRI_AUTHORITY_DIYANET` |
 | Tajikistan | 27 of 32 | 29 of 32 | `HIJRI_AUTHORITY_DIYANET`, 28 of 32 | no good fit |
 | Kyrgyzstan | 26 of 31 | 27 of 31 | `HIJRI_AUTHORITY_DIYANET`, 28 of 31 | `HIJRI_AUTHORITY_DIYANET`, candidate for an entry |
 | India | 0 of 35 | 1 of 35 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, 35 of 35 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, candidate for an entry |
