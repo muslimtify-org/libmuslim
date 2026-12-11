@@ -954,24 +954,26 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Bangladesh     HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING
  *   Afghanistan    no entry. Measured against every calendar in this
  *                  file, and none fits well enough to recommend.
- *   Morocco        HIJRI_AUTHORITY_MOROCCO_HABOUS
+ *   Morocco,       HIJRI_AUTHORITY_MOROCCO_HABOUS
+ *   Thailand
  *   Algeria        HIJRI_AUTHORITY_DIYANET
  *   Uzbekistan     HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES at Nukus
+ *   Ghana          HIJRI_PREDICATE_MABIMS_2021 at Accra
  *   Sudan, Senegal no good fit
  *   Yemen          HIJRI_AUTHORITY_UMM_AL_QURA
  *   Somalia        no good fit
  *   Tunisia, Libya, Mauritania, Niger, Tajikistan, Burkina Faso,
- *   Gambia, Comoros
+ *   Gambia, Comoros, Kenya, Cameroon, Philippines, Sri Lanka
  *                  no good fit
  *   Syria, Mali,   insufficient record
  *   Sierra Leone,
- *   Djibouti
+ *   Djibouti, Ethiopia, Tanzania, Russia
  *   Chad,          HIJRI_AUTHORITY_UMM_AL_QURA
  *   Lebanon,
  *   Palestine,
  *   Guinea,
  *   Maldives,
- *   Turkmenistan
+ *   Turkmenistan, Uganda, Cote d'Ivoire, Benin
  *   Kazakhstan,    HIJRI_AUTHORITY_DIYANET
  *   Kyrgyzstan,
  *   Albania,

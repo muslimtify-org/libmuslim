@@ -145,15 +145,16 @@ HijriAnnouncedStatus status = hijri_authority_from_gregorian_announced(
 | Malaysia | `HIJRI_AUTHORITY_JAKIM` |
 | Singapore | `HIJRI_AUTHORITY_MUIS` |
 | Brunei | `HIJRI_AUTHORITY_BRUNEI_KHEU` |
-| Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Nigeria, Iraq, Yemen, Chad, Lebanon, Palestine, Guinea, Maldives, Turkmenistan | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Nigeria, Iraq, Yemen, Chad, Lebanon, Palestine, Guinea, Maldives, Turkmenistan, Uganda, Cote d'Ivoire, Benin | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Turkey, Algeria, Kazakhstan, Kyrgyzstan, Albania, Kosovo, Bosnia and Herzegovina | `HIJRI_AUTHORITY_DIYANET` |
 | Uzbekistan | `HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES` at Nukus |
+| Ghana | `HIJRI_PREDICATE_MABIMS_2021` at Accra |
 | Egypt | `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` |
 | Pakistan | `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` |
 | Bangladesh, India | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` |
-| Morocco | `HIJRI_AUTHORITY_MOROCCO_HABOUS` |
-| Oman, Jordan, Afghanistan, Sudan, Senegal, Somalia, Tunisia, Libya, Mauritania, Niger, Tajikistan, Burkina Faso, Gambia, Comoros | no calendar here fits well enough, pass announced starts |
-| Syria, Mali, Sierra Leone, Djibouti | too few sourced dates to judge |
+| Morocco, Thailand | `HIJRI_AUTHORITY_MOROCCO_HABOUS` |
+| Oman, Jordan, Afghanistan, Sudan, Senegal, Somalia, Tunisia, Libya, Mauritania, Niger, Tajikistan, Burkina Faso, Gambia, Comoros, Kenya, Cameroon, Philippines, Sri Lanka | no calendar here fits well enough, pass announced starts |
+| Syria, Mali, Sierra Leone, Djibouti, Ethiopia, Tanzania, Russia | too few sourced dates to judge |
 
 The scores behind each row, and how each country was measured, are in [`docs/HIJRI_AUTHORITIES.md`](docs/HIJRI_AUTHORITIES.md).
 
