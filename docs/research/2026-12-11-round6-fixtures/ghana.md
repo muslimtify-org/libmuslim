@@ -4,7 +4,7 @@ The official body is the Office of the National Chief Imam (ONCI), with its Nati
 
 Sources were found with English web searches and then fetched and read. Pages were read with WebFetch or curl. The ONCI own site and accounts were not searched. Graphic Online pages (406), the Citi FM 2015 page (404), Modern Ghana and a Peace FM page could not be read, and Wayback copies of the 2015 Graphic and Citi FM pages returned no text. No row rests on a search snippet.
 
-14 of 36 starts were found, 0 are derived, and none rests on a snippet. All Dhu al-Hijjah starts are missing because no Chief Imam announcement of 1 Dhu al-Hijjah or of Eid al-Adha was found. The weekday shown after each date was computed and matches the weekday named in each quote that names one.
+18 of 36 starts were found, 2 are derived, and none rests on a snippet. Dhu al-Hijjah 1446 and 1447 are derived from a Chief Imam statement on the Eid al-Adha date. The other ten Dhu al-Hijjah starts are missing because no Chief Imam announcement of 1 Dhu al-Hijjah or of Eid al-Adha was found. The weekday shown after each date was computed and matches the weekday named in each quote that names one.
 
 ## Ramadan 1438 H
 
@@ -258,18 +258,92 @@ Derived: no
 
 Notes: The page says the declaration followed a sighting at Wenchi in the Bono Region on Thursday evening.
 
+## Shawwal 1436 H
+
+Hijri month and year: 10 of 1436
+
+Gregorian date: 2015-07-18 (Saturday)
+
+Source URL: https://citifmonline.com/?p=133855
+
+Source type: press
+
+Publication date: 2015-07-13
+
+Quote: "Eid ul-Fitr 2015 will be celebrated on Saturday 18th July, 2015."
+
+Derived: no
+
+Notes: The statement is by the National Hilal Committee, chaired by Sheikh Mahmoud Gedel, in a letter to the Ministry of Interior, under the authority of the National Chief Imam. The page does not say the Chief Imam's office issued it directly. The Anadolu report of 2015-07-16 (https://aa.com.tr/en/world/eid-confusion-for-ghana-muslims/25356) quotes the Chief Imam's spokesman Ahmed Nortey that Ghana's official day for Eid was Saturday. The source gives the Eid date and does not say 1 Shawwal separately.
+
+## Shawwal 1440 H
+
+Hijri month and year: 10 of 1440
+
+Gregorian date: 2019-06-05 (Wednesday)
+
+Source URL: https://citinewsroom.com/?p=520382
+
+Source type: press
+
+Publication date: 2019-06-05
+
+Quote: "as they celebrate Eid al-Fitr today [Wednesday]."
+
+Derived: no
+
+Notes: Weak row. The page is a Citi report headed "Eid-al fitr : Chief Imam urges Muslims to obey ban on noisemaking" and names the Chief Imam's spokesperson, Sheikh Aremeyaw Shaibu. It does not quote a sighting statement. The source gives the Eid day and does not say 1 Shawwal separately.
+
+## Dhu al-Hijjah 1446 H
+
+Hijri month and year: 12 of 1446
+
+Gregorian date: 2025-05-28 (Wednesday)
+
+Source URL: https://www.graphic.com.gh/news/general-news/chief-imam-urges-moral-renewal-and-end-to-gaza-atrocities-in-eid-al-adha-message.html
+
+Source type: press
+
+Publication date: 2025-06-06
+
+Quote: "Delivering his statement ahead of the Eid celebration on Friday, June 6, the Chief Imam described"
+
+Derived: yes
+
+Notes: Derived as Eid al-Adha Friday June 6, 2025 minus 9 days. The statement was conveyed through the Chief Imam's Personal Assistant, Dr Abubakari Mohammed Marzuq Azindoo. The page does not give 1 Dhu al-Hijjah. The Interior Ministry holiday notice for June 6 was not used.
+
+## Dhu al-Hijjah 1447 H
+
+Hijri month and year: 12 of 1447
+
+Gregorian date: 2026-05-18 (Monday)
+
+Source URL: https://www.myjoyonline.com/sacrifice-and-solidarity-national-chief-imam-rallies-humanity-for-peace-ahead-of-eid-al-adha/
+
+Source type: press
+
+Publication date: 2026-05-25
+
+Quote: "will fall on Wednesday, May 27, 2026"
+
+Derived: yes
+
+Notes: Derived as Eid al-Adha Wednesday May 27, 2026 minus 9 days. The page says the Chief Imam's secretariat issued an official statement signed by his Personal Assistant, Dr Abubakari Mohammed Marzuq Azindoo. The page does not give 1 Dhu al-Hijjah. The Ghanaian Times (https://ghanaiantimes.com.gh/celebrate-eid-al-adha-with-modesty-respect-for-rule-of-law-chief-imam/amp/) gives the same Eid date but no publication date.
+
 ## Missing starts
 
-Dhu al-Hijjah 1436 to 1447, all twelve. Searches found only Interior Ministry holiday notices and Eid al-Adha news with no Office announcement. Ministry notices are not the official body and are not used. Eid al-Adha 2026 (Wednesday May 27) and 2025 (Friday June 6) were seen only as government holiday dates.
+Dhu al-Hijjah 1436 to 1445, all ten. Searches for 2024 found only Interior Ministry holiday notices and a regional imam, and the GNA page of 2022-07-09 and the MyJoyOnline page of 2023-06-28 cite no Office announcement. Ministry notices are not the official body and are not used.
 
 Ramadan 1436 (2015-06-18 per press) and 1437 (2016-06-06). GhanaWeb of 2015-06-16 notes no communique from the Office had been seen. For 2016 the GhanaWeb page of 2016-06-05 quotes the Deputy National Imam of the Ghana Muslim Mission, not the Office. Ramadan 1439 (2018): DailyGuide of 2018-05-03 gives only the Office plan of May 15 or May 16 and the later page of 2018-05-18 is a regional imam, so no Office announcement was read.
 
-Shawwal 1436 (Eid on 2015-07-18 per a search summary) and Shawwal 1437 to 1440, 1442 and 1443. The 2015 Graphic and Citi FM pages could not be read. For 1442 GNA of 2021-05-13 only says Eid was that day and cites no Office announcement. For 1443 MyJoyOnline of 2022-05-02 says some Muslims marked Eid on Monday May 2, and no readable page gave the Office date. For 1438 to 1440 no Office statement was read.
+Shawwal 1437 to 1439, 1442 and 1443. The Graphic 2015 page returned 404. A Citi report on the 2021 Eid (Thursday May 13, 2021, spokesperson Sheikh Arimiyaw Shaibu) was seen only in a search summary and was not fetched, so it is not used. For 1442 GNA of 2021-05-13 only says Eid was that day and cites no Office announcement. For 1443 MyJoyOnline of 2022-05-02 says some Muslims marked Eid on Monday May 2, and no readable page gave the Office date. For 1438 and 1439 no Office statement was read.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
 |---|---|---|---|---|---|---|
+| Ghana | 1436 | 10 | 2015-07-18 | no | https://citifmonline.com/?p=133855 |  |
 | Ghana | 1438 | 9 | 2017-05-27 | no | https://www.ghanaweb.com/GhanaHomePage/religion/Ramadan-starts-Saturday-541518 |  |
 | Ghana | 1440 | 9 | 2019-05-06 | no | https://myjoyonline.com/bawumia-prays-for-a-blessed-month-as-muslims-begin-ramadan |  |
+| Ghana | 1440 | 10 | 2019-06-05 | no | https://citinewsroom.com/?p=520382 |  |
 | Ghana | 1441 | 9 | 2020-04-24 | no | https://citinewsroom.com/?p=621344 |  |
 | Ghana | 1441 | 10 | 2020-05-24 | no | https://mobile.ghanaweb.com/GhanaHomePage/NewsArchive/COVID-19-virtual-Eidul-Fitr-2020-celebration-to-hold-on-Sunday-May-24-959845 |  |
 | Ghana | 1442 | 9 | 2021-04-13 | no | https://www.ghanaweb.com/GhanaHomePage/religion/Chief-Imam-declares-start-of-Ramadan-2021-after-crescent-sighted-in-Volta-Region-1231099 |  |
@@ -280,5 +354,7 @@ Shawwal 1436 (Eid on 2015-07-18 per a search summary) and Shawwal 1437 to 1440, 
 | Ghana | 1445 | 10 | 2024-04-10 | no | https://www.ghanaweb.com/GhanaHomePage/religion/Chief-Imam-clarifies-when-2024-Eid-ul-Fitr-would-be-celebrated-1925397 |  |
 | Ghana | 1446 | 9 | 2025-03-01 | no | https://gna.org.gh/2025/02/ghanaian-muslims-commence-ramadan-fast-tomorrow |  |
 | Ghana | 1446 | 10 | 2025-03-31 | no | https://gna.org.gh/2025/03/eid-ul-fitr-is-on-monday-march-31/ |  |
+| Ghana | 1446 | 12 | 2025-05-28 | yes | https://www.graphic.com.gh/news/general-news/chief-imam-urges-moral-renewal-and-end-to-gaza-atrocities-in-eid-al-adha-message.html |  |
 | Ghana | 1447 | 9 | 2026-02-19 | no | https://ghanaianminaret.com/ghana-officially-begins-2026-ramadan-on-thursday-as-moon-get-sighted |  |
 | Ghana | 1447 | 10 | 2026-03-20 | no | https://gna.org.gh/2026/03/chief-imam-declares-friday-eid-ul-fitr/ |  |
+| Ghana | 1447 | 12 | 2026-05-18 | yes | https://www.myjoyonline.com/sacrifice-and-solidarity-national-chief-imam-rallies-humanity-for-peace-ahead-of-eid-al-adha/ |  |

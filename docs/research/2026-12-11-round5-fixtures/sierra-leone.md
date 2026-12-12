@@ -1,6 +1,6 @@
 # Sierra Leone: announced month starts, 1436 to 1447 H
 
-The national bodies that announce Ramadan and Eid for Sierra Leone are the Office of the Chief Imam, the Sierra Leone Muslim Congress and the Supreme Islamic Council. No fetched page named any of them as the source of a date, so no row rests on a named official body. Sources were found with English web searches, then each page was fetched and read. Official sites were not reachable. statehouse.gov.sl failed with a certificate hostname mismatch in WebFetch and Wayback Machine copies were refused or returned nothing. No SLBC or Awoko page was found. Only 4 of 36 starts were found, 1 is derived from the Eid al-Adha date, and none rests on a search snippet. Three rows are press reports of the day Eid was observed, not reports of an announcement, and they are marked in their notes. Every weekday named in a source matches its Gregorian date, and the weekday shown after each date was computed.
+The national bodies that announce Ramadan and Eid for Sierra Leone are the Office of the Chief Imam, the Sierra Leone Muslim Congress and the Supreme Islamic Council. No fetched page named any of them as the source of a date, so no row rests on a named official body. Sources were found with English web searches, then each page was fetched and read. Official sites were not reachable. statehouse.gov.sl failed with a certificate hostname mismatch in WebFetch and Wayback Machine copies were refused or returned nothing. No SLBC or Awoko page was found. Only 5 of 36 starts were found, 2 are derived from the Eid al-Adha date, and none rests on a search snippet. Four rows are press reports of the day Eid was observed, not reports of an announcement, and they are marked in their notes. Every weekday named in a source matches its Gregorian date, and the weekday shown after each date was computed.
 
 ## Ramadan 1446 H
 
@@ -37,6 +37,24 @@ Quote: "The grand celebration took place on Sunday March 30, 2025 at State Lodge
 Derived: no
 
 Notes: This reports the day of the national Eid celebration, not an announcement, and names no announcing body. It agrees with 1 March plus 29 days.
+
+## Dhu al-Hijjah 1446 H
+
+Hijri month and year: 12 of 1446
+
+Gregorian date: 2025-05-28 (Wednesday)
+
+Source URL: https://eu-africa-chamber.org/sierra-leones-president-julius-maada-bio-joins-muslims-in-observing-eid-ul-adha-reaffirms-commitment-to-peace-transparency-and-service/
+
+Source type: press
+
+Publication date: 2025-06-06
+
+Quote: "today joined Muslims across Sierra Leone and around the world in observing the Eid-Ul-Adha prayer"
+
+Derived: yes
+
+Notes: This is a republication of a State House release, which names no announcing body. The page gives only the day of the Eid al-Adha prayer, 2025-06-06 (Friday), taken from the publication date and the word today. 6 June minus 9 days is 28 May. The State House original could not be fetched because of the certificate mismatch.
 
 ## Shawwal 1441 H
 
@@ -76,7 +94,7 @@ Notes: The page gives only the day Eid al-Adha prayers were held, 2026-05-27 (We
 
 ## Missing starts
 
-All other starts are missing: Ramadan 1436 to 1445 and 1447, Shawwal 1436 to 1440, 1442 to 1445 and 1447, and Dhu al-Hijjah 1436 to 1446.
+All other starts are missing: Ramadan 1436 to 1445 and 1447, Shawwal 1436 to 1440, 1442 to 1445 and 1447, and Dhu al-Hijjah 1436 to 1445.
 
 Leads that stopped short of a usable row:
 
@@ -84,7 +102,8 @@ Leads that stopped short of a usable row:
 - Shawwal 1444 and 1443: State House pages for Eid prayers on 21 April 2023 and in Koidu in 2022 appeared only in search results and could not be fetched.
 - Ramadan 1447: a Calabash page (2026-02-23) gives only "the first Jummah prayer of the Holy Month of Ramadan on Friday, February 20, 2026" and no start date.
 - Ramadan 1443: a sierraloaded page of 2022-04-01 says "Ramadan will likely start on Saturday or Sunday as today is the 29th of Shaban", with no announced date.
-- Dhu al-Hijjah 1446: State House page of 2025-06-06 on Eid al-Adha could not be fetched.
+- Ramadan 1445: a Sierra Leone Telegraph page (https://thesierraleonetelegraph.com/?p=42408, 2024-03-14) says Ramadan "started in Sierra Leone on Monday" with no calendar date and no named body, so no date was read.
+- Dhu al-Hijjah 1445: newsghana (2024-06-16) gives no date for the prayers.
 
 Not searched or not reachable: the Chief Imam, Muslim Congress and Supreme Islamic Council sites and accounts, SLBC and Awoko archives, and Wayback copies.
 
@@ -93,4 +112,5 @@ Not searched or not reachable: the Chief Imam, Muslim Congress and Supreme Islam
 | Sierra Leone | 1441 | 10 | 2020-05-24 | no | https://www.africanews.com/2020/05/24/muslims-across-east-and-west-africa-observe-2020-eid/ |  |
 | Sierra Leone | 1446 | 9 | 2025-03-01 | no | https://owlpress-sl.com/?p=24585 |  |
 | Sierra Leone | 1446 | 10 | 2025-03-30 | no | https://thecalabashnewspaper.com/president-bio-first-lady-mark-end-of-ramadan-with-national-eid-celebrations |  |
+| Sierra Leone | 1446 | 12 | 2025-05-28 | yes | https://eu-africa-chamber.org/sierra-leones-president-julius-maada-bio-joins-muslims-in-observing-eid-ul-adha-reaffirms-commitment-to-peace-transparency-and-service/ |  |
 | Sierra Leone | 1447 | 12 | 2026-05-18 | yes | https://thecalabashnewspaper.com/?p=60646 |  |

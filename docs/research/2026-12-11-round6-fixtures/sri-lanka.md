@@ -4,7 +4,7 @@ The official body is the All Ceylon Jamiyyathul Ulama (ACJU) with its Hilaal Div
 
 Sources were found with web searches in English, then each page was fetched and read. Ada Derana was the main source and Newsfirst was used for three rows. The ACJU site (acju.lk) was fetched but its moon sighting page only lists a Muharram 1447 entry and its Hilaal calendar widget did not load, so every row rests on a press page that reports the announcement. Searches were not run in Tamil or Sinhala because the search budget ran out. Ada Derana later started returning 403 and a Wayback copy was used for three pages.
 
-32 of 36 starts were found, 8 are derived from Eid al-Adha dates, and none rests on a search snippet. The weekday shown after each date was computed and matches every weekday named in a quote.
+35 of 36 starts were found, 10 are derived from Eid al-Adha dates, and none rests on a search snippet. The weekday shown after each date was computed and matches every weekday named in a quote.
 
 ## Ramadan 1436 H
 
@@ -294,6 +294,24 @@ Derived: no
 
 Notes: The page opens with "The crescent for the month of Shawwal has been sighted today (23), stated the Colombo Grand Mosque."
 
+## Dhu al-Hijjah 1441 H
+
+Hijri month and year: 12 of 1441
+
+Gregorian date: 2020-07-23 (Thursday)
+
+Source URL: https://adaderana.lk/news/65751/eid-al-adha-to-be-celebrated-on-august-01
+
+Source type: press
+
+Publication date: 2020-07-21
+
+Quote: "Muslims in Sri Lanka will be celebrating the festival of Eid al-Adha on the 01st of August"
+
+Derived: yes
+
+Notes: The page says the Colombo Grand Mosque announced it as the Dhul Hijjah moon was not sighted today (21). Only the Eid date is given, 1 August minus 9 days is 23 July.
+
 ## Ramadan 1442 H
 
 Hijri month and year: 9 of 1442
@@ -311,6 +329,24 @@ Quote: "Muslims in Sri Lanka are scheduled to commence fasting for Ramadan on Ap
 Derived: no
 
 Notes: The same sentence names the Colombo Grand Mosque as the announcer.
+
+## Shawwal 1442 H
+
+Hijri month and year: 10 of 1442
+
+Gregorian date: 2021-05-14 (Friday)
+
+Source URL: https://adaderana.lk/news/73794
+
+Source type: press
+
+Publication date: 2021-05-12
+
+Quote: "Eid-ul-Fitr, which marks the end of the fasting month of Ramzan, will be celebrated on May 14 by Muslims across Sri Lanka"
+
+Derived: no
+
+Notes: The page says the Shawwal crescent was not sighted today (May 12) and attributes the announcement to the Colombo Grand Mosque. The headline names Friday.
 
 ## Dhu al-Hijjah 1442 H
 
@@ -365,6 +401,24 @@ Quote: "Muslims in Sri Lanka will celebrate the festival of Eid-ul-Fitr on Tuesd
 Derived: no
 
 Notes: The page attributes the announcement to the Colombo Grand Mosque and says the new moon was not sighted.
+
+## Dhu al-Hijjah 1443 H
+
+Hijri month and year: 12 of 1443
+
+Gregorian date: 2022-07-01 (Friday)
+
+Source URL: https://adaderana.lk/news/83351
+
+Source type: press
+
+Publication date: 2022-06-30
+
+Quote: "Muslims in Sri Lanka will celebrate the Hajj festival (Eid-Ul- Adha) on 10th of July, the Colombo Grand Mosque said."
+
+Derived: yes
+
+Notes: Only the Eid date is given, 10 July minus 9 days is 1 July. The page names no weekday.
 
 ## Ramadan 1444 H
 
@@ -586,7 +640,7 @@ Notes: The page attributes the statement to the Colombo Grand Mosque and the Moo
 
 Shawwal 1437 (July 2016). Ada Derana of 2016-07-05 ("End of Ramadan announced", https://www.adaderana.lk/news/35949) says "Muslims in Sri Lanka will celebrate Eid-ul-Fitr, festival ending Ramadan, tomorrow (July 05)" yet is dated 5 July, and an Ada Derana item of 2016-07-04 gives a school holiday on 07 and 08 July. The date is self contradictory so it is left out.
 
-Shawwal 1442 (May 2021), Dhu al-Hijjah 1441 (July 2020) and Dhu al-Hijjah 1443 (June 2022). The Ada Derana pages for these were not found before the site began returning 403, and no other page was found.
+Shawwal 1437 also got one more search. Ada Derana 35953 of 2016-07-06 is a presidential message and gives no date, so the row stays out.
 
 Searched but not readable: the ACJU moon sighting archive, and the Daily Mirror, Daily News and Tamil and Sinhala sites, which were not searched. Sunday Observer 2024-06-09 returned 403. Derived Dhu al-Hijjah rows rest on Eid al-Adha only, because the pages give the sighting but not the first day.
 
@@ -608,10 +662,13 @@ Searched but not readable: the ACJU moon sighting archive, and the Daily Mirror,
 | Sri Lanka | 1440 | 12 | 2019-08-03 | yes | https://web.archive.org/web/20190803123002/http://www.adaderana.lk/news.php?nid=56823 |  |
 | Sri Lanka | 1441 | 9 | 2020-04-25 | no | https://www.adaderana.lk/news/62954 |  |
 | Sri Lanka | 1441 | 10 | 2020-05-24 | no | https://www.adaderana.lk/news/63988 |  |
+| Sri Lanka | 1441 | 12 | 2020-07-23 | yes | https://adaderana.lk/news/65751/eid-al-adha-to-be-celebrated-on-august-01 |  |
 | Sri Lanka | 1442 | 9 | 2021-04-14 | no | https://www.adaderana.lk/news/73012 |  |
+| Sri Lanka | 1442 | 10 | 2021-05-14 | no | https://adaderana.lk/news/73794 |  |
 | Sri Lanka | 1442 | 12 | 2021-07-12 | yes | https://english.newsfirst.lk/2021/07/11/sri-lankan-muslims-will-celebrate-hajj-on-21st-july |  |
 | Sri Lanka | 1443 | 9 | 2022-04-03 | no | https://www.adaderana.lk/news/81574 |  |
 | Sri Lanka | 1443 | 10 | 2022-05-03 | no | https://www.adaderana.lk/news/82148 |  |
+| Sri Lanka | 1443 | 12 | 2022-07-01 | yes | https://adaderana.lk/news/83351 |  |
 | Sri Lanka | 1444 | 9 | 2023-03-24 | no | https://www.adaderana.lk/news/89263 |  |
 | Sri Lanka | 1444 | 10 | 2023-04-22 | no | https://english.newsfirst.lk/2023/4/21/sri-lankan-muslims-will-celebrate-ramazan-on-saturday-22 |  |
 | Sri Lanka | 1444 | 12 | 2023-06-20 | yes | https://english.newsfirst.lk/2023/06/19/sri-lankan-muslims-to-mark-hajj-on-29th-june |  |

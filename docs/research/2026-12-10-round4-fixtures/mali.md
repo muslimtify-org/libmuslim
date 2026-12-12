@@ -1,6 +1,6 @@
 # Mali: announced month starts, 1436 to 1447 H
 
-The official body is the Ministry of Religious Affairs, Worship and Customs (Ministère des Affaires religieuses, du Culte et des Coutumes), which issues the communiqué after a deliberation of the National Moon Observation Commission. The High Islamic Council of Mali (Haut Conseil Islamique) was not found announcing any start. Sources were found by searching the AMAP site (amap.ml) with its own search box for French terms such as croissant lunaire, Tabaski, Zoul Hidja and début du ramadan, then each page was fetched and read. A later pass used web search again and fetched the pages it found. The web search budget was already used up, so only one web search result (for 2025) and the AMAP search pages could be used. maliweb.net refused automated fetches with a 403. 8 of 36 starts were found, none is derived, and none rests on a search snippet. Every weekday named in a source matches its Gregorian date. The quotes below are the sentences the fetch tool returned from each page, and where it returned only a paraphrase the quote is the page headline. AMAP search pages did not list any announcement for the years not found, so those years are missing rather than refuted.
+The official body is the Ministry of Religious Affairs, Worship and Customs (Ministère des Affaires religieuses, du Culte et des Coutumes), which issues the communiqué after a deliberation of the National Moon Observation Commission. The High Islamic Council of Mali (Haut Conseil Islamique) was not found announcing any start. Sources were found by searching the AMAP site (amap.ml) with its own search box for French terms such as croissant lunaire, Tabaski, Zoul Hidja and début du ramadan, then each page was fetched and read. A later pass used web search again and fetched the pages it found. The web search budget was already used up, so only one web search result (for 2025) and the AMAP search pages could be used. maliweb.net refused automated fetches with a 403. 9 of 36 starts were found, none is derived, and none rests on a search snippet. Every weekday named in a source matches its Gregorian date. The quotes below are the sentences the fetch tool returned from each page, and where it returned only a paraphrase the quote is the page headline. AMAP search pages did not list any announcement for the years not found, so those years are missing rather than refuted.
 
 ## Shawwal 1440 H
 
@@ -146,15 +146,33 @@ Derived: no
 
 Notes: A Senegalese outlet reports the communiqué of the Ministry of Religious Affairs, Worship and Customs issued in Bamako on 16 May 2026, after the crescent was not seen on Saturday 16 May. Tabaski is Wednesday 27 May. 18 May plus 9 days is 27 May, which agrees. A second outlet, https://seneweb.com/fr/news/10/mali-la-tabaski-celebree-le-mercredi-27-mai-2026_n_492778.html (17 May 2026), gives the same date. The Mali source page itself was not found.
 
+## Ramadan 1447 H
+
+Hijri month and year: 9 of 1447
+
+Gregorian date: 2026-02-18 (Wednesday)
+
+Source URL: https://www.lapresse.tn/?p=4314835
+
+Source type: press
+
+Publication date: 2026-02-18
+
+Quote: "Parmi les pays ayant officiellement commencé le Ramadan ce jour figurent la Gambie, le Nigeria, le Bénin, le Mali"
+
+Derived: no
+
+Notes: A Tunisian newspaper lists Mali among countries that began Ramadan on "Mercredi 18 février 2026" after the crescent was confirmed by local religious authorities. It does not quote the Malian ministry communiqué, so this is a secondary report and the Malian source page was not found. The weekday matches the date.
+
 ## Missing starts
 
-Ramadan 1436, 1437, 1438, 1439, 1440, 1441, 1443, 1445, 1446 and 1447.
+Ramadan 1436, 1437, 1438, 1439, 1440, 1441, 1443, 1445 and 1446.
 
 Shawwal 1436, 1437, 1438, 1439, 1441, 1442, 1443, 1444, 1445 and 1447.
 
 Dhu al-Hijjah 1436, 1437, 1438, 1439, 1440, 1441, 1442 and 1445.
 
-Notes on what was tried. A later pass searched in French for the Ramadan 1445, Shawwal 1445, Ramadan 1447 and Shawwal 1447 announcements and searched AMAP for ramadan 2026 and Korité, and found no Malian announcement page. Holiday calendar sites give 10 April 2024 for Korité 1445 but are not sources. A search result mentioned Ramadan 1446 starting on 1 March 2025 in the three AES countries, but no page was fetched, so it is not recorded.
+Notes on what was tried. A third pass searched AMAP for croissant lunaire, Tabaski, début du ramadan, Korité, Korié and ramadan 2026 and ran two web searches for Korité 1445 and 1447, and found no Malian communiqué page for those. A later pass searched in French for the Ramadan 1445, Shawwal 1445, Ramadan 1447 and Shawwal 1447 announcements and searched AMAP for ramadan 2026 and Korité, and found no Malian announcement page. Holiday calendar sites give 10 April 2024 for Korité 1445 but are not sources. A search result mentioned Ramadan 1446 starting on 1 March 2025 in the three AES countries, but no page was fetched, so it is not recorded.
 
 | country | hijri_year | hijri_month | gregorian | derived | source | notes |
 |---|---|---|---|---|---|---|
@@ -165,4 +183,5 @@ Notes on what was tried. A later pass searched in French for the Ramadan 1445, S
 | Mali | 1444 | 12 | 2023-06-19 | no | https://amap.ml/2023/06/22/mali-la-tabaski-prevue-le-mercredi-28-juin-officiel/ | |
 | Mali | 1446 | 10 | 2025-03-30 | no | https://lesoleil.sn/actualites/societe-fait-divers/mali-burkina-faso-et-cameroun-trois-pays-deux-dates-pour-laid-el-fitr/ | |
 | Mali | 1446 | 12 | 2025-05-28 | no | https://amap.ml/2025/05/29/mali-la-fete-de-laid-el-kebir-sera-celebree-le-6-juin-2025-ministere-des-affaires-religieuses-du-culte-et-des-coutumes/ | |
+| Mali | 1447 | 9 | 2026-02-18 | no | https://www.lapresse.tn/?p=4314835 | secondary report listing Mali among countries |
 | Mali | 1447 | 12 | 2026-05-18 | no | https://senego.com/aid-el-kebir-le-mali-fixe-officiellement-la-date-de-la-tabaski_1961932.html | |

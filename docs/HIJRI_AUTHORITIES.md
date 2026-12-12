@@ -61,7 +61,7 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 
 ## Countries without their own entry
 
-Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](research/2026-12-10-round3-countries.md), which scored each against every calendar here. [`docs/research/2026-12-10-gaps-nofit.md`](research/2026-12-10-gaps-nofit.md) searched again for the missing starts of Sudan, Yemen, Uzbekistan and Somalia, rescored them, and scored the zone models, which gave no candidate for a new predicate. The last thirteen rows, Tunisia to India, come from [`docs/research/2026-12-10-round4-countries.md`](research/2026-12-10-round4-countries.md), which measured each against every callable option and marks Lebanon, Kyrgyzstan and India as candidates for an entry, where an existing option already ties or beats the predicate. [`docs/research/2026-12-11-gaps-thin.md`](research/2026-12-11-gaps-thin.md) filled the thin records of Syria, Mali, Chad, Somalia, Lebanon and Kazakhstan and rescored those six rows. [`docs/research/2026-12-11-round5-countries.md`](research/2026-12-11-round5-countries.md) measured the last eleven rows, Guinea to Bosnia and Herzegovina. [`docs/research/2026-12-11-round6-countries.md`](research/2026-12-11-round6-countries.md) measured the last twelve rows, Ethiopia to Russia, and marks Ghana as a candidate for an entry. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
+Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparison. The seven rows after Bangladesh, and the Oman and Jordan rows, come from [`docs/research/2026-12-10-round3-countries.md`](research/2026-12-10-round3-countries.md), which scored each against every calendar here. [`docs/research/2026-12-10-gaps-nofit.md`](research/2026-12-10-gaps-nofit.md) searched again for the missing starts of Sudan, Yemen, Uzbekistan and Somalia, rescored them, and scored the zone models, which gave no candidate for a new predicate. The last thirteen rows, Tunisia to India, come from [`docs/research/2026-12-10-round4-countries.md`](research/2026-12-10-round4-countries.md), which measured each against every callable option and marks Lebanon, Kyrgyzstan and India as candidates for an entry, where an existing option already ties or beats the predicate. [`docs/research/2026-12-11-gaps-thin.md`](research/2026-12-11-gaps-thin.md) filled the thin records of Syria, Mali, Chad, Somalia, Lebanon and Kazakhstan and rescored those six rows. [`docs/research/2026-12-11-round5-countries.md`](research/2026-12-11-round5-countries.md) measured the last eleven rows, Guinea to Bosnia and Herzegovina. [`docs/research/2026-12-11-round6-countries.md`](research/2026-12-11-round6-countries.md) measured the last twelve rows, Ethiopia to Russia, and marks Ghana as a candidate for an entry. [`docs/research/2026-12-11-round7-countries.md`](research/2026-12-11-round7-countries.md) rescored the ten rows from Ethiopia to Russia, measured the UK, France, Germany and the USA, and holds the scores behind the last four rows. Ramadan, Shawwal and Dhu al-Hijjah starts from 1436 to 1447 H, as each country announced them, scored against the Umm al-Qura table and against the Saudi Supreme Court's rulings. A country uses `HIJRI_AUTHORITY_UMM_AL_QURA` when the table gives day 1 on at least 90% of its starts.
 
 | Country | Umm al-Qura table | Saudi court | Best option | Use |
 |---|---|---|---|---|
@@ -90,7 +90,7 @@ Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparis
 | Lebanon | 25 of 25 | 25 of 25 | Umm al-Qura table, 25 of 25 | `HIJRI_AUTHORITY_UMM_AL_QURA`, candidate for an entry |
 | Palestine | 20 of 21 | 20 of 21 | Umm al-Qura table, 20 of 21 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Mauritania | 19 of 25 | 20 of 25 | `HIJRI_AUTHORITY_DIYANET`, 21 of 25 | no good fit |
-| Mali | 7 of 8 | 7 of 8 | Umm al-Qura table, 7 of 8 | insufficient record |
+| Mali | 8 of 9 | 8 of 9 | Umm al-Qura table, 8 of 9 | insufficient record |
 | Niger | 20 of 29 | 22 of 29 | `HIJRI_AUTHORITY_DIYANET`, 22 of 29 | no good fit |
 | Chad | 13 of 13 | 13 of 13 | Umm al-Qura table, 13 of 13 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Kazakhstan | 25 of 29 | 27 of 29 | `HIJRI_AUTHORITY_DIYANET`, 28 of 29 | `HIJRI_AUTHORITY_DIYANET` |
@@ -99,7 +99,7 @@ Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparis
 | India | 0 of 35 | 1 of 35 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, 35 of 35 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING`, candidate for an entry |
 | Guinea | 12 of 13 | 12 of 13 | Umm al-Qura table, 12 of 13 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Burkina Faso | 29 of 36 | 32 of 36 | `HIJRI_AUTHORITY_DIYANET`, 31 of 36 | no good fit |
-| Sierra Leone | 4 of 4 | 4 of 4 | Umm al-Qura table, 4 of 4 | insufficient record |
+| Sierra Leone | 5 of 5 | 5 of 5 | Umm al-Qura table, 5 of 5 | insufficient record |
 | Gambia | 10 of 12 | 11 of 12 | Umm al-Qura table, 10 of 12 | no good fit |
 | Djibouti | 3 of 3 | 3 of 3 | Umm al-Qura table, 3 of 3 | insufficient record |
 | Comoros | 3 of 19 | 4 of 19 | `HIJRI_PREDICATE_YALLOP_A_OR_B` at Moroni, 17 of 19 | no good fit |
@@ -108,18 +108,22 @@ Egypt, Pakistan, Bangladesh and Morocco, which have one, are listed for comparis
 | Albania | 29 of 33 | 30 of 33 | `HIJRI_AUTHORITY_DIYANET`, 33 of 33 | `HIJRI_AUTHORITY_DIYANET` |
 | Kosovo | 30 of 34 | 31 of 34 | `HIJRI_AUTHORITY_DIYANET`, 34 of 34 | `HIJRI_AUTHORITY_DIYANET` |
 | Bosnia and Herzegovina | 32 of 36 | 33 of 36 | `HIJRI_AUTHORITY_DIYANET`, 36 of 36 | `HIJRI_AUTHORITY_DIYANET` |
-| Ethiopia | 6 of 6 | 6 of 6 | Umm al-Qura table, 6 of 6 | insufficient record |
+| Ethiopia | 9 of 9 | 9 of 9 | Umm al-Qura table, 9 of 9 | insufficient record |
 | Tanzania | 3 of 7 | 3 of 7 | Morocco entry, 7 of 7 | insufficient record |
 | Kenya | 5 of 13 | 5 of 13 | Morocco entry, 9 of 13 | no good fit |
 | Uganda | 22 of 23 | 23 of 23 | Umm al-Qura table, 22 of 23 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
-| Ghana | 10 of 14 | 10 of 14 | `HIJRI_PREDICATE_MABIMS_2021` at Accra, 14 of 14 | `HIJRI_PREDICATE_MABIMS_2021` at Accra, candidate for an entry |
+| Ghana | 12 of 18 | 12 of 18 | `HIJRI_PREDICATE_MABIMS_2021` at Accra, 17 of 18 | `HIJRI_PREDICATE_MABIMS_2021` at Accra, candidate for an entry |
 | Cote d'Ivoire | 30 of 33 | 29 of 33 | Umm al-Qura table, 30 of 33 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Cameroon | 11 of 13 | 11 of 13 | Umm al-Qura table, 11 of 13 | no good fit |
 | Benin | 13 of 13 | 12 of 13 | Umm al-Qura table, 13 of 13 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Philippines | 21 of 31 | 23 of 31 | Wujudul Hilal at Manila, 26 of 31 | no good fit |
 | Thailand | 4 of 13 | 5 of 13 | Morocco entry, 12 of 13 | `HIJRI_AUTHORITY_MOROCCO_HABOUS` |
-| Sri Lanka | 3 of 32 | 5 of 32 | Yallop zone A at Colombo, 28 of 32 | no good fit |
-| Russia | 1 of 2 | 1 of 2 | Diyanet global rule, 2 of 2 | insufficient record |
+| Sri Lanka | 3 of 35 | 5 of 35 | Yallop zone A at Colombo, 31 of 35 | no good fit |
+| Russia | 15 of 17 | 15 of 17 | `HIJRI_AUTHORITY_DIYANET`, 17 of 17 | `HIJRI_AUTHORITY_DIYANET` |
+| UK | 1 of 1 | 1 of 1 | Umm al-Qura table, 1 of 1 | insufficient record |
+| France | 30 of 31 | 31 of 31 | Umm al-Qura table, 30 of 31 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
+| Germany | 32 of 36 | 33 of 36 | `HIJRI_AUTHORITY_DIYANET`, 36 of 36 | `HIJRI_AUTHORITY_DIYANET` |
+| USA | 34 of 36 | 35 of 36 | Umm al-Qura table, 34 of 36 | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 
 The four Gulf states started every sourced month on the Saudi court's day. The table misses only the months where the court itself started a day after the table, 3 of its 36 here. For those months, and for any country above, pass the country's announced starts to `hijri_authority_from_gregorian_announced`. Most of these dates come from press reports of the announcement, since several official sites could not be fetched. See [`docs/research/2026-11-18-gulf-levant-saudi-alignment.md`](research/2026-11-18-gulf-levant-saudi-alignment.md) for every date, its source and the scoring program.
 

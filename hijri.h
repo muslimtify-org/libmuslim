@@ -967,19 +967,21 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *                  no good fit
  *   Syria, Mali,   insufficient record
  *   Sierra Leone,
- *   Djibouti, Ethiopia, Tanzania, Russia
+ *   Djibouti, Ethiopia, Tanzania, UK
  *   Chad,          HIJRI_AUTHORITY_UMM_AL_QURA
  *   Lebanon,
  *   Palestine,
  *   Guinea,
  *   Maldives,
- *   Turkmenistan, Uganda, Cote d'Ivoire, Benin
+ *   Turkmenistan, Uganda, Cote d'Ivoire, Benin, France, USA
  *   Kazakhstan,    HIJRI_AUTHORITY_DIYANET
  *   Kyrgyzstan,
  *   Albania,
  *   Kosovo,
  *   Bosnia and
- *   Herzegovina
+ *   Herzegovina,
+ *   Russia,
+ *   Germany
  *   India          HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING
  *
  * For any country, its own announced month starts passed to
