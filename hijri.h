@@ -3390,7 +3390,7 @@ static const HijriAuthorityEntry hijri__authority_table[HIJRI_AUTHORITY_COUNT] =
      HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 33, 36},
     /* The rule is Yallop's zone test at Dhaka, zone A. Bangladesh's National
      * Moon Sighting Committee decides by sighting. The rule gives the
-     * announced day on all 36 starts and starts 1 a day early. See
+     * announced day on 35 of the 36 starts and starts 1 a day early. See
      * docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
     {"Moon Sighting Committee, Bangladesh", HIJRI_BASIS_LOCAL_PREDICATE,
      HIJRI_PREDICATE_YALLOP_A,
@@ -3399,7 +3399,8 @@ static const HijriAuthorityEntry hijri__authority_table[HIJRI_AUTHORITY_COUNT] =
      HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 36, 36},
     /* The rule is Yallop's zone test at Agadir, zone A or B, the westernmost
      * major city. The Ministry of Habous and Islamic Affairs decides by
-     * sighting. The rule gives the announced day on 35 of the 36 starts. See
+     * sighting. The rule gives the announced day on 34 of the 36 starts, is a
+     * day early on 1 and a day late on 1. See
      * docs/research/2026-12-10-round3-countries.md. */
     {"Ministry of Habous, Morocco", HIJRI_BASIS_LOCAL_PREDICATE,
      HIJRI_PREDICATE_YALLOP_A_OR_B,
