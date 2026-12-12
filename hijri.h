@@ -1,25 +1,17 @@
 /*
- * MIT License
+ * Copyright 2025-2026 muslimtify-org
  *
- * Copyright (c) 2025-2026 muslimtify-org
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
  *
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
- * The above copyright notice and this permission notice shall be included in all
- * copies or substantial portions of the Software.
- *
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
- * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
- * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
- * SOFTWARE.
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
 /* hijri.h -- v0.11.0 -- stb-style single-file astronomical Hijri calendar library
@@ -193,8 +185,8 @@
  * growing share of evenings with no answer. Above the polar circles expect
  * most evenings to have none, check the status before the value, and decide
  * at the application level what a calendar does when its criterion cannot
- * be evaluated -- issue #51 is the same question for prayer times and is
- * still open.
+ * be evaluated. prayertimes.h met the same question in issue #51 and
+ * answers it with a reference latitude, see high_lat_ref there.
  *
  * -----------------------------------------------------------------------
  * ACCURACY CAVEAT -- PLEASE READ
@@ -474,7 +466,7 @@
  * -----------------------------------------------------------------------
  * LICENSE
  *
- * MIT -- see the full license text at the top of this file. Provided as-is,
+ * Apache License 2.0 -- see the notice at the top of this file. Provided as-is,
  * no warranty, use at your own risk -- especially for anything where getting
  * the date wrong matters religiously; see the accuracy caveat above.
  */
