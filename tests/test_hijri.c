@@ -2240,8 +2240,8 @@ static const int PAKISTAN_STARTS[][3] = {
  * same order.
  *
  * The entry is Yallop's zone A at Dhaka, and the committee decides by
- * sighting. The rule gives the announced day on all 36 starts and starts 1 a
- * day early. See docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
+ * sighting. The rule gives the announced day on 35 of the 36 starts and
+ * starts 1 a day early. See docs/research/2026-12-10-pakistan-bangladesh-yallop.md. */
 static const int BANGLADESH_STARTS[][3] = {
     {2015, 6, 19}, {2015, 7, 18}, {2015, 9, 16}, {2016, 6, 7},
     {2016, 7, 7}, {2016, 9, 4}, {2017, 5, 28}, {2017, 6, 26},
@@ -2341,8 +2341,8 @@ static void test_bangladesh_official_calendar(void) {
  * copied in the same order. See docs/research/2026-12-10-round3-countries.md.
  *
  * The entry is Yallop's zone A or B at Agadir, and Morocco decides by
- * sighting. The rule gives the announced day on 35 of the 36 starts and
- * starts 1 a day early.
+ * sighting. The rule gives the announced day on 34 of the 36 starts, starts
+ * 1 a day early and 1 a day late.
  *
  * Mutation record, run on 2026-12-10:
  * The registry row's predicate changed to HIJRI_PREDICATE_YALLOP_A.
