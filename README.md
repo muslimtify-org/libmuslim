@@ -7,7 +7,7 @@ Full documentation is at [muslimtify.org](https://www.muslimtify.org/docs/catego
 | Header | Version | Provides | Depends on |
 |---|---|---|---|
 | [`prayertimes.h`](prayertimes.h) | `v0.2.4` | Prayer times, 21 calculation methods | `<math.h>` |
-| [`hijri.h`](hijri.h) | `v0.10.0` | Hijri calendar, crescent visibility models | `<math.h>` |
+| [`hijri.h`](hijri.h) | `v0.11.0` | Hijri calendar, crescent visibility models | `<math.h>` |
 | [`timezone.h`](timezone.h) | `v0.1.2` | IANA zone name → UTC offset, DST applied | OS timezone database |
 
 `prayertimes.h` and `hijri.h` have no dependencies besides `<math.h>`. `timezone.h` is optional and is the only header that reads the OS.
