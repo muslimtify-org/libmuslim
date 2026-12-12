@@ -22,7 +22,7 @@
  * SOFTWARE.
  */
 
-/* hijri.h -- v0.10.0 -- stb-style single-file astronomical Hijri calendar library
+/* hijri.h -- v0.11.0 -- stb-style single-file astronomical Hijri calendar library
  *
  * The version above is this file's own. It is not the libmuslim release
  * tag, which is a calendar date such as 2026.08.18 and covers a snapshot
@@ -958,7 +958,7 @@ HIJRIDEF int hijri_umm_al_qura_covers(int gy, int gm, int gd);
  *   Thailand
  *   Algeria        HIJRI_AUTHORITY_DIYANET
  *   Uzbekistan     HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES at Nukus
- *   Ghana          HIJRI_PREDICATE_MABIMS_2021 at Accra
+ *   Ghana          HIJRI_AUTHORITY_GHANA_CHIEF_IMAM
  *   Sudan, Senegal no good fit
  *   Yemen          HIJRI_AUTHORITY_UMM_AL_QURA
  *   Somalia        no good fit
@@ -1034,6 +1034,9 @@ typedef enum {
    * at Agadir. Morocco decides by sighting, so read validated_supported
    * before trusting it. */
   HIJRI_AUTHORITY_MOROCCO_HABOUS,
+  /* Ghana, the Office of the National Chief Imam. MABIMS 2021 at Accra. Ghana
+   * decides by sighting, so read validated_supported before trusting it. */
+  HIJRI_AUTHORITY_GHANA_CHIEF_IMAM,
   HIJRI_AUTHORITY_COUNT
 } HijriAuthority;
 
@@ -3403,6 +3406,15 @@ static const HijriAuthorityEntry hijri__authority_table[HIJRI_AUTHORITY_COUNT] =
      {30.4278, -9.5981, 74.0, "Agadir"},
      {2015, 6, 18}, {0, 0, 0},
      HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 35, 36},
+    /* The rule gives the announced day on 17 of the 18 starts and is a day
+     * early on 2015-07-18. Ghana publishes no numeric condition, so the rule
+     * is the library's choice. See
+     * docs/research/2026-12-11-round7-countries.md. */
+    {"National Chief Imam, Ghana", HIJRI_BASIS_LOCAL_PREDICATE,
+     HIJRI_PREDICATE_MABIMS_2021,
+     {5.6037, -0.1870, 61.0, "Accra"},
+     {2015, 7, 18}, {0, 0, 0},
+     HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 18, 18},
 };
 
 /* Each authority's kind, positional in HijriAuthority order like the table
@@ -3421,6 +3433,7 @@ static const hijri__authority_convert_fn
         hijri__kind_local_predicate, /* PAKISTAN_RUET_E_HILAL */
         hijri__kind_local_predicate, /* BANGLADESH_MOON_SIGHTING */
         hijri__kind_local_predicate, /* MOROCCO_HABOUS */
+        hijri__kind_local_predicate, /* GHANA_CHIEF_IMAM */
 };
 
 HIJRIDEF const HijriAuthorityEntry *hijri_authority_get(HijriAuthority authority) {

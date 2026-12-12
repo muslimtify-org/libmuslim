@@ -152,6 +152,8 @@ Pakistan's Central Ruet-e-Hilal Committee and Bangladesh's National Moon Sightin
 
 Morocco's Ministry of Habous and Islamic Affairs also announces each month after sighting. `HIJRI_AUTHORITY_MOROCCO_HABOUS` computes `HIJRI_PREDICATE_YALLOP_A_OR_B` at Agadir, q above -0.014, added in `hijri.h` v0.10.0. Against the 36 Ramadan, Shawwal and Dhu al-Hijjah starts announced from 1436 to 1447 H, it gives the announced day on 35 and starts 1 a day early, on 2025-05-29. At Rabat the same rule gives 31 of 36. See `docs/research/2026-12-10-round3-countries.md`.
 
+Ghana's National Chief Imam also announces each month after sighting. `HIJRI_AUTHORITY_GHANA_CHIEF_IMAM` computes `HIJRI_PREDICATE_MABIMS_2021` at Accra, added in `hijri.h` v0.11.0. Against the 18 Ramadan, Shawwal and Dhu al-Hijjah starts announced from 1436 to 1447 H, it gives the announced day on 17 and starts 1 a day early, on 2015-07-18. The record is 18 of the 36 starts, with 2 Dhu al-Hijjah starts, so it is thinner than the 36 starts behind the Pakistan, Bangladesh and Morocco entries. Pass the announcements to `hijri_authority_from_gregorian_announced` for dates they cover. See `docs/research/2026-12-11-round7-countries.md`.
+
 ## 8. Step 6: quantitative visibility models (Yallop, Odeh)
 
 These two produce a graded classification instead of one fixed threshold. Both come from published research that correlated historical sighting reports with ARCV and crescent width.

@@ -2411,6 +2411,81 @@ static void test_morocco_official_calendar(void) {
              got.year == 1447 && got.month == 10 && got.day == 1);
 }
 
+/* Ghana: every Ramadan, Shawwal and Dhu al-Hijjah start the Office of the
+ * National Chief Imam announced that a source records, 18 of the 36 starts
+ * from Ramadan 1436 to Dhu al-Hijjah 1447, including 2 Dhu al-Hijjah starts.
+ *
+ * Provenance: the 18 rows of the final table of
+ * docs/research/2026-12-11-round6-fixtures/ghana.md, the gregorian column,
+ * copied in the same order. See docs/research/2026-12-11-round7-countries.md.
+ *
+ * The entry is MABIMS 2021 at Accra, and Ghana decides by sighting. The rule
+ * gives the announced day on 17 of the 18 starts and starts 1 a day early,
+ * on 2015-07-18.
+ *
+ * Mutation record, run on 2026-12-12:
+ * The registry row's predicate changed to HIJRI_PREDICATE_YALLOP_A_OR_B.
+ * Observed:
+ *      FAIL exact/ghana_supported_matches_entry actual=12 expected=18
+ *      FAIL exact/ghana_early_count actual=0 expected=1
+ *      FAIL synthetic/ghana_computed_2015_07_18 expected=true
+ *      FAIL exact/authority_ghana_predicate actual=9 expected=1
+ *      FAIL exact/authority_ghana_supported_matches_fixture actual=12 expected=18
+ *      Hijri tests: 4031 checks, 5 failures
+ * Changing it back restores 4031 checks with 0 failures. */
+static const int GHANA_STARTS[][3] = {
+    {2015, 7, 18}, {2017, 5, 27}, {2019, 5, 6}, {2019, 6, 5}, {2020, 4, 24},
+    {2020, 5, 24}, {2021, 4, 13}, {2022, 4, 3}, {2023, 3, 23}, {2023, 4, 21},
+    {2024, 3, 12}, {2024, 4, 10}, {2025, 3, 1}, {2025, 3, 31}, {2025, 5, 28},
+    {2026, 2, 19}, {2026, 3, 20}, {2026, 5, 18}};
+
+static void test_ghana_official_calendar(void) {
+  const HijriAuthorityEntry *e =
+      hijri_authority_get(HIJRI_AUTHORITY_GHANA_CHIEF_IMAM);
+  const size_t total = sizeof(GHANA_STARTS) / sizeof(GHANA_STARTS[0]);
+  HijriAnnouncedStart announced[1] = {{{2015, 7, 18}, 1436, 10}};
+  HijriDate got;
+  int support, early;
+
+  check_true("ghana_entry_present", e != 0);
+  if (e == 0) {
+    return;
+  }
+  count_start_support(GHANA_STARTS, total, &e->reference, e->predicate,
+                      &support, &early);
+  check_int("ghana_supported_matches_entry", support, e->validated_supported);
+  check_int("ghana_total_matches_entry", (int)total, e->validated_total);
+  check_int("ghana_early_count", early, 1);
+
+  /* Real Accra evenings. The Office began Shawwal 1436 on 2015-07-18.
+   * The evenings of 2015-07-16 and 2015-07-17 pass MABIMS 2021, which is
+   * why the rule is a day early, and 2015-07-15 fails. */
+  check_int("ghana_entry_passes_2015_07_17",
+            hijri_evaluate_evening(2015, 7, 17, &e->reference, e->predicate)
+                .month_starts_next_day,
+            1);
+  check_int("ghana_entry_fails_2015_07_15",
+            hijri_evaluate_evening(2015, 7, 15, &e->reference, e->predicate)
+                .month_starts_next_day,
+            0);
+
+  /* An announcement the rule misses moves the date. The Office began Shawwal
+   * 1436 on 2015-07-18, a day after the rule, so the computed date is day 2. */
+  check_int("ghana_computed_status_2015_07_18",
+            (int)hijri_authority_from_gregorian(
+                HIJRI_AUTHORITY_GHANA_CHIEF_IMAM, 2015, 7, 18, &got),
+            (int)HIJRI_AUTHORITY_IN_RULE_PERIOD);
+  check_true("ghana_computed_2015_07_18",
+             got.year == 1436 && got.month == 10 && got.day == 2);
+  check_int("ghana_announced_status_2015_07_18",
+            (int)hijri_authority_from_gregorian_announced(
+                HIJRI_AUTHORITY_GHANA_CHIEF_IMAM, announced, 1, 2015, 7, 18,
+                &got),
+            (int)HIJRI_ANNOUNCED_FROM_ANNOUNCEMENT);
+  check_true("ghana_announced_2015_07_18",
+             got.year == 1436 && got.month == 10 && got.day == 1);
+}
+
 /* Singapore: the MUIS calendar, every month start of 2024 and 2025, plus the
  * two announced starts of 2026.
  *
@@ -3174,7 +3249,11 @@ static void test_authority_registry(void) {
       {HIJRI_AUTHORITY_MOROCCO_HABOUS, "morocco",
        HIJRI_BASIS_LOCAL_PREDICATE, HIJRI_PREDICATE_YALLOP_A_OR_B, 30.4278,
        -9.5981, 74.0, {2015, 6, 18}, {0, 0, 0},
-       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 35, 36}};
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 35, 36},
+      {HIJRI_AUTHORITY_GHANA_CHIEF_IMAM, "ghana",
+       HIJRI_BASIS_LOCAL_PREDICATE, HIJRI_PREDICATE_MABIMS_2021, 5.6037,
+       -0.1870, 61.0, {2015, 7, 18}, {0, 0, 0},
+       HIJRI_VALIDATION_ANNOUNCED_MONTH_STARTS, 18, 18}};
   /* The fixture table behind each local-predicate entry. */
   static const struct {
     HijriAuthority authority;
@@ -3200,7 +3279,9 @@ static void test_authority_registry(void) {
        BANGLADESH_STARTS,
        sizeof(BANGLADESH_STARTS) / sizeof(BANGLADESH_STARTS[0])},
       {HIJRI_AUTHORITY_MOROCCO_HABOUS, "morocco", MOROCCO_STARTS,
-       sizeof(MOROCCO_STARTS) / sizeof(MOROCCO_STARTS[0])}};
+       sizeof(MOROCCO_STARTS) / sizeof(MOROCCO_STARTS[0])},
+      {HIJRI_AUTHORITY_GHANA_CHIEF_IMAM, "ghana", GHANA_STARTS,
+       sizeof(GHANA_STARTS) / sizeof(GHANA_STARTS[0])}};
   /* A date, the authority asked, and the status it must return. Each bound
    * is tested on its own day and on the day outside it. */
   static const struct {
@@ -3266,11 +3347,15 @@ static void test_authority_registry(void) {
       {"morocco_first_day", HIJRI_AUTHORITY_MOROCCO_HABOUS, 2015, 6, 18,
        HIJRI_AUTHORITY_IN_RULE_PERIOD},
       {"morocco_day_before", HIJRI_AUTHORITY_MOROCCO_HABOUS, 2015, 6, 17,
+       HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD},
+      {"ghana_first_day", HIJRI_AUTHORITY_GHANA_CHIEF_IMAM, 2015, 7, 18,
+       HIJRI_AUTHORITY_IN_RULE_PERIOD},
+      {"ghana_day_before", HIJRI_AUTHORITY_GHANA_CHIEF_IMAM, 2015, 7, 17,
        HIJRI_AUTHORITY_OUTSIDE_RULE_PERIOD}};
   char name[96];
   size_t index;
 
-  check_int("authority_count", (int)HIJRI_AUTHORITY_COUNT, 12);
+  check_int("authority_count", (int)HIJRI_AUTHORITY_COUNT, 13);
   check_int("authority_expected_rows",
             (int)(sizeof(EXPECTED) / sizeof(EXPECTED[0])),
             (int)HIJRI_AUTHORITY_COUNT);
@@ -3526,6 +3611,8 @@ static void test_authority_registry(void) {
         {"bangladesh", HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING,
          hijri__kind_local_predicate},
         {"morocco", HIJRI_AUTHORITY_MOROCCO_HABOUS,
+         hijri__kind_local_predicate},
+        {"ghana", HIJRI_AUTHORITY_GHANA_CHIEF_IMAM,
          hijri__kind_local_predicate}};
     check_int("authority_kind_rows", (int)(sizeof KINDS / sizeof KINDS[0]),
               (int)HIJRI_AUTHORITY_COUNT);
@@ -4647,6 +4734,7 @@ int main(void) {
   test_pakistan_official_calendar();
   test_bangladesh_official_calendar();
   test_morocco_official_calendar();
+  test_ghana_official_calendar();
   test_muis_official_calendar();
   test_malaysia_official_calendar();
   test_brunei_official_calendar();

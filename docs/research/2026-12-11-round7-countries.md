@@ -816,6 +816,8 @@ No country with 12 or more starts has a zone model exact on 90% of them.
 
 ## Candidates for an entry
 
+Ghana was admitted as `HIJRI_AUTHORITY_GHANA_CHIEF_IMAM` in `hijri.h` v0.11.0.
+
 The program marks three countries in its half-split check: Ghana, France and the USA. Ghana's best local-predicate option, MABIMS 2021 at Accra, is exact on 17 of 18 starts and holds out at 17 of 18, so Ghana is a candidate. France's marked option, Wujudul Hilal at Paris, is exact on 29 of 31 and holds out at 29 of 31, so France is a candidate, but its Use is already the Umm al-Qura table at 30 of 31 and the mark adds no new option there. The USA's marked option, MABIMS 2021 at Los Angeles, is exact on 33 of 36 and holds out at 32 of 36, so the USA is not a candidate. No other country is marked.
 
 Ghana's mark holds with its Dhu al-Hijjah starts included. The 18 starts now include the Dhu al-Hijjah starts of 1446 and 1447, MABIMS 2021 at Accra gives 17 of 18, and the held-out half gives 17 of 18, so the mark is yes at 90% or more.
