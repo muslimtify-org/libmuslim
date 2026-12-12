@@ -2457,8 +2457,9 @@ static void test_ghana_official_calendar(void) {
   check_int("ghana_total_matches_entry", (int)total, e->validated_total);
   check_int("ghana_early_count", early, 1);
 
-  /* Real Accra evenings. The Office began Shawwal 1436 on 2015-07-18. The
-   * evening of 2015-07-17 passes MABIMS 2021 and the one before fails. */
+  /* Real Accra evenings. The Office began Shawwal 1436 on 2015-07-18.
+   * The evenings of 2015-07-16 and 2015-07-17 pass MABIMS 2021, which is
+   * why the rule is a day early, and 2015-07-15 fails. */
   check_int("ghana_entry_passes_2015_07_17",
             hijri_evaluate_evening(2015, 7, 17, &e->reference, e->predicate)
                 .month_starts_next_day,
