@@ -6,7 +6,7 @@ Full documentation is at [muslimtify.org](https://www.muslimtify.org/docs/catego
 
 | Header | Version | Provides | Depends on |
 |---|---|---|---|
-| [`prayertimes.h`](prayertimes.h) | `v0.2.4` | Prayer times, 21 calculation methods | `<math.h>` |
+| [`prayertimes.h`](prayertimes.h) | `v0.2.5` | Prayer times, 21 calculation methods | `<math.h>` |
 | [`hijri.h`](hijri.h) | `v0.11.0` | Hijri calendar, crescent visibility models | `<math.h>` |
 | [`timezone.h`](timezone.h) | `v0.1.2` | IANA zone name → UTC offset, DST applied | OS timezone database |
 
