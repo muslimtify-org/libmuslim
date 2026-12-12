@@ -125,6 +125,7 @@ if (status == HIJRI_AUTHORITY_IN_RULE_PERIOD) {
 | `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` | Yallop zone A or B | Islamabad | 33 of 36 announced starts, 0 early |
 | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` | Yallop zone A | Dhaka | 36 of 36 announced starts, 1 early |
 | `HIJRI_AUTHORITY_MOROCCO_HABOUS` | Yallop zone A or B | Agadir | 35 of 36 announced starts, 1 early |
+| `HIJRI_AUTHORITY_GHANA_CHIEF_IMAM` | MABIMS 2021 | Accra | 18 of 18 announced starts, 1 early |
 
 An entry computes the authority's rule at one reference point. "Checked against" is how often that matches the authority's real calendar, and the test suite enforces every count. When an authority announces a month that differs from the calculation, pass its announcements to `hijri_authority_from_gregorian_announced()`:
 
@@ -148,7 +149,7 @@ HijriAnnouncedStatus status = hijri_authority_from_gregorian_announced(
 | Saudi Arabia, UAE, Qatar, Kuwait, Bahrain, Nigeria, Iraq, Yemen, Chad, Lebanon, Palestine, Guinea, Maldives, Turkmenistan, Uganda, Cote d'Ivoire, Benin, France, USA | `HIJRI_AUTHORITY_UMM_AL_QURA` |
 | Turkey, Algeria, Kazakhstan, Kyrgyzstan, Albania, Kosovo, Bosnia and Herzegovina, Russia, Germany | `HIJRI_AUTHORITY_DIYANET` |
 | Uzbekistan | `HIJRI_PREDICATE_LAG_AT_LEAST_5_MINUTES` at Nukus |
-| Ghana | `HIJRI_PREDICATE_MABIMS_2021` at Accra |
+| Ghana | `HIJRI_AUTHORITY_GHANA_CHIEF_IMAM` |
 | Egypt | `HIJRI_AUTHORITY_EGYPT_DAR_AL_IFTA` |
 | Pakistan | `HIJRI_AUTHORITY_PAKISTAN_RUET_E_HILAL` |
 | Bangladesh, India | `HIJRI_AUTHORITY_BANGLADESH_MOON_SIGHTING` |
