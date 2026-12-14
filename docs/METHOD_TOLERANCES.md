@@ -191,10 +191,12 @@ algorithmically equivalent except for ihtiyat and rounding.
 | Stated accuracy | "Reasonableness standard" |
 
 Turkey's Diyanet applies **temkin** (precautionary time) that accounts for sun's apparent radius
-(15'45"), atmospheric refraction (44'30"), and horizontal parallax (8.8"). For Istanbul, total
-temkin is standardized at 10 minutes. The 1982 Supreme Religious Council reform moderated
-previously excessive temkin values. Turkish sources warn that omitting temkin creates 15-20 minute
-errors in imsak times at latitudes 36-42 degrees.
+(15'45"), atmospheric refraction (44'30"), and horizontal parallax (8.8"). The
+per-prayer minutes above match Diyanet's published 2026 calendar for Istanbul, compared on
+2026-12-14 for every prayer except sunrise, which this library does not return. The 10 minutes
+often quoted for Istanbul is the older single margin, not the current one. The 1982 Supreme
+Religious Council reform moderated previously excessive temkin values. Turkish sources warn that
+omitting temkin creates 15-20 minute errors in imsak times at latitudes 36-42 degrees.
 
 **Recommended test tolerance: 2 minutes** (for our implementation which does not apply temkin;
 comparisons against official Diyanet times will show larger differences due to temkin)
