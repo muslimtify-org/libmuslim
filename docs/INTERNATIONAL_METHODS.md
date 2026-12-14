@@ -64,8 +64,9 @@ used.
 
 ### Diyanet (Turkey)
 
-- Applies a "Tamkin" period (~10 minutes) accounting for solar semi-diameter, horizontal
-  refraction, and parallax.
+- Applies a per-prayer "Temkin" margin accounting for solar semi-diameter, horizontal
+  refraction, and parallax: 7 minutes at sunrise and Maghrib, 5 at Dhuhr, 4 at Asr, and none
+  at Fajr or Isha. libmuslim does not apply it. See `METHOD_TOLERANCES.md`.
 - During Ramadan, Imsak (fasting start) historically uses $-19.0^\circ$ while normal Fajr uses
   $-18.0^\circ$.
 - Less accurate outside the geographical region of Turkey.
